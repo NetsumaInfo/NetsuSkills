@@ -3,7 +3,7 @@
 Load this when the request is about getting people to return: a streak, a daily goal, a badge, a
 level, a progress grid, a reminder, "make it addictive", "make people come back tomorrow". It owns
 the mechanic. `references/onboarding.md` owns the first run; `references/delight.md` owns a single
-pleasant moment; `references/states.md` owns what the broken-streak screen says.
+pleasant moment; `references/states.md` owns what the broken-streak screen says. A phone or tablet app — React Native, Expo, Compose, SwiftUI, UIKit — is `netsu-mobile-ui`, which has its own copy of this file.
 
 ## 0. Frame
 

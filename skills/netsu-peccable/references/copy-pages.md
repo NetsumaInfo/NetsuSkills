@@ -124,6 +124,16 @@ A button or menu named in a listing, or in the notes for the store's reviewers, 
 label the build shows. Image sizes (screenshots, promo tiles) come from the store's own page on
 the day you submit: they change, and blog posts copy old ones.
 
+**The screenshots are the listing.** Most people decide on them without reading a word, so the
+first three carry the whole product: what it does, what the user does, what they get. One idea per
+capture, with a caption of at most six words in the UI language, in the order a user would meet
+them. Captures come from the real build — never a mockup of a screen that does not exist, never a
+caption promising something the build does not do.
+
+Before any submission, two checks on the build the captures came from: every seeded, demo or
+placeholder row is gone, and every screen in the captures exists in that build. Say which build in
+the report. An App Store or Play listing is `netsu-mobile-ui`, which adds the device.
+
 ## 5. Release notes
 
 1. Start from `git log --oneline <last-tag>..HEAD` and the merged pull requests. Keep only what a

@@ -1,7 +1,11 @@
 # Gestures: drag, swipe and hold
 
 Motion an input drives while it is still happening. `references/motion.md` owns anything that
-animates on its own; load it for timing, easing and reduced motion. This file owns the pointer.
+animates on its own; load it for timing, easing and reduced motion. This file owns the rules a
+gesture must satisfy, whatever the platform. Its code is written for a web view: the native APIs
+are in `references/compose.md` (`anchoredDraggable`, `VelocityTracker`) and `references/mobile.md`
+§12 to §21 (Reanimated, Gesture Handler) — read the rules here, then write the code there. A
+browser page or a desktop app is `netsu-peccable`.
 
 ## 1. Does the gesture earn its place
 

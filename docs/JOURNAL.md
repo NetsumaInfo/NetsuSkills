@@ -1547,6 +1547,56 @@ zero findings from those rules, which matches both codebases. NOT PROVEN: `premi
 `dashboard.md` and `streaks.md` followed end to end on a real screen, and the rule's effect on an
 agent that has only the skill.
 
+## `netsu-peccable` and `netsu-mobile-ui` — the contract audit and the cross-pointers — 2026-12-06
+
+A second pass over the split, against `docs/SKILL-RULES.md` rule by rule, after the children were
+written.
+
+### Rule 9 had regressed
+
+Neither parent carried an `## Anti-patterns` section. The one `netsu-rush-mobile-ui` had was lost
+when its `SKILL.md` was rewritten for the rename, and `netsu-peccable` never had one at parent
+level — the rule was satisfied only inside the children. Both parents now carry a six-row table, and
+in both the vendor prohibition is the very last paragraph of the file, word for word as it appears
+near the top (rule 17's single permitted repetition). The line budget came from unwrapping rule
+paragraphs onto single lines: 89 → 85 body lines in `netsu-peccable`, 91 in `netsu-mobile-ui`,
+against the cap of 100.
+
+Three reference children still have no anti-patterns section, correctly: `motion-words.md` in both
+skills and `compose-no-material.md` in the mobile one are resource children, which rule 1 holds to
+detail only.
+
+### Four things sat on the wrong side of the split
+
+The children were copied before they were re-aimed, so each skill carried instructions for the other
+platform and was missing its own.
+
+| Was | Now |
+|---|---|
+| The Kotlin and Compose scanner documentation lived in `netsu-peccable/references/copy-app.md` | Moved to the mobile skill, where the strings it describes exist |
+| `netsu-mobile-ui/references/setup.md` still named NetsuRush files | Generalised; script conventions apply only where the app ships a language that needs them |
+| `netsu-mobile-ui/references/performance.md` had no data-request step | Step 9, as in the browser skill |
+| `netsu-peccable/references/copy-pages.md` had no store-listing rule | **The screenshots are the listing**, and the seeded-data check before submission |
+| `netsu-mobile-ui/references/adapt.md` described desktop and web contexts | Phone to tablet, portrait to landscape, Android to iOS, any to a web view |
+
+### The two skills now point at each other
+
+13 files under `netsu-peccable/references/` name `netsu-mobile-ui`; 10 under
+`netsu-mobile-ui/references/` name `netsu-peccable`. Each pointer is a boundary, not a cross-link to
+follow: the file says which skill owns the case and stops. `gestures.md` in the mobile skill is the
+one exception that says where the native API is instead (`compose.md`, `mobile.md` §12–§21), because
+its own code is web-view-shaped.
+
+### Proof
+
+| Check | Result |
+|---|---|
+| Caps and frontmatter, both skills | `PASS` — parents 85 and 91 of 100, descriptions 1018 and 934 of 1024, no child over 300 |
+| `node --check` on both scanners | `PASS` |
+| Fixture scan, both scanners | 2 `vendor-component` on `app/checkout.tsx`, 1 `compose-material-import` on `kt/Screen.kt`, 0 on `components/netsu-select.tsx` — the wrapper is not a finding |
+| A run of either skill on a real screen | `NOT PROVEN` — no project was worked on in this pass |
+| The premium, dashboard and streak children followed on a real product | `NOT PROVEN` |
+
 ## `netsu-taskbar-preview` — the icon in the real taskbar — 2026-10-28
 
 Asked by Netsuma after an HTML imitation of a taskbar was refused: a real window, in the real bar.

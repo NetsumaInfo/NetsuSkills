@@ -85,9 +85,9 @@ report-only request, fill the copy inside the report instead.
 - `### Examples` gets 3 to 5 real strings from the code, rewritten in the chosen voice when they
   need it. Examples steer tone more reliably than adjectives do (Claude prompting best practices,
   platform.claude.com, read 2026-09-16).
-- `Script conventions` applies only if the app ships a UI language other than French; this one
-  does not, so skip the section. If that ever changes, it is read from the code, not asked, and
-  where the code is silent you write the Default column of `references/words-<lang>.md`.
+- `Script conventions` applies only when the app ships a language that needs it (Japanese,
+  Chinese); skip the section otherwise. It is read from the code, not asked, and where the code is
+  silent you write the Default column of `references/words-<lang>.md`.
 - `### Words we use` comes from the existing glossary and the inventory. When the code names one
   concept with several words, keep the one users say and list the others under "Never say".
 - `## Look` holds what the code already uses and what the user chose, nothing else. A value taken

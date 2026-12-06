@@ -3,7 +3,7 @@
 Load this when the request names a dashboard, a home screen made of figures, an analytics or
 insights screen, a stats tab, a weekly or yearly recap. It owns what goes on the screen and in what
 order. `references/layout.md` owns the grid it sits on; `references/colors.md` owns the colours of
-the marks; `references/states.md` owns the empty and loading states it asks for.
+the marks; `references/states.md` owns the empty and loading states it asks for. A phone or tablet app — React Native, Expo, Compose, SwiftUI, UIKit — is `netsu-mobile-ui`, which has its own copy of this file.
 
 ## 0. Frame
 

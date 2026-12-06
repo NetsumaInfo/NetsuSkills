@@ -2,7 +2,9 @@
 
 Find what makes a screen slow to appear or slow to respond, fix that, and measure again. Load this
 only when the user says a screen is slow, janky, laggy or heavy, or asks for a performance check
-of the interface. Server and database speed belong to the project's backend work.
+of the interface. Server and database speed belong to the project's backend work, and a native
+phone or tablet app — frame rate on a device, a release build, startup time — to
+`netsu-mobile-ui`.
 
 ## 0. Frame
 

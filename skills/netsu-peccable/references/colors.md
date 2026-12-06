@@ -121,7 +121,8 @@ a W3C standard, so it is not the pass line here.
 - Browser chrome: `theme-color` per colour scheme matches the colour at the very top of the
   page, not the brand colour.
 - Adobe CEP: follow the host skin, `new CSInterface().getHostEnvironment().appSkinInfo`, refreshed
-  on `com.adobe.csxs.events.ThemeColorChanged`.
+  on `com.adobe.csxs.events.ThemeColorChanged`. Reading the system setting in a phone or tablet
+  app is `netsu-mobile-ui`.
 
 ## 6. Report and proof
 

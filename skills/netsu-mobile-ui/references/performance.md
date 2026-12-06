@@ -8,7 +8,8 @@ of the interface. Server and database speed belong to the project's backend work
 
 | | |
 |---|---|
-| Changes | The one bottleneck §2 found, in the named screen: images, fonts, rendering, animation, list rendering, bundle split |
+| Changes | The one bottleneck §2 found, in the named screen: images, fonts, rendering, animation, list rendering, bundle split, how the screen requests its data |
+| Measured on | A real device, in a release build. A browser page, even seen on a phone, is `netsu-peccable` |
 | Never changes | The look, the content, the behaviour. No rewrite, no new framework, no caching layer unasked |
 | Asks first | Nothing. A fix that needs a new dependency is proposed, not installed |
 | Stops when | The measured number has moved past its target, or the cause is reported with its size |
@@ -67,6 +68,9 @@ Record the conditions: device, throttling, build (production, never dev).
       neither a wrong property nor a busy thread.
 8. **Bundle.** A heavy library loaded for one screen is split to that screen; an unused one is
    reported, not removed silently.
+9. **Data requests.** Requests that wait on each other without needing to (fire independent ones
+   together), the same data fetched twice by two screens (one shared cache), a screen that renders
+   empty and fills in later. A slow endpoint itself is a finding for the backend.
 
 Stop at the first cause that explains the number. Report the others with their size.
 

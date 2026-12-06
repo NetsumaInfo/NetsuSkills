@@ -1,8 +1,9 @@
-# Adapt: another screen size, input or platform
+# Adapt: another screen size, orientation or mobile OS
 
-Make an existing screen work well in a context it was not built for: phone, tablet, desktop
-window, touch, keyboard-only, a browser extension panel, a native mobile app. Load this only when
-the user asks to adapt, port or "make it work on" another device or platform.
+Make an existing screen work well in a context it was not built for: another phone size, tablet,
+landscape, the other mobile OS. Load this only when the user asks to adapt, port or "make it work
+on" another device. A desktop window, a browser extension panel or a web version of the screen is
+`netsu-peccable` — stop and say so.
 
 ## 0. Frame
 
@@ -21,19 +22,18 @@ read 2026-09-17).
 
 | Context | Size | Input | Connection | Use |
 |---|---|---|---|---|
-| Source: desktop web | 1280 px and up | Mouse, keyboard | Fast | At a desk, long sessions |
-| Target: phone | 375 px | Touch, on-screen keyboard | Variable | A quick check between tasks |
+| Source: phone | 393 × 873 dp | Thumb, on-screen keyboard | Variable | A quick check between tasks |
+| Target: tablet, landscape | 1024 dp wide | Two hands, sometimes a keyboard | Variable | Longer sessions, seated |
 
 ## 2. What breaks when the context changes
 
 | From → to | Check |
 |---|---|
-| Desktop → phone | Multi-column layouts, hover-only actions, small targets, tables, fixed widths, modals taller than the screen, inputs under 16 px (iOS zoom); the platform fixes are in `references/mobile.md` §2 to §8 |
-| Mouse → touch | Hover states, right-click menus, drag without an alternative (`references/components.md` §4), targets under 44 pt or 48 dp |
-| Phone → desktop | Stretched single columns, oversized controls, bottom sheets where a menu fits, missing keyboard shortcuts |
-| Web → extension popup or side panel | A fixed 800×600 popup limit, a panel of variable width, state lost when the popup closes (`references/new-ui.md` §6) |
-| Web → desktop app (Tauri, Electron) | Window resizing from a small minimum, native title bar or drag region, text selection, offline use |
-| Web → native mobile | Platform navigation and back gesture, safe areas, system text size, platform pickers (`references/new-ui.md` §6); native motion and Expo Router in `references/mobile.md` §12 to §21 |
+| Small phone → large phone | A primary action that leaves the thumb's reach, text that wrapped at one width and not the other, a sheet whose detent was tuned to one height |
+| Phone → tablet or landscape | Stretched single columns, a bottom sheet where a side panel fits, a tab bar on a 1024 dp width, a dialog pinned to the bottom edge |
+| Android → iOS | The back gesture and the system back button, the navigation pattern users expect, platform pickers and switches, the safe-area insets (`references/mobile.md` §4) |
+| iOS → Android | Coarser haptics and many devices with them off, a slower slowest device, `values-xx/strings.xml` for text, the keyboard's `interactive-widget` behaviour (`references/mobile.md` §2, §5) |
+| Any → a web view inside the app | Viewport, `dvh`, input zoom under 16 px and overscroll (`references/mobile.md` §2 to §8). A full browser page is `netsu-peccable` |
 
 ## 3. Adapt
 
@@ -50,20 +50,20 @@ read 2026-09-17).
   the main task.
 - **Navigation**: the pattern users expect on that platform (`references/new-ui.md` §5); the
   destinations stay the same.
-- **Input**: the right keyboard (`type`, `inputmode`, `enterkeyhint`: `references/mobile.md` §5),
-  no required keyboard shortcut on touch, shortcuts kept on desktop.
+- **Input**: the right keyboard for each field (`references/mobile.md` §5), and the keyboard never
+  covering the field being typed into at any size.
 - **Text**: the same strings in every context. A shorter label for a small screen is a new
   string, written through `references/copy-app.md` in every language.
 
 ## 4. Check each context once
 
-Emulated size and touch in the browser tool (`references/new-ui.md` §8), the desktop app window
-at its minimum and default sizes, a simulator for native. The main task, start to end, in each.
+A simulator for each size, and a real device for the one the product ships on most. The main task,
+start to end, in each.
 
-Emulation settles layout, not touch behaviour. Sticky hover, the tap delay, the tap highlight, the
-URL bar's effect on `vh`, input zoom, rubber-banding, safe areas and the software keyboard appear
-only on hardware (`references/mobile.md` Requirements). Anything about those that was checked only
-in the browser tool is reported `Not verified`, naming the device check it needs.
+A simulator settles layout, safe areas and whether the keyboard covers a field. The tap delay, the
+frame rate, rubber-banding, haptics and one-handed reach appear only on hardware
+(`references/mobile.md` Requirements). Anything about those checked only in a simulator is
+reported `Not verified`, naming the device check it needs.
 
 ## 5. Report and proof
 
@@ -72,8 +72,8 @@ in the browser tool is reported `Not verified`, naming the device check it needs
 
 | Context | Main task | Changes |
 |---|---|---|
-| Phone, 375 px | Completes | Row actions in a menu; table → list with detail view |
-| Touch tablet | Completes | Targets 44 pt; drag reorder gets move buttons |
+| Phone, 393 dp | Completes | Primary action moved into thumb reach; table → list with detail view |
+| Tablet, 1024 dp | Completes | Two columns; the bottom sheet becomes a side panel |
 ```
 
 Proof: one capture per context of the main task's key step; the `ui` scan with zero `block`;
@@ -83,9 +83,10 @@ Proof: one capture per context of the main task's key step; the `ui` scan with z
 
 | ❌ Default behaviour | ✅ What we want |
 |---|---|
-| The desktop layout shrunk to 375 px | Rethought for the phone task |
+| The phone layout stretched to 1024 dp | Rethought for the tablet task |
 | Features cut on mobile to make it fit | The same features, one step away |
 | A separate mobile copy of the screen | One screen that adapts |
-| Hover menus on a tablet | Visible actions or a menu button |
+| A long-press menu as the only path | A visible control doing the same job |
 | Breakpoints at device widths | Where the content stops fitting |
+| One platform's navigation on both | The pattern each platform's users expect |
 | A shorter English label only | A new string in every language |

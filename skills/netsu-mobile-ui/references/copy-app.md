@@ -182,6 +182,25 @@ node <skill dir>/scripts/scan.mjs copy <touched files> --address vous
 Locale files carry their language in their path. For strings inline in components, add
 `--lang <code>`, one run per UI language. `--address` applies to French only.
 
+Kotlin and Compose: pass the source folders (`composeApp/src`, plus any shared module that holds
+notification text) and `--source <code>`. A string class without a language suffix
+(`open class SettingsStrings`) is the source; `object SettingsStringsEn : SettingsStrings()` is
+English, keyed by member (`SettingsStrings.reset`), by `when` branch or by map key. A class that
+does not override a member shows the source text: `locale-missing` names those. `Lang.Fr ->`
+branches and `values-fr/strings.xml` are read too. Compare the count the scan reports against a
+grep of those files before citing it at all (`SKILL.md`, Requirements).
+
+Text written as calls is read when the helper names its parameters for languages:
+`fun show(key: String, fr: String, en: String)`, `fun tr(lang: Lang, fr: String, en: String)`,
+`class Name(val fr: String, val en: String)`. Each call is one entry and its languages are
+compared; a map named for a language gives that language's text. To keep text translatable later,
+write it that way: one helper, one parameter per language.
+
+A file whose text is content rather than interface (a liturgy, a book's titles, proper names)
+carries the comment `// scan: content`: typography, placeholders and missing translations are
+still checked, the product lexicon, title case and the address form are not. Write the French
+non-breaking space as an escape in the Kotlin string.
+
 1. Zero `block` findings. Read each `check` finding in context: the scan is a regex heuristic,
    it misses strings built at run time and can flag code. Never auto-fix from its output.
 2. Read every changed string aloud, in the order the user meets them. A string you would not say

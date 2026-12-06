@@ -74,7 +74,8 @@ Each line that fails is one finding, with every place it occurs.
     direction changes; user text in `<bdi>` (`references/words-any.md`, right-to-left).
 14. **Zoom.** Sizes and spacing in `rem`/`em`, so the layout scales with the user's text-size
     setting. Never `user-scalable=no` or `maximum-scale=1`. Text zoomed to 200%
-    still fits (WCAG 2.2 SC 1.4.4, read 2026-09-17).
+    still fits (WCAG 2.2 SC 1.4.4, read 2026-09-17). Following the operating system's own text-size
+    setting is a phone and tablet rule: `netsu-mobile-ui`.
 15. **Hierarchy and text on glass.** Hierarchy is weight, size and leading as a set, not size
     alone; weight adds presence without taking space. A display size is fluid:
     `font-size: clamp(2rem, 5vw, 4rem)`. Over a translucent surface, text gets higher contrast,

@@ -67,10 +67,7 @@ Paths under `scripts/` and `assets/` are relative to this skill's directory; com
 
 ## Rules that hold in every case
 
-**No vendor component reaches a screen.** A library primitive — Material, shadcn, a platform picker —
-is wrapped once in the project's own component, styled from `DESIGN.md`, and screens import only
-that wrapper. In a screen this task writes or touches, a direct library import is a `P1` finding;
-untouched screens are one finding listing the files, never a refactor.
+**No vendor component reaches a screen.** A library primitive — Material, shadcn, a platform picker — is wrapped once in the project's own component, styled from `DESIGN.md`, and screens import only that wrapper. In a screen this task writes or touches, a direct library import is a `P1` finding; untouched screens are one finding listing the files, never a refactor.
 
 **Read the design file first.** `DESIGN.md`, `VOICE.md` or a style guide the project names; in `PRODUCT.md`, a voice or look decision counts when it states what was chosen and why. No design file: run `references/setup.md` first. Every question, the package downloads of Requirements included, is asked at the start; unanswerable ones go at the end of the report with a recommended answer, and a declined download makes its check `Not verified`.
 
@@ -86,7 +83,15 @@ the task cannot be completed, data is lost, or the screen shows raw internals or
 
 **Show it, once.** A capture of the real render on the device, or the scan, before and after; one proof per change. What the skill could not observe is `Not verified`, with what is missing — never inferred from the code and written as seen. The scale and the cap apply to any case that reports findings; a case that builds something returns what it changed and its proof, and uses the scale only for what it could not fix. Findings carry `path/to/file:line`; one root cause is one finding, listing every place it occurs. Sort by severity, cut from the bottom at **15** and say how many were cut. Never padded to reach the cap.
 
-**No vendor component reaches a screen.** A library primitive — Material, shadcn, a platform picker —
-is wrapped once in the project's own component, styled from `DESIGN.md`, and screens import only
-that wrapper. In a screen this task writes or touches, a direct library import is a `P1` finding;
-untouched screens are one finding listing the files, never a refactor.
+## Anti-patterns
+
+| ❌ Default behaviour | ✅ What we want |
+|---|---|
+| A Material or library component imported into a screen | Wrapped once in the project's own component |
+| A verdict on feel read off the code | `Not verified`, naming the device check |
+| A simulator or a debug build called proof | A release build on hardware |
+| A browser page or a desktop app worked on here | `netsu-peccable`, said out loud, nothing built |
+| A look chosen from nothing: a gradient, glass, Inter | From `DESIGN.md`, or the project's nearest existing token |
+| Fifteen findings because the cap is fifteen | As many as are real |
+
+**No vendor component reaches a screen.** A library primitive — Material, shadcn, a platform picker — is wrapped once in the project's own component, styled from `DESIGN.md`, and screens import only that wrapper. In a screen this task writes or touches, a direct library import is a `P1` finding; untouched screens are one finding listing the files, never a refactor.

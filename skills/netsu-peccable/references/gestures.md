@@ -1,7 +1,11 @@
 # Gestures: drag, swipe and hold
 
 Motion an input drives while it is still happening. `references/motion.md` owns anything that
-animates on its own; load it for timing, easing and reduced motion. This file owns the pointer.
+animates on its own; load it for timing, easing and reduced motion. This file owns the pointer, in
+a browser or a desktop app: pointer events, `clientX`, `touch-action`, WCAG's pointer criteria. A
+gesture in a React Native, Expo, Compose, SwiftUI or UIKit app has different APIs and a different
+feel budget, and belongs to `netsu-mobile-ui` — stop and say so rather than translating the code
+below.
 
 ## 1. Does the gesture earn its place
 

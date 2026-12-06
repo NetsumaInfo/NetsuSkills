@@ -124,6 +124,9 @@ A button or menu named in a listing, or in the notes for the store's reviewers, 
 label the build shows. Image sizes (screenshots, promo tiles) come from the store's own page on
 the day you submit: they change, and blog posts copy old ones.
 
+A Chrome Web Store, Adobe Exchange or desktop-app listing is `netsu-peccable`; the limits for
+those stores are kept in both files and the rule below holds in both.
+
 **The screenshots are the listing.** Most people decide on them without reading a word, so the
 first three carry the whole product: what it does, what the user does, what they get. One idea
 per capture, with a caption of at most six words in the UI language, in the order a user would

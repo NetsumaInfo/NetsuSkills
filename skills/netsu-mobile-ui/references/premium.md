@@ -4,7 +4,7 @@ Load this when the request is about how the product *feels* rather than any one 
 cheap", "it looks vibe-coded", "it looks like a template", "make it feel high-end", "make people
 want to pay for it". It is a pass over a build that already works. For one screen that looks
 wrong, load `references/review-ui.md`; for values inside a screen that is already right, load
-`references/details.md`.
+`references/details.md`. A browser page or a desktop app is `netsu-peccable`, which has its own copy of this file.
 
 ## 0. Frame
 

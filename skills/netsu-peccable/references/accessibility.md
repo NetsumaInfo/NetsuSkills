@@ -3,7 +3,8 @@
 Check that every task works with a keyboard, a screen reader, zoom and reduced motion, and fix
 what fails. Load this only when the user asks for an accessibility check or fix ("a11y",
 "accessible", "keyboard", "screen reader", "RGAA", "WCAG"). Colour contrast is measured with
-`references/colors.md` §2.
+`references/colors.md` §2. On a phone or tablet app the API names, the screen readers (VoiceOver,
+TalkBack) and the system text-size setting are different: that audit is `netsu-mobile-ui`.
 
 ## 0. Frame
 

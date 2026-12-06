@@ -59,21 +59,13 @@ full path from the project root. Commands are POSIX shell (Git Bash on Windows).
 
 ## Rules that hold in every case
 
-**No vendor component reaches a screen.** A library primitive — shadcn, Base UI, Material, MUI —
-is wrapped once in the project's own component, styled from `DESIGN.md`, and screens import only
-that wrapper. In a screen this task writes or touches, a direct library import is a `P1` finding;
-untouched screens are one finding listing the files, never a refactor.
+**No vendor component reaches a screen.** A library primitive — shadcn, Base UI, Material, MUI — is wrapped once in the project's own component, styled from `DESIGN.md`, and screens import only that wrapper. In a screen this task writes or touches, a direct library import is a `P1` finding; untouched screens are one finding listing the files, never a refactor.
 
 **Read the design file first.** `DESIGN.md`, `VOICE.md` or a style guide the project names; in `PRODUCT.md`, a voice or look decision counts when it states what was chosen and why. No design file: run `references/setup.md` first. Every question, the package downloads of Requirements included, is asked at the start; unanswerable ones go at the end of the report with a recommended answer, and a declined download makes its check `Not verified`.
 
-**Words people say out loud, in every language.** The words of `DESIGN.md` (`### Words we use`),
-one per concept; any other term for that concept is a finding. **No default look** either: every
-visual choice comes from `DESIGN.md`, from the project's nearest existing token, or from options the
-user picked — never chosen silently.
+**Words people say out loud, in every language.** The words of `DESIGN.md` (`### Words we use`), one per concept; any other term for that concept is a finding. **No default look** either: every visual choice comes from `DESIGN.md`, from the project's nearest existing token, or from options the user picked — never chosen silently.
 
-**Never invent, stay in the frame.** No user counts, ratings, testimonials, logos, prices or
-features the project does not state. Change what the request names, reuse the project's own
-components and tokens, and stop where the loaded file says.
+**Never invent, stay in the frame.** No user counts, ratings, testimonials, logos, prices or features the project does not state. Change what the request names, reuse the project's own components and tokens, and stop where the loaded file says.
 
 **Show it, once.** One capture of the real render in a browser or app window before the change and one after, or the `scan.mjs` output in the mode the case file names; one proof per change. What the skill could not observe is `Not verified`, with what is missing — never inferred from the code and written as seen.
 
@@ -83,12 +75,17 @@ This page owns the output; the loaded file owns the checks. Same scale, same cap
 `P0` the task cannot be completed, data is lost, or the screen shows raw internals or a false claim
 · `P1` the task is hard or unclear · `P2` annoying, with a workaround · `P3` polish.
 
-The scale and the cap apply to any case that reports findings; a case that builds something returns
-what it changed and its proof, and uses the scale only for what it could not fix. Findings carry
-`path/to/file:line`; one root cause is one finding, listing every place it occurs. Sort by severity,
-cut from the bottom at **15** and say how many were cut. Never padded to reach the cap.
+The scale and the cap apply to any case that reports findings; a case that builds something returns what it changed and its proof, and uses the scale only for what it could not fix. Findings carry `path/to/file:line`; one root cause is one finding, listing every place it occurs. Sort by severity, cut from the bottom at **15** and say how many were cut. Never padded to reach the cap.
 
-**No vendor component reaches a screen.** A library primitive — shadcn, Base UI, Material, MUI —
-is wrapped once in the project's own component, styled from `DESIGN.md`, and screens import only
-that wrapper. In a screen this task writes or touches, a direct library import is a `P1` finding;
-untouched screens are one finding listing the files, never a refactor.
+## Anti-patterns
+
+| ❌ Default behaviour | ✅ What we want |
+|---|---|
+| A library component imported into a screen | Wrapped once in the project's own component |
+| A look chosen from nothing: a gradient, glass, Inter | From `DESIGN.md`, or the project's nearest existing token |
+| Every case file loaded to be thorough | One case, and only what its frame names |
+| A phone or tablet app worked on here | `netsu-mobile-ui`, said out loud, nothing built |
+| "Done, looks right" with no render | A capture before and after, or `Not verified` |
+| Fifteen findings because the cap is fifteen | As many as are real |
+
+**No vendor component reaches a screen.** A library primitive — shadcn, Base UI, Material, MUI — is wrapped once in the project's own component, styled from `DESIGN.md`, and screens import only that wrapper. In a screen this task writes or touches, a direct library import is a `P1` finding; untouched screens are one finding listing the files, never a refactor.

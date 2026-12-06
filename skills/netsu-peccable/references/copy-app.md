@@ -182,19 +182,6 @@ node <skill dir>/scripts/scan.mjs copy <touched files> --address vous
 Locale files carry their language in their path. For strings inline in components, add
 `--lang <code>`, one run per UI language. `--address` applies to French only.
 
-Data written as calls is read when the helper names its parameters for languages:
-`fun show(key: String, fr: String, en: String)`, `fun tr(lang: Lang, fr: String, en: String, he:
-String)`, `class Name(val fr: String, val he: String)`, `fun e(prefix, frName, frGist, enName,
-enGist, he)`. Each call is one entry and its languages are compared. A map named for a language
-(`val frenchSections = mapOf("Amidah" to "Amida")`) gives that language's text. So, to keep text
-easy to translate later, write it this way: one helper, one parameter per language.
-
-A file whose text is content, not interface (liturgy, a book's titles, proper names, a verse that
-says « Louez Hachem »), carries the comment `// scan: content`: typography, placeholders and
-missing translations are still checked, the product lexicon, title case and the address form are
-not. Write `\u00A0` in the
-Kotlin string for the French non-breaking spaces.
-
 1. Zero `block` findings. Read each `check` finding in context: the scan is a regex heuristic,
    it misses strings built at run time and can flag code. Never auto-fix from its output.
 2. Read every changed string aloud, in the order the user meets them. A string you would not say

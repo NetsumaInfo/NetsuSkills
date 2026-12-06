@@ -2,7 +2,7 @@
 
 Get a new user to the first moment the product proves itself, and let every screen before it earn
 its place. Load this only when the user asks about onboarding, first launch, a welcome flow, an
-empty first screen, hints or a tour. It does not teach the whole product.
+empty first screen, hints or a tour. It does not teach the whole product. A phone or tablet app — React Native, Expo, Compose, SwiftUI, UIKit — is `netsu-mobile-ui`, which has its own copy of this file.
 
 ## 0. Frame
 

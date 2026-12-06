@@ -2,7 +2,8 @@
 
 Build a surface that does not exist yet. Content comes before layout, and the look comes from
 `DESIGN.md` or from a direction the user picked. Script paths are relative to this skill's
-directory.
+directory. A browser page, a PWA, an extension or a desktop app is `netsu-peccable`, not this
+skill: stop and say so.
 
 ## 1. Read the design file
 
