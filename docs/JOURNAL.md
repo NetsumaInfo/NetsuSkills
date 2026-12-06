@@ -20,6 +20,8 @@ One entry per merged skill. Evidence that the three tests in rule 11 passed.
 | 2026-10-31 | `netsu-peccable` | unchanged | unchanged | not run | the P0–P3 scale and a 15-finding cap moved into the parent, where three children had each redefined the scale; **untested** |
 | 2026-10-31 | `netsu-implement` | unchanged | unchanged | not run | both verdict scales named in the parent, `argument-hint` added; **untested** |
 | 2026-10-31 | `netsu-memory-audit` | unchanged | unchanged | not run | the verdict scale moved out of `references/evidence.md` into the parent; **untested** |
+| 2026-12-06 | `netsu-mobile-ui` | 10/10 | 8/8 | not run on a screen | renamed from `netsu-rush-mobile-ui` and generalised; the critique found both skills claiming mobile web |
+| 2026-12-06 | `netsu-peccable` | 10/10 | 8/8 | not run on a screen | mobile cases handed to `netsu-mobile-ui`; `premium.md`, `dashboard.md`, `streaks.md` added; the vendor-component rule and its two scanner checks |
 
 ---
 
@@ -1455,6 +1457,95 @@ services, WorkManager, NNAPI, MediaStore) was considered and refused: the UI-fac
 here, the rest is either generic Android knowledge the model already has or project documentation
 that already exists in `docs/stack.md`. One mobile project does not justify a skill; a second one
 would.
+
+## `netsu-mobile-ui` — the platform split — 2026-12-06
+
+Built first as `netsu-rush-mobile-ui`, a self-contained copy for NetsuRush Mobile (2026-11-01), and
+never published: Netsuma asked for a general phone skill instead, with `netsu-peccable` kept for
+browser and desktop-app work. Renamed, and the NetsuRush Mobile junction repointed at the new
+folder, so that project still has one source.
+
+**The split.** `netsu-peccable` lost `mobile.md` and `compose.md` (to the recycle bin) and its
+description lost React Native, Compose and iOS; `netsu-mobile-ui` lost `shot-triage.md`, gained the
+three missing lexicons (`de`, `en`, `es`), and `compose-no-material.md` was rewritten off
+NetsuRush's own files — no `ShotTile.kt`, no Poco F5, no `gradle/libs.versions.toml` version
+asserted as fact. Each skill now carries the other's name under "Do NOT use for", and each routing
+page names the platform boundary: PWA, extension, Electron, Tauri and Swift-on-macOS stay in
+`netsu-peccable`; React Native, Expo, Compose, SwiftUI and UIKit go to `netsu-mobile-ui`.
+
+**Found by the critique pass.** Both skills claimed mobile web — `netsu-mobile-ui`'s description
+said "mobile web" while excluding "a browser page". That alone made "the login page looks
+AI-generated" and "make my dashboard look less cheap" coin-flips in a first routing run. Removing
+the clause and naming websites-on-a-phone as `netsu-peccable`'s fixed both. Also found: "Two load
+alongside the case" followed by three files; `gradle/libs.versions.toml` as the only Material test,
+which says nothing for a project declaring dependencies in `build.gradle.kts`; Swift in scope with
+no file and a scanner that cannot read `.swift`; "a new component only at its second real use"
+contradicting the new wrapper rule, which needs one at first use; a simulator claimed to reproduce
+nothing, when it does settle layout, safe areas and keyboard overlap. All fixed.
+
+**Still true from building it.** `scan.mjs copy` read 0 strings from Kotlin (measured 2026-11-01),
+so the skill now requires that count to be compared against a grep of the project's string
+resources before the scan is cited at all.
+
+**Proof.** PASS: both frontmatters parse, `name` matches the directory, descriptions 1 018 and 934
+characters, both parents at 94 and 92 lines, every child at 300 lines or under. PASS: routing from
+the nine installed descriptions alone, 10/10 on the trigger set and 8/8 on the non-trigger set, no
+ambiguous answer. PASS: `scan.mjs ui` runs from both copies on real projects — 129 findings over 40
+web files, 32 over 325 Compose files, and zero from the two new rules on either, which is correct
+in both (no component library in the web project, no Material in the Compose one). NOT PROVEN:
+either skill run end to end on a real screen under its new name.
+
+## `netsu-peccable` and `netsu-mobile-ui` — premium, dashboards, streaks, onboarding — 2026-12-06
+
+Netsuma sent five videos (Blox, French, 274 to 690 s) and asked for what they teach to land in the
+skills. Transcripts were pulled with `yt-dlp` (`fr-orig` auto-captions, json3) and read in full.
+Every figure a video gave was then checked against its own source before it was written down, which
+changed most of them: the "ATM study" is Kurosu & Kashimura, CHI '95, 252 raters, r = 0.589 and no
+ATM in the paper; NN/g says the first ten seconds decide, not that users decide in ten seconds;
+Duolingo's +0.38 % DAU is the company's own unchecked figure; Spotify's 200 million are "engaged
+users" in 24 hours, not openings; the onboarding and dashboard studies behind two of the videos are
+Mobbin's own library samples, with Mobbin itself saying it cannot prove causation. The videos are
+cited nowhere. Three claims were dropped for carrying no instruction — the dino game, the
+25-screen average as a target, the Tamagotchi count as anything but one line on attachment.
+
+**Three new children, in both skills.** `premium.md`, nine checks with a ranking and a verdict per
+check, each routing to the file that owns the fix. `dashboard.md`, three levels with nothing
+shipping at level 1, a mark table, and the screenshot test. `streaks.md`, one lever, the minimum
+action, a free grace rule, and the honest check that returns and real progress are measured
+separately. `onboarding.md` was rewritten rather than appended to (rule 17): its old anti-pattern
+"a five-screen welcome carousel" was the contradiction, so that line was edited, not corrected
+underneath. The mobile copies differ where the platform does: haptics as the second half of
+premium's movement check, store screenshots and seeded-data removal in `copy-pages.md`,
+one-handed reach in `adapt.md`.
+
+**The vendor-component rule.** Netsuma's own finding: the skill kept leaving library components in
+screens. `components.md` said "what the project already has, then the native element, then a vetted
+library", which permitted it, so that line was edited: a library primitive is wrapped once in the
+project's own component and screens import the wrapper. It is the hardest prohibition in both
+skills, so it sits at the top of each parent and again at the end, in the same words — rule 17's
+one allowed repetition, and the only one in either file. Two scanner rules enforce it:
+`vendor-component` flags an import from 22 component libraries outside the project's own component
+folder, `compose-material-import` flags `androidx.compose.material*` in Kotlin.
+
+**Found by the critique pass.** `premium.md` said "answered on a real run, never from reading the
+code" and then based two checks on the scanner; its frame promised a table that did not exist; its
+"anything with a cost" was undefined and had no `n/a` verdict for a product with no payment.
+`streaks.md` forbade touching the data model "beyond the counter", which its own grace rule needs
+more than, and forbade touching notifications while prescribing their timing. `dashboard.md`
+defined level 2 as "what to do about it" and then promoted blocks with comparisons, which are
+readings; it forbade changing how numbers are computed while asking for derived readings; its
+"comparison or nothing" never said against what. `onboarding.md`'s renumbering left two `(§3)`
+pointers aimed at the wrong section, and its new per-screen test would have cut the empty first
+screen it elsewhere calls the onboarding. All fixed; `components.md` was trimmed from 311 to 300
+lines to stay inside rule 2.
+
+**Proof.** PASS: every file inside rule 2's limits. PASS: the two new scanner rules on a fixture —
+a `@mui/material` and a `@radix-ui/react-dialog` import in `src/app/checkout.tsx` flagged, the same
+`@mui/material` import inside `src/components/` not flagged, `lucide-react` not flagged,
+`androidx.compose.material3` in a `.kt` file flagged. PASS: both scanners on two real projects with
+zero findings from those rules, which matches both codebases. NOT PROVEN: `premium.md`,
+`dashboard.md` and `streaks.md` followed end to end on a real screen, and the rule's effect on an
+agent that has only the skill.
 
 ## `netsu-taskbar-preview` — the icon in the real taskbar — 2026-10-28
 

@@ -4,8 +4,8 @@ Add, fix or remove movement in an interface. Read the `Motion:` line of `## Look
 (`minimal` or `standard`, with its durations). It wins over the defaults below.
 
 Four files carry the rest: `references/motion-recipes.md` for the per-component implementations,
-`references/gestures.md` for anything a finger drives, `references/mobile.md` for phones and
-React Native, `references/motion-words.md` when the request names motion vaguely ("make it pop",
+`references/gestures.md` for anything a finger drives, `netsu-mobile-ui` for phones and
+`references/motion-words.md` when the request names motion vaguely ("make it pop",
 "smoother", "more alive"). Load one only when the request is about it.
 
 ## 1. Does it earn its place
@@ -179,7 +179,7 @@ drop travel, scale, parallax and overshoot.
 - Large moving surfaces fade out while they travel and back in once settled. No full-viewport
   moving background, no slow loop near 0.2 Hz.
 - `prefers-reduced-transparency: reduce`: translucent surfaces go solid, `backdrop-filter: none`.
-  Autoplaying loops stop, and stop when they leave the screen. React Native: `mobile.md`.
+  Autoplaying loops stop, and stop when they leave the screen. React Native: `netsu-mobile-ui`.
 
 ## 7. Stagger
 

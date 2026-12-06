@@ -108,8 +108,6 @@ shadcn/ui projects keep their variable names; map instead of adding a second set
 | accent, accent-ink | `--primary`, `--primary-foreground` |
 | danger | `--destructive` |
 
-React Native: the same roles as keys of one theme object per scheme, read through a hook.
-
 ## 4. Shape: radius and elevation
 
 - One radius scale, two or three values, recorded in `## Look`. Pills only for chips and toggles.

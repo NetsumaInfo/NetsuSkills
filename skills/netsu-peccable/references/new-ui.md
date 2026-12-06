@@ -146,8 +146,7 @@ question. A request to plan without building stops here, with the content sheet 
 - Structure: one `h1`, headings in order, landmarks (`header`, `nav`, `main`, `footer`), a title
   per page, and focus moved to the new page's heading after a route change. A meaningful image
   says what it shows in `alt`; a decorative one has `alt=""`.
-- Touch targets: 24×24 CSS px at minimum (WCAG 2.2, SC 2.5.8); 44×44 pt on iOS and 48×48 dp on
-  Android for React Native.
+- Touch targets: 24×24 CSS px at minimum (WCAG 2.2, SC 2.5.8); 44 px on a touch screen.
 - No hand-drawn SVG people, scenes or blobs. A labelled grey placeholder until the real asset
   exists.
 
@@ -179,9 +178,9 @@ Platform notes:
   injected into a page lives in a shadow root, with `translate="no"` on its host, and is removed
   on teardown. The toolbar button
   has a title; its badge holds 4 characters at most. An options page saves as it changes.
-- React Native: no CSS. Tokens live in one theme object; the rules still apply.
-- Native mobile: the platform's navigation bars and back gesture, never blocked; safe areas
-  respected; the system text size followed; the platform's own pickers and switches. Check dark
+- Native mobile: not this skill — a React Native, Expo, Compose, SwiftUI or UIKit target is
+  `netsu-mobile-ui`. For a web view inside a native shell, the platform's navigation bars and back
+  gesture are never blocked; safe areas respected; the system text size followed. Check dark
   mode and large text on the simulator: `xcrun simctl ui booted appearance dark`,
   `adb shell settings put system font_scale 1.3`.
 

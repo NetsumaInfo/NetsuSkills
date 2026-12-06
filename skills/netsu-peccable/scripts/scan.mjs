@@ -26,7 +26,8 @@ copy  extracts the strings a user reads (code, locale catalogs in JSON or TS, ex
 contrast  prints the WCAG 2 ratio of each pair: hex, rgb(), hsl() or oklch(), a translucent text
       colour composited over its opaque background. Quote colours that contain spaces.
 ui    flags the generic AI look, focus, keyboard and transition mistakes, raw palette colors and
-      font settings in markup, styles and icon SVGs.
+      font settings in markup, styles and icon SVGs, and component-library primitives imported
+      outside the project's own component folder.
 
 Default path: src if it exists, else the current directory.
 Levels: block = wrong in any UI; check = often wrong, read it in context.
@@ -1270,6 +1271,17 @@ function addressRule(strings, wanted) {
 // ---------------------------------------------------------------- ui: rules
 
 const ICON_LIBS = ["lucide-react", "lucide-vue-next", "lucide-svelte", "react-icons", "@heroicons/react", "@tabler/icons-react", "@phosphor-icons/react", "phosphor-react", "@radix-ui/react-icons", "react-feather", "@mui/icons-material", "@fortawesome/react-fontawesome", "iconoir-react", "@iconify/react", "remixicon", "@remixicon/react"];
+// Component libraries. A primitive from one of these belongs inside the project's own component,
+// never imported straight into a screen: see references/components.md §2.
+const VENDOR_UI = [
+  /^@mui\/(?:material|joy|base|lab)/, /^antd(?:$|\/)/, /^react-bootstrap/, /^@chakra-ui\//,
+  /^@mantine\//, /^@radix-ui\/(?:react|themes)(?!-icons)/, /^@base-ui-components\//, /^@headlessui\//,
+  /^@heroui\//, /^@nextui-org\//, /^primereact/, /^@fluentui\//, /^vuetify/, /^element-plus/,
+  /^@ionic\//, /^react-native-paper/, /^@rneui\//, /^native-base/, /^@ui-kitten\//, /^@gluestack-ui\//,
+  /^@tamagui\//, /^react-native-elements/,
+];
+// Where a wrapper is allowed to live. Everything else is a screen.
+const OWN_COMPONENT_DIR = /\/(?:components?|ui|primitives|design[-_]?system|ds|widgets|atoms|molecules)\//i;
 const FONT_NAMES = "Inter|Roboto|Arial|Open Sans|Space Grotesk|Geist|Instrument Serif|Poppins|Montserrat";
 
 const UI_RULES = [
@@ -1279,6 +1291,7 @@ const UI_RULES = [
   { id: "compose-spatial-on-effect", ext: COMPOSE_EXT, level: "check", any: [/(?:default|fast|slow)SpatialSpec/], allNear: [/\b(?:\.alpha\(|animateColorAsState|\w*[Cc]olor\s*=|tint\s*=)/], hint: "a spatial spring overshoots and colour and alpha clamp: use the matching EffectsSpec" },
   { id: "compose-hardcoded-tween", ext: COMPOSE_EXT, level: "check", any: [/\btween\s*\(\s*(?:durationMillis\s*=\s*)?\d+/], hint: "a hand-set duration: read MaterialTheme.motionScheme, and keep tween for a progress fill or a marquee" },
   { id: "compose-hardcoded-color", ext: COMPOSE_EXT, level: "check", any: [/\bColor\(\s*0x[0-9a-fA-F]{6,8}/], hint: "a colour fixed in a composable: use the theme's role token so dark mode and states follow" },
+  { id: "compose-material-import", ext: COMPOSE_EXT, level: "check", any: [/^\s*import\s+androidx\.compose\.material3?\./], hint: "a Material component imported here: wrap it in the project's own component, or drop Material if DESIGN.md defines the look" },
   { id: "compose-lazy-no-key", ext: COMPOSE_EXT, level: "check", all: [/\bitems(?:Indexed)?\s*\(/], none: [/\bkey\s*=/], hint: "a lazy item with no key: state follows the position, not the item, so a reorder moves the wrong selection" },
   { id: "compose-small-target", ext: COMPOSE_EXT, level: "check", any: [/\.size\(\s*(?:[1-9]|[1-3]\d)\.dp/], allNear: [/\b(?:clickable|combinedClickable|toggleable|selectable)\b/], none: [/minimumInteractiveComponentSize/], hint: "an interactive target under 48 dp: minimumInteractiveComponentSize() before size, or sizeIn" },
   { id: "compose-wear-reduce-motion", ext: COMPOSE_EXT, level: "block", any: [/\bLocalReduceMotion\b/], hint: "LocalReduceMotion is Wear OS only: read Settings.Global.ANIMATOR_DURATION_SCALE on a phone" },
@@ -1410,6 +1423,10 @@ function scanUi(files) {
       for (const m of text.matchAll(/from\s+["']([^"']+)["']/g)) {
         const lib = ICON_LIBS.find((l) => m[1] === l || m[1].startsWith(`${l}/`));
         if (lib && !libs.has(lib)) libs.set(lib, { file: path, line, text });
+        const vendor = VENDOR_UI.find((re) => re.test(m[1]));
+        if (vendor && !OWN_COMPONENT_DIR.test(path.split("\\").join("/"))) {
+          add(line, "vendor-component", "check", `a component from ${m[1]} imported outside the project's own component folder: wrap it once there, styled from DESIGN.md, and import that wrapper`, text);
+        }
       }
       if (STYLE_EXT.has(ext) && /user-select\s*:\s*none/.test(text) && /(?:^|[\s,])(?:html|body|:root|\*|#root|#app)\s*(?:,[^{]*)?\{$/.test(selector.trim())) {
         add(line, "root-no-select", "check", "no text can be selected: keep user-select: none for toolbars, tabs and drag regions", text);

@@ -119,10 +119,9 @@ a W3C standard, so it is not the pass line here.
   translucent surfaces solid with `backdrop-filter: none`. `forced-colors` keeps the system
   colours; the focus outline rule is in `references/components.md` §5.
 - Browser chrome: `theme-color` per colour scheme matches the colour at the very top of the
-  page, not the brand colour; the tags are in `references/mobile.md`.
-- React Native: `useColorScheme()`. Adobe CEP: follow the host skin,
-  `new CSInterface().getHostEnvironment().appSkinInfo`, refreshed on
-  `com.adobe.csxs.events.ThemeColorChanged`.
+  page, not the brand colour.
+- Adobe CEP: follow the host skin, `new CSInterface().getHostEnvironment().appSkinInfo`, refreshed
+  on `com.adobe.csxs.events.ThemeColorChanged`.
 
 ## 6. Report and proof
 

@@ -182,13 +182,6 @@ node <skill dir>/scripts/scan.mjs copy <touched files> --address vous
 Locale files carry their language in their path. For strings inline in components, add
 `--lang <code>`, one run per UI language. `--address` applies to French only.
 
-Kotlin and Compose: pass the source folders (`composeApp/src`, plus any shared module that holds
-notification text) and `--source <code>`. A string class without a language suffix
-(`open class SettingsStrings`) is the source; `object SettingsStringsEn : SettingsStrings()` is
-English, keyed by member (`SettingsStrings.reset`), by `when` branch (`riteName.Sefard`) or by
-map key. A class that does not override a member shows the source text: `locale-missing` names
-those. `Lang.Fr ->` branches and `values-fr/strings.xml` are read too.
-
 Data written as calls is read when the helper names its parameters for languages:
 `fun show(key: String, fr: String, en: String)`, `fun tr(lang: Lang, fr: String, en: String, he:
 String)`, `class Name(val fr: String, val he: String)`, `fun e(prefix, frName, frGist, enName,
