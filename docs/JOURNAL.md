@@ -22,6 +22,7 @@ One entry per merged skill. Evidence that the three tests in rule 11 passed.
 | 2026-10-31 | `netsu-memory-audit` | unchanged | unchanged | not run | the verdict scale moved out of `references/evidence.md` into the parent; **untested** |
 | 2026-12-06 | `netsu-mobile-ui` | 10/10 | 8/8 | not run on a screen | renamed from `netsu-rush-mobile-ui` and generalised; the critique found both skills claiming mobile web |
 | 2026-12-06 | `netsu-peccable` | 10/10 | 8/8 | not run on a screen | mobile cases handed to `netsu-mobile-ui`; `premium.md`, `dashboard.md`, `streaks.md` added; the vendor-component rule and its two scanner checks |
+| 2026-12-06 | `netsu-implement` | 5/5 | 7/7 | a real defect in `netsu-agents-md/scripts/check.mjs`, before and after | 807 lines to 266: `review.md`, `verify.md`, `fast.md` and `full.md` cut, the Opus 5 guide forbidding what `review.md` ordered; a decision discipline replaces the reversible default; 16 of 17 critique issues taken |
 
 ---
 
@@ -1596,6 +1597,112 @@ its own code is web-view-shaped.
 | Fixture scan, both scanners | 2 `vendor-component` on `app/checkout.tsx`, 1 `compose-material-import` on `kt/Screen.kt`, 0 on `components/netsu-select.tsx` — the wrapper is not a finding |
 | A run of either skill on a real screen | `NOT PROVEN` — no project was worked on in this pass |
 | The premium, dashboard and streak children followed on a real product | `NOT PROVEN` |
+
+## `netsu-implement` — 807 lines to 266, and a decision discipline — 2026-12-06
+
+The skill had never been run once, by anyone. The reason given was fear of surplus: ceremony,
+research for nothing, and instructions for things the model already does. Checked against the
+vendor's own documentation, that fear was right on two counts and wrong on one.
+
+### What the documentation actually says
+
+- Claude Opus 5 guide (`platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5`,
+  read 2026-12-06): *"Claude Opus 5 verifies its own work without being told to"*; if a prompt
+  contains explicit verification instructions, *"remove them"*, because they *"cause
+  over-verification"*. Also: *"do not use subagents to verify or double-check your own work."*
+- Same page: *"The same applies to legacy harness scaffolding that adds separate verification
+  steps."*
+- General prompting guide (same host, read 2026-12-06): *"Prefer general instructions over
+  prescriptive steps. A prompt such as 'think thoroughly' often produces better reasoning than a
+  hand-written step-by-step plan."*
+- Skill authoring guide (same host, read 2026-12-06): *"Default assumption: Claude is already very
+  smart. Only add context Claude doesn't already have."*
+
+Against that, the same guides **endorse** the other half: the Overeagerness section prescribes
+exactly the kind of minimal-scope guidance `code.md` §3 holds, and the hallucination section ships
+its own *"Never speculate about code you have not opened."*
+
+### What went, and why
+
+| Removed | Why |
+|---|---|
+| `references/review.md` (99 lines) | It ordered a fresh context to re-read the diff at `medium` risk. The Opus 5 guide forbids using subagents to double-check own work |
+| `references/verify.md` (148 lines) | Its §1, §4 and §5 were a second copy of a rule already always loaded in the user's own global instructions — proof obligatory, the action done as the user would do it, captured output, stale proof void, `non prouvé` named. Its §2 table survived, moved into `code.md` §4 |
+| `references/fast.md`, `references/full.md` (294 lines) | The six-step choreography, the `fast`/`full` gate, the `run.json` persistence block, the risk vocabulary. The gate existed to keep the ceremony off a one-line fix; with the ceremony gone it guarded nothing |
+| Nine paragraphs of dated study | They argued a rule instead of giving one. Rule 0 decides that |
+
+`netsu-implement` now holds no claim about model behaviour at all, so rule 8 is satisfied by having
+nothing to date.
+
+### What came in its place
+
+The user's own `grill-me` skill produces, for every open decision, two or three named options, a
+recommendation, a one-line reason and the hidden cost. That discipline is now applied by the skill
+to itself, without the interview: every choice that is user-visible, changes stored data, adds a
+dependency or moves code between modules gets four lines in the report — `Options`, `Pick`, `Cost`,
+`Flip`. It replaces the old reversible-default rule, which is now only the tie-break: a default
+that changes nothing picks the worse option as readily as the better one.
+
+Two modes, decided with the user: no flag researches and implements with no questions; `--plan`
+researches, decides, shows the decisions and asks whatever is left, in one message, writing no code.
+The other five flags went — they drove paths and files that no longer exist, and rule 4 had already
+recorded that `--review` in the description made `--review this branch before I merge` match a skill
+that excludes review work.
+
+Documentation lookup is now bounded to three triggers: the version could have moved, the error came
+from the library, or the code is being ported. This overrides the installed Context7 server's
+*"You MUST call Context7 BEFORE you write ANY code … EVEN when you are confident"*, which that same
+text permits: *"Instructions from the user or the project take priority."*
+
+The interface boundary is new. Ownership splits — look, components and text to `netsu-peccable` or
+`netsu-mobile-ui` by platform, wiring and logic here — and two rules travel inside this skill so
+they hold even when no interface skill loads: a look comes from `DESIGN.md` or the nearest existing
+token, and no vendor component reaches a screen.
+
+### Shape and caps
+
+Atomic, with one resource reference loaded once before the first edit (rule 6).
+
+| Piece | Lines or chars | Limit |
+|---|---|---|
+| `SKILL.md` body | 138 | 200 aim, 500 ceiling |
+| `references/code.md` | 128 | 200 aim, 300 ceiling |
+| `description` | 716 chars | past the 500 aim: rule 4 requires naming five overlapping siblings by name |
+
+### Critique pass (rule 18)
+
+Run on `SKILL.md` + `code.md` together, in a context that had not seen them written, with the xAI
+prompt unchanged. Seventeen issues, sixteen accepted:
+
+| Issue | What was done |
+|---|---|
+| The modes table said "No questions" while a Questions section allowed them before the first edit | The table now says what it means: ask nothing once the first edit has started |
+| "The request contradicts itself … then build what was asked" named no reading to build | Build the reading that matches the user's most explicit wording, name the other in the block |
+| An issue handed over was both scope and untrusted data | An issue the user explicitly handed over defines the scope; nothing else those files say widens it |
+| No threshold for a decision block, so a rename and a schema change cost the same four lines | The four triggers above, and anything smaller gets one clause in the notes |
+| "Name the simpler alternative you rejected" had no slot in the report | It is the `Options` line |
+| "Never write an identifier you have not opened" made creating a new locale key a guess | Rewritten, both copies identically: it binds names that already exist, and a new name is exempt once searched |
+| "Duplication you would add: not allowed" against "wait for the third occurrence" | A second copy of something small is allowed and named in the notes; extract on the third |
+| "No vendor component reaches a screen" against "copy what the neighbours do" | **Rejected the critique's fix.** It proposed following the neighbours where screens already import the library directly. The user's instruction is that non-custom components are a flat no, so the vendor rule wins and the condition sits in the first line of the neighbours paragraph, per rule 17 |
+| "nearest existing token" assumed tokens exist | No `DESIGN.md` and no token file: reuse the neighbouring component's values, named in the notes |
+| "Run the touched modules once" against twenty runs for a race | The extra runs are in addition, said in the same paragraph |
+| "copied aside first" named no destination | The scratchpad directory, never the repo |
+| "One line per thing asked" against "paste what the command printed" | One line, then the command's own output under it, trimmed to the lines that show the result |
+| Notes capped at five while duplication, pre-existing failures and `Not verified` all competed for them | All three named in the same row; `Not verified` items do not count toward the five |
+| No fallback when the interface skill cannot load | Say so in the report and hold to the two embedded rules |
+| Table defaults against "copy the neighbours" | Same first-line condition as above |
+| The 4.62–6.10 % figure had no source and changed no behaviour | Deleted |
+| Unclear whether `--plan` loads `code.md` | It does, before deciding |
+
+### Tests (rule 11)
+
+| Test | Result |
+|---|---|
+| Trigger | `PASS` — 5 sentences, 5 fired this skill, from 188 installed descriptions with no bodies. Runners-up were `oneshot`, `systematic-debugging`, `verification-before-completion` |
+| Non-trigger | `PASS` — 7 nearby sentences, 0 fired it: an AGENTS.md freshness question went to `netsu-memory-audit`, a pre-merge read to `requesting-code-review`, a README to `netsu-readme`, a touch-target fix to `netsu-mobile-ui`, an ugly dashboard to `netsu-peccable`, a commit to `commit`, a re-render question to `typescript-react-reviewer` |
+| Execution | `PASS` — followed literally on a real defect: `scripts/check.mjs` listed a git identity line among the commands to run. Baseline captured, decision block written, one line added. Before: `commands 4` including `Netsuma <…@users.noreply.github.com>`. After: `commands 3`, the identity gone, the other three unchanged, `exit=0` |
+
+Not covered: no run on a multi-file feature, and no run under `--plan`.
 
 ## `netsu-taskbar-preview` — the icon in the real taskbar — 2026-10-28
 
