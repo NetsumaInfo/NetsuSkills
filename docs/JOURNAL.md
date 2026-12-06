@@ -23,6 +23,7 @@ One entry per merged skill. Evidence that the three tests in rule 11 passed.
 | 2026-12-06 | `netsu-mobile-ui` | 10/10 | 8/8 | not run on a screen | renamed from `netsu-rush-mobile-ui` and generalised; the critique found both skills claiming mobile web |
 | 2026-12-06 | `netsu-peccable` | 10/10 | 8/8 | not run on a screen | mobile cases handed to `netsu-mobile-ui`; `premium.md`, `dashboard.md`, `streaks.md` added; the vendor-component rule and its two scanner checks |
 | 2026-12-06 | `netsu-implement` | 5/5 | 7/7 | a real defect in `netsu-agents-md/scripts/check.mjs`, before and after | 807 lines to 266: `review.md`, `verify.md`, `fast.md` and `full.md` cut, the Opus 5 guide forbidding what `review.md` ordered; a decision discipline replaces the reversible default; 16 of 17 critique issues taken |
+| 2026-12-06 | `netsu-agents-md` | 4/4 | 2/2 | `scripts/check.mjs` on two real instruction files | new skill, writes the file while `netsu-memory-audit` keeps the audit; beat `agents-md` and `create-agentsmd` on routing; the run found two defects in its own script |
 
 ---
 
@@ -1703,6 +1704,71 @@ prompt unchanged. Seventeen issues, sixteen accepted:
 | Execution | `PASS` — followed literally on a real defect: `scripts/check.mjs` listed a git identity line among the commands to run. Baseline captured, decision block written, one line added. Before: `commands 4` including `Netsuma <…@users.noreply.github.com>`. After: `commands 3`, the identity gone, the other three unchanged, `exit=0` |
 
 Not covered: no run on a multi-file feature, and no run under `--plan`.
+
+## `netsu-agents-md` — writing the instruction file, against the vendor's own numbers — 2026-12-06
+
+New skill. The gap: the installed `agents-md` skill creates these files, and it carries
+`disable-model-invocation: true`, so it never fires on its own; the user's global instructions had
+to route to it by hand and then cancel one of its sections out loud, from a different file. Both are
+failures this repo has rules against (rule 5, rule 19).
+
+Writes the file. `netsu-memory-audit` keeps the audit, exactly as `netsu-readme` writes READMEs and
+hands freshness to the same skill — the boundary is parallel across all three, which is what lets
+rule 4's "Do NOT use for" clauses stay consistent.
+
+### What the research changed
+
+| Finding | Source, read 2026-12-06 | What it put in the skill |
+|---|---|---|
+| Claude Code reads `AGENTS.md` **only when no `CLAUDE.md`** exists in the working directory or above | Claude Code memory documentation | A plain `AGENTS.md` is invisible on a repo holding both, so the table always pairs it with a bridge |
+| The bridge is `@AGENTS.md`, and the documentation prefers the import to a symlink **on Windows** | same | The symlink the installed skill prescribes is now an anti-pattern row. The user works on Windows |
+| Discovered files are **concatenated, not overridden**; where they conflict the agent *"may follow either one"* | same | One home per rule across the whole hierarchy, and a contradiction is fixed by editing the older line |
+| Target **under 200 lines**; past it files *"consume more context and reduce adherence"*, with a startup and `/status` warning | same | The ceiling. The house budget is 60, never past 100 |
+| Nested and path-scoped files carry a hard cap — 40 000 characters at a 200K window — past which only the start arrives | same | The script reports the character count against it |
+| Architecture and file layout are listed under what you can **stop** writing, because the agent reads the repository | Claude Code best practices | The first row of the "does not earn a line" table, and the first cut in the shortening order |
+| An instruction file carries *"no guarantee of strict compliance"* | Claude Code memory documentation | A prohibition that must not be breached belongs in a hook or a deny rule, not in the file |
+| The `AGENTS.md` standard itself prescribes **no sections, no template and no length**, and names no relation to `CLAUDE.md` | `agents.md`, and `agentsmd/agents.md` on GitHub | Every number in this skill is a house number, and says so. Claude Code is not on the standard's supporter list |
+
+### Shape and caps
+
+Atomic, one script. 166 body lines against the 200 aim. Description 629 characters, past the 500
+aim because rule 4 requires naming four overlapping siblings.
+
+Collision check (rule 4): three installed skills overlap — `agents-md`, `create-agentsmd` and
+`rules-manager`. They are not named in the description, because that clause declines cases, not
+rivals; the routing test below measures which one wins instead.
+
+### Critique pass (rule 18)
+
+Ten issues, all accepted. The sharpest: the line budget had **three** different stopping points
+(the opening line, §5, and the script), which rule 17 forbids — one number now, stated once at the
+top, and §5 points back to it. Also closed: `node` missing from `Requirements`; "run every command"
+colliding with `Not verified` and with "never change the repository" (now: deploy, publish, delete
+and credential-needing commands go in under a `Not run` label, and a command that fails does not go
+in the file at all); nested files created both "only where the user named" and "whenever a subtree
+has its own commands"; "which agents read this repository" naming no evidence (now five concrete
+paths); the both-exist row not saying which file keeps the content; `argument-hint` never explained
+in the body; two rows depending on a session history the Frame said never to ask for; the
+root-relative path rule disagreeing with how the script resolves paths in a nested file; and a bare
+`<skill dir>` placeholder.
+
+### Tests (rule 11)
+
+| Test | Result |
+|---|---|
+| Trigger | `PASS` — 4 sentences, 4 fired this skill from 188 descriptions with no bodies, beating `agents-md` twice, `codex-environment` once and `rules-manager` once |
+| Non-trigger | `PASS` — "est-ce que mon AGENTS.md est encore à jour par rapport au code ?" went to `netsu-memory-audit`, and "écris le README de ce projet" to `netsu-readme` |
+| Execution | `PASS` — `scripts/check.mjs` run on two real instruction files. On this repo's own `AGENTS.md`: 64 lines, "past the target by 4", 6 paths all resolving, 1 placeholder skipped, `exit=0`. On the user's global `CLAUDE.md`: 77 lines, 7 732 characters, 16 paths, one `MISSING` |
+
+The execution run found two defects in the script itself, both fixed and re-run: it took `/nom` (a
+slash command) for a path, and it resolved every path against the file's own directory, which is
+wrong for a user-scope file whose paths point into a project — hence `--root`. The one `MISSING` that
+survives is a third root: the file names `docs/use-in-your-project.md` under a different repository
+entirely, which exists. A file naming paths under two or more roots cannot be fully checked by one
+run, and the skill now says so and asks for those to be read by eye.
+
+Not covered: no run that wrote a file from scratch, and no `/context` check that a written file
+actually loads.
 
 ## `netsu-taskbar-preview` — the icon in the real taskbar — 2026-10-28
 
