@@ -224,13 +224,12 @@ dependency for one fade.
   Keyframes are for genuinely one-off motion.
 - Exit animations need the element mounted: the library's presence component, Radix
   `data-state="closed"` with an exit transition, or `@starting-style` with
-  `transition-behavior: allow-discrete` (Chromium 117+, so not in Adobe CEP panels).
+  `transition-behavior: allow-discrete`.
 - An interrupted animation restarts from the **live on-screen value**, never from the target.
 - Motion `x`/`y`/`scale` shorthands: hardware-accelerated from Motion 14.2.0 (changelog
   2026-10-13, read 2026-11-01). Below that version they run on the main thread and drop frames on
   a busy page — then animate the full `transform` string. Check the installed version before
   reporting it.
-- Adobe CEP 11 and 12 (Chromium 88 and 99) support `prefers-reduced-motion`; test in the host app.
 
 ## 10. Order of fixes
 

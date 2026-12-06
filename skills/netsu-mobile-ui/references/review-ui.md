@@ -24,11 +24,11 @@ running the app.
 
 | Allowed to run it | Do |
 |---|---|
-| Yes, web | Screenshot the main task at 375 px and 1280 px, in each colour scheme the product ships. Capture the states from §5 |
-| Yes, desktop app (Tauri, Electron) | The window at its smallest supported size and at its default size |
-| A static build already on disk | Open the HTML file in the browser tool; nothing to start |
-| A browser extension | Loading it unpacked is running the app. A popup opened as a file shows `__MSG_` keys, not text: do not report that as seen |
-| No, or it will not start | Read the components and routes. The report opens with "Code-only review: nothing was rendered." |
+| Yes, on a real device | Screenshot the main task on the slowest device the project supports, in each colour scheme it ships. Capture the states from §5. A release build where feel is in scope |
+| Yes, on a simulator or emulator | Layout, safe areas, keyboard overlap and both colour schemes are settled here. Tap delay, scroll, frame rate and haptics are `Not verified`, naming the device run that is missing |
+| Expo Go or a dev client | Running the app, and a debug build: everything about feel stays `Not verified` |
+| A tablet is in scope | The phone width and the tablet width, and the orientation the app allows (`references/adapt.md`) |
+| No, or it will not build | Read the screens and the navigation graph. The report opens with "Code-only review: nothing was rendered." |
 
 When the project has Playwright, one capture per size and scheme. `npx playwright` may download
 a browser: ask first. `<scratch>` is the session's scratch folder, never the project.
@@ -72,7 +72,7 @@ value, report the counts, and read one example per group.
 
 Load `references/ai-look.md`.
 
-1. **Five seconds.** Look at the 1280 px capture for five seconds (code-only: the top of the
+1. **Five seconds.** Look at the phone capture for five seconds (code-only: the top of the
    route's JSX). Write what the screen is for and where the primary action is. Failing either is
    a finding.
 2. **Hierarchy.** One primary action per region. Heading steps visible at a glance. The number or
@@ -92,7 +92,8 @@ Load `references/ai-look.md`.
   throttled, a fixture with `[]`, a mocked 500. Code-only: find the branches (`isLoading`,
   `error`, `.length === 0`, a `catch`); a missing branch is a finding.
 - **Stress.** A 100-character name, the French strings (15 to 35% longer than English; Crowdin,
-  LocaleProof, 2026), 375 px, `prefers-reduced-motion: reduce`, dark mode, text zoomed to 200%
+  LocaleProof, 2026), the smallest supported phone, reduced motion on, dark mode, the OS text size
+  at its largest
   and a 320 px wide viewport with no sideways scroll (WCAG 2.2 SC 1.4.4 and 1.4.10, read
   2026-09-17), Windows high contrast
   (`forced-colors: active`). A desktop app skips what it cannot have: no offline test for an app
@@ -151,7 +152,7 @@ and "Dead strings" sections of `references/review-copy.md` follow "Scan hits dro
 ```markdown
 ## UI review: <screen>
 
-Seen: 375 and 1280 px, light and dark | Code-only review: nothing was rendered.
+Seen: the smallest phone and the tablet, light and dark | Code-only review: nothing was rendered.
 Design file: <DESIGN.md | drafted from this code, at the end of this report>
 Verdict: <one line: the biggest problem, and whether the screen does its job>
 

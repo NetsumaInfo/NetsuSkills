@@ -24,6 +24,7 @@ One entry per merged skill. Evidence that the three tests in rule 11 passed.
 | 2026-12-06 | `netsu-peccable` | 10/10 | 8/8 | not run on a screen | mobile cases handed to `netsu-mobile-ui`; `premium.md`, `dashboard.md`, `streaks.md` added; the vendor-component rule and its two scanner checks |
 | 2026-12-06 | `netsu-implement` | 5/5 | 7/7 | a real defect in `netsu-agents-md/scripts/check.mjs`, before and after | 807 lines to 266: `review.md`, `verify.md`, `fast.md` and `full.md` cut, the Opus 5 guide forbidding what `review.md` ordered; a decision discipline replaces the reversible default; 16 of 17 critique issues taken |
 | 2026-12-06 | `netsu-agents-md` | 4/4 | 2/2 | `scripts/check.mjs` on two real instruction files | new skill, writes the file while `netsu-memory-audit` keeps the audit; beat `agents-md` and `create-agentsmd` on routing; the run found two defects in its own script |
+| 2026-12-06 | `netsu-mobile-ui` | unchanged | unchanged | not run: no device here | `performance.md` rewritten for native from Android, Apple, React Native and Compose primary pages; 46 lines of desktop and web residue cleared out of 11 children; **untested on a device** |
 
 ---
 
@@ -1769,6 +1770,90 @@ run, and the skill now says so and asks for those to be read by eye.
 
 Not covered: no run that wrote a file from scratch, and no `/context` check that a written file
 actually loads.
+
+## `netsu-mobile-ui` — the web residue, and a performance file that measures a phone — 2026-12-06
+
+The platform split renamed the skill and re-aimed its parent, but the 43 children were copied before
+they were re-aimed. This is the sweep.
+
+### `references/performance.md`, rewritten
+
+It measured a browser: LCP, INP, CLS, Lighthouse, `srcset`, `loading="lazy"`, `font-display: swap`,
+hydration, WAAPI, `transition: all`, animated CSS custom properties, `will-change`, and a section on
+Adobe CEP panels. None of that exists in a Compose or SwiftUI app, and the React Native parts were
+the web's versions of them. 226 lines to 156.
+
+Every number now comes from a primary page, each read 2026-12-06:
+
+| Number | Source |
+|---|---|
+| A start is **excessive** at 5 s cold, 2 s warm, 1.5 s hot | Android vitals, app startup time |
+| A UI frame over **16 ms** is slow; over **700 ms** it is frozen | Android vitals, slow rendering |
+| Frame deadline **16 ms / 11 ms / 8 ms** at 60, 90 and 120 Hz | Android jank |
+| `FrameTimingMetric` gives `frameOverrunMs` (API 31+, positive means dropped) and `frameDurationCpuMs`, at P50, P90, P95, P99 | Macrobenchmark metrics |
+| `StartupTimingMetric` gives `timeToInitialDisplayMs` and `timeToFullDisplayMs` as min, median, max | same |
+| Macrobenchmark refuses a debuggable target, and Google discourages emulators | Macrobenchmark overview |
+| Baseline Profiles: about **30 %** faster code execution from the first launch — Google's own figure, no benchmark cited | Baseline Profiles overview |
+| Apple states **no** launch-time target; Organizer gives P50 and P90; the Instruments template is **App Launch** | Reducing your app's launch time |
+| Apple's hang rate counts pauses over **250 ms** and captures a report at **1 s**; the hitch ratio is in milliseconds per second | Analyzing responsiveness; MetricKit |
+| `useNativeDriver` runs on the UI thread, carries only `transform` and `opacity`, and defaults to **false** "for legacy reasons" | React Native animations |
+| The JS thread unresponsive for one frame *is* a dropped frame; Perf Monitor shows the JS and UI rates separately | React Native performance |
+| Compose lazy items need a unique, deterministic, Bundle-saveable `key` — never an index, never `hashCode()` — and a `contentType`; Layout Inspector shows composition and skip counts from API 29 and Compose 1.2.0 | Compose best practices; Compose debugging |
+
+Three figures were asked for and **not** written, because no primary page stated them: the
+percentage-of-sessions thresholds for slow start and slow frames, Google's hot-start number where
+the vitals page and the Play Help article disagree, and Apple's hitch bands.
+
+The file no longer owns what another child owns (rule 19): React Native off-thread work stays in
+`mobile.md` §15, Compose lazy lists in `compose.md` §8, Compose motion in `compose.md` §1–§2, loading
+placeholders in `states.md`. `performance.md` measures, names the one cause, and points.
+
+### 46 lines of desktop and web, out of eleven children
+
+| File | What left |
+|---|---|
+| `visual.md` | §6 was an Adobe CEP Chromium support table. It is now the OS floor: `minSdk`, the Xcode deployment target, the Expo SDK floor, and a named fallback below it. Five other children point at §6, so replacing it beat deleting it |
+| `new-ui.md` | The Tauri webview bullet, the CEP bullet, the browser-extension-popup bullet, and a screenshot table whose rows were a dev server, a `file://` URL and a CEP panel. The table is now simulator, `adb`, and a phone on the cable, with the line that a simulator settles layout and nothing about feel |
+| `review-ui.md` | The "allowed to run it" table was web, Tauri, a static build and an extension. Now: a real device, a simulator, Expo Go or a dev client, a tablet, and code-only |
+| `copy-pages.md` | Three Chrome Web Store rows, the Adobe Exchange row, its unverified-limits paragraph, its reader bullet, and the CEP and UXP manifests in the fact-sheet row |
+| `colors.md` | The CEP host-skin API. Replaced by `useColorScheme()`, `isSystemInDarkTheme()` and `@Environment(\.colorScheme)`, with the note that none of them is a stored setting |
+| `components.md`, `effects.md`, `layout.md`, `motion.md`, `typography.md` | CEP Chromium gates, container queries, and `375 px` / `1280 px` / window sizes as the widths to check — now the smallest supported phone, the default phone, and the tablet where one ships |
+
+One mention of CEP survives on purpose, in `new-ui.md`: the line saying a browser page, a PWA, an
+extension, a Tauri or Electron app and a CEP panel are all `netsu-peccable`. That is the boundary,
+not residue.
+
+### Critique pass (rule 18)
+
+Run on the rewritten `performance.md` in a context that had not seen it written, xAI prompt
+unchanged. Twelve issues, all twelve taken. The three that mattered:
+
+- **A factual error.** The report template read `Pixel 7a, … 120 Hz`. The Pixel 7a panel is 90 Hz,
+  so an agent copying the template would have recorded a refresh rate the device does not have.
+- **Cold, warm and hot meant two different things** in the same file — the start type in §1 and the
+  thermal state in §1, §3, §4 and §5. Both are now named, and the file says they are never mixed.
+- **"The commonest single cause of mobile jank"** had no source, in a file whose second paragraph
+  promises every figure is sourced. Deleted; the driver is now "the cheapest fix on this list".
+
+Also closed: "stop at the first cause" against "report the others with their size" (a cause never
+measured is `read from code`, with no size); no stated target where the vendor publishes none (the
+Before number on the same device); nothing said about having no device (stop at the cause read from
+code, `Not verified`, name the missing run); "Never changes the behaviour" against the fixes the file
+itself prescribes; a Baseline Profile recommended while only a dependency was listed as needing a
+proposal; `contentType` wrongly described as unique; SwiftUI and UIKit missing from the re-render
+cause; and "the slowest device the project supports" never saying where to read it.
+
+### Tests (rule 11)
+
+| Test | Result |
+|---|---|
+| Trigger | `unchanged` — no description, `SKILL.md` or routing row was touched |
+| Non-trigger | `unchanged`, same reason |
+| Execution | **not run.** No Android or iOS device is attached to this machine, so not one number in the file was taken. `NOT PROVEN`: the blocker is a phone |
+
+The user has to run it: `netsu-mobile-ui` on a slow screen of NetsuRush Mobile, on hardware, in a
+release build. Until then this file is correct against the vendors' pages and unproven against a
+device.
 
 ## `netsu-taskbar-preview` — the icon in the real taskbar — 2026-10-28
 

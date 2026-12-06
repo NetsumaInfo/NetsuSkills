@@ -42,7 +42,7 @@ one. No code before the answer.
   canvas or WebGL only when nothing lighter works.
 - Content is visible without the effect: no `opacity: 0` waiting for a script
   (`references/motion.md` §1).
-- A fallback for browsers without support, and for CEP panels and older webviews
+- A fallback below the project's `minSdk` or deployment target, named
   (`references/visual.md` §6).
 - Check it in the browser tool while building; an ambitious effect rarely works on the first try.
 
@@ -53,7 +53,7 @@ one. No code before the answer.
 - Frames stay smooth during the effect, and LCP and CLS do not get worse
   (`references/performance.md` §1).
 - Keyboard and screen-reader users reach the same content.
-- It still works at 375 px and in every UI language.
+- It still works on the smallest phone the project supports and in every UI language.
 
 ## 5. Record and report
 

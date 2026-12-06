@@ -38,7 +38,7 @@ behaviour left intact. One that only re-exports is an import with a new name.
 
 Precedence for what goes *inside* the wrapper: what the project already has, then the native
 element, then a vetted library. Ask before installing any new dependency. The picks assume
-React and Tailwind; for Adobe CEP, Tauri or React Native, check compatibility first.
+React Native; for Compose or SwiftUI, find the platform's own control first.
 
 | Job | Pick |
 |---|---|
@@ -141,9 +141,8 @@ No icon: reserve the spinner's slot, or overlay the spinner and keep the label i
 
 - Menus, selects, popovers and tooltips render in a portal, a `<dialog>`, or the popover API.
   Inside an `overflow: hidden` or `overflow: auto` parent, an absolute dropdown gets clipped.
-- Old engines: CEP 11 embeds Chromium 88, CEP 12 Chromium 99 (Adobe CEP-Resources); `popover`
-  needs Chromium 114, Tailwind v4 targets Chrome 111+ (tailwindcss.com; both read 2026-09-16). In
-  a CEP panel use a portal; Tauri renders with the OS webview.
+- Old OS versions: a control or modifier added in a recent Android or iOS release needs a
+  fallback below the project's `minSdk` or deployment target (`references/visual.md` §6).
 
 When `DESIGN.md` is silent, use these **fallbacks**, and write the value you picked back into
 `## Look`. They are a floor for product UI, not a taste:
@@ -265,9 +264,9 @@ alone (React Doctor `design-no-vague-button-label`).
 ## 8. Proof
 
 1. Render every state from the contract on one page: a fixture page, a story, or a temporary route
-   such as `/_states/<component>`, deleted afterwards unless the user keeps it. Capture it at
-   375 px and at desktop width — emulate the width, never resize the window (`references/new-ui.md`
-   §8) — with the long French label in it (full method: `references/stress-test.md`).
+   screen, deleted afterwards unless the user keeps it. Capture it on the smallest phone the
+   project supports and, where one ships, at tablet width (`references/adapt.md`), with the long
+   French label in it (full method: `references/stress-test.md`).
 2. Keyboard only: reach, activate, open, close. Write where focus went after each step.
 3. Scan the files you touched. Zero `block` findings. The scan is a regex heuristic that misses
    run-time strings and can flag code: read each finding in context, never auto-fix from it.

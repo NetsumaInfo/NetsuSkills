@@ -156,7 +156,7 @@ question. A request to plan without building stops here, with the content sheet 
 
 1. Tokens: add or complete them with `references/visual.md` §3, then `references/colors.md`,
    `references/typography.md` and `references/layout.md`. Instances use tokens only.
-2. The layout shell at 375 px and 1280 px.
+2. The layout shell on the smallest supported phone, and at tablet width where one ships.
 3. Components through `references/components.md`, each with its states from
    `references/states.md`.
 4. The strings from step 3, then a copy pass on the rest.
@@ -167,19 +167,11 @@ large ones; `loading="lazy"` below the fold only, never on the hero; never an em
 
 Platform notes:
 
-- Tauri v2: the webview is WebView2 on Windows, WKWebView on macOS, WebKitGTK on Linux. Check
-  CSS support against the oldest one you ship. `user-select: none` only on toolbars, tabs and
-  drag regions: file names, paths, errors and logs stay selectable (house rule; scan
-  `root-no-select`).
-- Adobe CEP panels run old Chromium (CEF 88 in CEP 11, 99 in CEP 12). Tailwind v4 needs
-  Chromium 111 (tailwindcss.com/docs/compatibility, read 2026-09-16), so a CEP panel uses
-  Tailwind v3 or plain CSS with hex values. Follow the host's panel colours.
-- Browser extension popups: set the width in CSS (Chrome caps a popup at 800×600 px) and keep
-  the primary action visible without scrolling. A popup closes on the first click outside:
-  it draws at once and saves every input as it changes. A side panel has no fixed width. UI
-  injected into a page lives in a shadow root, with `translate="no"` on its host, and is removed
-  on teardown. The toolbar button
-  has a title; its badge holds 4 characters at most. An options page saves as it changes.
+- The OS floor: read `minSdk` in `build.gradle(.kts)` or the Xcode deployment target before using
+  a recent control, modifier or haptic type, and name the fallback below it
+  (`references/visual.md` §6).
+- A browser page, a PWA, an extension, a Tauri or Electron app, and an Adobe CEP panel are all
+  `netsu-peccable`, not this skill.
 - React Native: no CSS. Tokens live in one theme object; the rules still apply.
 - Native mobile: the platform's navigation bars and back gesture, never blocked; safe areas
   respected; the system text size followed; the platform's own pickers and switches. Check dark
@@ -221,15 +213,18 @@ Emulate the viewport; do not shrink a window. Desktop Chrome keeps a minimum win
 2026-09-16). Use the browser tool's mobile size, DevTools device mode, Playwright's `viewport`,
 or the DevTools protocol's `Emulation.setDeviceMetricsOverride`.
 
-| Platform | Screenshot |
+| Where it runs | Screenshot |
 |---|---|
-| Web, Tauri frontend | The browser tool on the dev server |
-| Static files, no server | Headless Chrome with an emulated viewport on the `file://` URL |
 | iOS simulator | `xcrun simctl io booted screenshot <scratch>/shot.png` |
-| Android emulator | `adb exec-out screencap -p > <scratch>/shot.png` |
-| CEP panel | The panel inside the host app. A plain browser at panel size proves layout only |
+| Android emulator or a device over `adb` | `adb exec-out screencap -p > <scratch>/shot.png` |
+| An iPhone on the cable | Xcode → Devices and Simulators → Take Screenshot, or the device's own buttons |
 
-The app cannot run: say so, and list what was not observed ("dark theme and 375 px not seen").
+A simulator settles layout, safe areas and keyboard overlap. It settles nothing about feel: tap
+delay, scroll, frame rate and haptics are `Not verified` until a real device in a release build
+showed them.
+
+The app cannot run: say so, and list what was not observed ("dark theme and the smallest phone not
+seen").
 
 ## Anti-patterns
 

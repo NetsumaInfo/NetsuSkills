@@ -1,7 +1,7 @@
 # Landing pages, store listings, release notes
 
-Pages that present the product: a landing or presentation page, a Chrome Web Store, App Store,
-Google Play or Adobe Exchange listing, release notes. The output is copy built only from facts
+Pages that present the product: an App Store or Google Play listing, a presentation page for the
+app, release notes. The output is copy built only from facts
 the repository proves, with a character count wherever a store sets a limit.
 
 Paths to `scripts/scan.mjs` are relative to this skill's folder. French examples use *vous*;
@@ -15,7 +15,7 @@ run `references/setup.md` first. Then collect facts from the repository, not fro
 | Fact | Where to look |
 |---|---|
 | Name, version, one-line description | `package.json`, `src-tauri/tauri.conf.json`, the extension's `manifest.json`, Expo `app.json` or `app.config.*` |
-| Platforms and requirements | Tauri bundle targets; extension `minimum_chrome_version`; UXP `manifest.json` `host` (app, `minVersion`); CEP `CSXS/manifest.xml`; Expo `ios` / `android` blocks |
+| Platforms and requirements | Expo `ios` / `android` blocks; `build.gradle(.kts)` `minSdk`; the Xcode deployment target |
 | Features | Routes, menus, commands and settings a user can open today. Not the roadmap |
 | Numbers | Only with a script, a query or a file behind them |
 | Price, trial, account | Pricing or store config, otherwise the user |
@@ -81,9 +81,6 @@ in 2024 Chrome replaced a 45-character cap on English names with 75 characters f
 
 | Store | Field | Limit | Source |
 |---|---|---|---|
-| Chrome Web Store | Name (manifest `name`) | 75 characters | Chrome manifest reference, `name`; Chromium Extensions PSA, 2024-02-22 |
-| Chrome Web Store | Summary (manifest `description`) | 132 characters | Chrome, *Creating a great listing page* (updated 2024-08-02) |
-| Chrome Web Store | Description | unverified: no limit published | Chrome, *Complete your listing information* |
 | App Store | Name | 2 to 30 characters | App Store Connect Help, *App information* |
 | App Store | Subtitle | 30 characters | App Store Connect Help, *App information* |
 | App Store | Promotional text | 170 characters | App Store Connect Help, *Platform version information* |
@@ -94,22 +91,13 @@ in 2024 Chrome replaced a 45-character cap on English names with 75 characters f
 | Google Play | Short description | 80 characters | same page |
 | Google Play | Full description | 4,000 characters | same page |
 | Google Play | Release notes | 500 characters per language | Play Console Help, answer 9859348 |
-| Adobe Exchange | Plugin name, subtitle, description, release notes | unverified | Adobe's Creative Cloud submission docs list the fields, not the limits |
-
-Adobe Exchange: read the counter in the Developer Console submission form and write it in the
-fact sheet. An Adobe Tech Blog post on XD plugin listings says the subtitle is cut past 30
-characters in the plugin manager and suggests a name of 45 characters or fewer; that page could
-not be opened on 2026-09-16, so treat both numbers as unverified.
 
 Where the reader stops:
 
-- **Chrome Web Store**: the summary. It is the manifest `description`, also shown on
-  `chrome://extensions`. The description opens with one sentence of what the extension does.
 - **App Store**: name and subtitle travel with the icon. The description shows its first lines
   before "more", so the first sentence carries the whole pitch.
 - **Google Play**: the short description, "the first text users see" on the details page (Play
   Console Help).
-- **Adobe Exchange**: the name and the subtitle on the listing card.
 
 Keywords are counted in bytes, and an accented French letter takes two. Count every field:
 

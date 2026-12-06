@@ -18,8 +18,8 @@ new device or input is `references/adapt.md`; polishing a finished screen is
 ## 1. Read
 
 1. `## Product` (platforms) and `## Look` (density, spacing scale).
-2. The supported widths: the viewport list for web; smallest and default window size for a
-   desktop app; the panel widths for an extension side panel or a CEP panel.
+2. The supported widths: the smallest phone the project supports, the default phone, and the
+   tablet if it ships one (`references/adapt.md`).
 3. Arbitrary spacing and physical properties:
 
 ```bash
@@ -56,9 +56,8 @@ grep -rnE '\b(ml|mr|pl|pr|left|right)-[0-9]|margin-(left|right)|padding-(left|ri
     `100dvh`; fixed bars add `env(safe-area-inset-*)`. One z-index scale in tokens (base,
     sticky, dropdown, overlay, toast); no `z-[9999]`.
 11. **Adapting to size.** Breakpoints come from the content, not from device presets: keep the
-    wide layout while it fits. A component in a side panel, a split view or a resizable window
-    uses container queries (`@container`); viewport breakpoints are for the page shell. CEP
-    panels have none (`references/visual.md` §6).
+    wide layout while it fits. A component that also appears in a sheet, a split view or a
+    tablet pane sizes from the width it is given, never from the screen's.
 12. **Reflow.** At 320 px wide and at 200% zoom nothing needs sideways scrolling, except tables
     and canvases (WCAG 2.2 SC 1.4.10, read 2026-09-17).
 13. **Wayfinding.** Every screen answers where am I, where can I go, what is here, how do I get
@@ -95,11 +94,11 @@ Declare them in `@theme` (`--spacing-control: 2rem;` gives `h-control`). Touch s
 ```markdown
 ## Layout: <scope>
 
-Widths checked: 320, 375, 768, 1280 px | window 900×600 and 1440×900 | code-only
+Widths checked: the smallest supported phone, the default phone, the tablet if one ships | portrait and the orientations the app allows | code-only
 
 | Severity | Where | Now | After | Rule |
 |---|---|---|---|---|
-| P1 | `export-dialog.tsx:30` | Export button clipped at 375 px | Action row outside the scroll area | §2.9 |
+| P1 | `ExportSheet.kt:30` | Export button cut off on the smallest phone | Action row outside the scroll area | §2.9 |
 ```
 
 Severity follows `references/review-ui.md` §6: an action or content that cannot be reached at a

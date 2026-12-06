@@ -123,8 +123,8 @@ Severity follows `references/review-ui.md` §6: text that cannot be read or cont
 be recovered is P1; a broken scale or hierarchy P2; the rest P3.
 
 Proof, proportionate to the change: the `ui` scan with zero `block` on the changed files; one
-capture at 375 px and one at desktop width (a desktop app: its smallest and default window, as
-`references/review-ui.md` §2 says) with the French strings; 200% zoom when sizes
+capture on the smallest phone the project supports and one at tablet width where one ships
+(`references/review-ui.md` §2) with the French strings; the OS text size at its largest when sizes
 changed. Code-only: say so.
 
 ## Anti-patterns

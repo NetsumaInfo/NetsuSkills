@@ -1,225 +1,156 @@
 # Performance: how fast the interface feels
 
 Find what makes a screen slow to appear or slow to respond, fix that, and measure again. Load this
-only when the user says a screen is slow, janky, laggy or heavy, or asks for a performance check
-of the interface. Server and database speed belong to the project's backend work.
+only when the user says a screen is slow, janky, laggy or heavy, or asks for a performance check of
+the interface. Server and database speed belong to the project's backend work. A browser page, a
+PWA or a desktop app — even one seen on a phone — is `netsu-peccable`, which has its own copy of
+this file.
+
+Every figure below was read on 2026-12-06 from the page named next to it.
 
 ## 0. Frame
 
 | | |
 |---|---|
-| Changes | The one bottleneck §2 found, in the named screen: images, fonts, rendering, animation, list rendering, bundle split, how the screen requests its data |
-| Measured on | A real device, in a release build. A browser page, even seen on a phone, is `netsu-peccable` |
-| Never changes | The look, the content, the behaviour. No rewrite, no new framework, no caching layer unasked |
-| Asks first | Nothing. A fix that needs a new dependency is proposed, not installed |
-| Stops when | The measured number has moved past its target, or the cause is reported with its size |
-| Returns | The before and after numbers of §5, and what changed |
+| Changes | The one bottleneck §2 found, in the named screen: startup work, images, list rendering, recomposition, the animation driver, work on the wrong thread, how the screen requests its data |
+| Measured on | **A real device, in a release build.** Not a simulator, not a debug build |
+| Never changes | The look, the content, the behaviour, except the stutter or delay being fixed. No rewrite, no new architecture, no caching layer or shared data store unasked |
+| Asks first | Which screen, if the user named none. Nothing else. A new dependency, a build change — a Baseline Profile included — or a data change is proposed in the report, never applied |
+| Stops when | The measured number has met its target (§1), or the cause is reported with its size. No device run possible: stop at the cause read from code, mark it `Not verified`, and name the device run that is missing |
+| Returns | The before and after numbers of §4, and what changed |
 
 Measure first. A fix without a number before and after is a guess.
 
-## 1. Measure
+## 1. Measure, on a device, in a release build
 
-| What is slow | Measure with | Good (web.dev, *Web Vitals*, read 2026-09-17) |
+This is a gate, not advice. A debug build has ART optimisations off and the Metro dev bundle in
+place, Macrobenchmark **refuses** a debuggable or non-profileable target, and Google discourages
+emulators for these numbers (Macrobenchmark overview; Compose performance). A number from a debug
+build or a simulator is not a number: write `Not verified` instead.
+
+| What is slow | Measure with | The number that counts |
 |---|---|---|
-| The screen appears late | LCP in the Performance panel or Lighthouse | 2.5 s or less |
-| A click or keypress answers late | INP; the Performance panel's interactions track | 200 ms or less |
-| Things jump while loading | CLS; the Layout shifts track | 0.1 or less |
-| Scrolling or an animation stutters | Frames in the Performance panel | No long frames during the interaction |
-| The app is heavy to start | Bundle report of the build tool | The biggest chunks named, with sizes |
+| The app takes long to appear | `adb shell am start -S -W <pkg>/<activity>`, or the logcat line `ActivityManager: Displayed … +3s534ms` | Android vitals calls a start **excessive** at 5 s cold, 2 s warm, 1.5 s hot (Play vitals, launch time). The docs do not say which of `ThisTime`, `TotalTime` and `WaitTime` to read, so quote the `Displayed` line, which is time to initial display |
+| The app takes long to appear, iOS | Instruments, **App Launch** template; Xcode Organizer's Launch Time pane | Apple states **no** target. Organizer gives the 50th and 90th percentile — compare releases, not an absolute (Reducing your app's launch time) |
+| Scrolling or an animation stutters | Jetpack Macrobenchmark `FrameTimingMetric` | `frameOverrunMs` (API 31+): **positive means a dropped frame**, negative means how much faster the frame finished than its deadline. Emitted at P50, P90, P95, P99, with `frameDurationCpuMs` alongside |
+| Scrolling or an animation stutters, iOS | Xcode Organizer's Hitches pane; MetricKit `HitchTimeMetric` | The hitch ratio is in **milliseconds per second** of animation. Apple publishes no good/bad band (Analyzing responsiveness; MetricKit) |
+| The interface locks up | Xcode Organizer's hang rate; Android vitals ANR | Apple counts pauses over **250 ms**, and captures a hang report at **1 s or longer**. Android calls a frame over **700 ms** *frozen*, and a user-perceived ANR rate reaches the bad-behaviour threshold at **0.47 %** of daily active users, or **8 %** on one device model (Play vitals) |
+| A screen re-renders too much, Compose | Layout Inspector's composition and skip counts (API 29+, Compose 1.2.0+) | A count that climbs while nothing on screen changed (Compose debugging) |
+| A screen re-renders too much, React Native | Dev Menu → **Show Perf Monitor** | The **JS** and **UI** frame rates, read separately. The JS thread unresponsive for one frame *is* a dropped frame (React Native performance) |
+| Startup is heavy, Android | Macrobenchmark `StartupTimingMetric` | `timeToInitialDisplayMs` and `timeToFullDisplayMs`, reported as min, median and max — not percentiles |
 
-Web Vitals are measured at the 75th percentile of real page loads (same source); a local run is
-a lead. A desktop app (Tauri, Electron) has no LCP from users: measure the time from launch to the
-first usable screen, and the interaction timings, on the slowest machine the product supports.
-Record the conditions: device, throttling, build (production, never dev).
+The frame deadline is **16 ms at 60 Hz, 11 ms at 90 Hz, 8 ms at 120 Hz** (Android jank). Design
+against the smallest one the device offers, not the one it idles at. Android vitals calls a UI frame
+over 16 ms *slow* (Play vitals, slow rendering).
+
+Where a row gives no threshold, the target is the Before number improved on the same device under
+the same conditions. Write that in the Target column rather than inventing a bar.
+
+Record the conditions with every number: device model, OS version, build type, the device's
+**thermal state** (cool or hot) and, for a launch, the **start type** (cold, warm or hot). Those two
+words mean different things in this file and are never mixed: a thermally throttled phone returns
+different numbers ten minutes later.
 
 ## 2. Find the cause, in this order
 
-1. **Images.** Width and height on every image (no shift), sizes that match the display,
-   `srcset` for large ones, `loading="lazy"` below the fold only and never on the first visible
-   image, a modern format where the pipeline supports it.
-2. **Fonts.** Only the weights in use, `woff2`, `font-display: swap`, preloaded when a font
-   draws the first visible text (`references/typography.md` §4).
-3. **Layout shift.** Space reserved for content that arrives later: skeletons with the final
-   size (`references/states.md`, Loading), no banner pushing the page down.
-4. **Long lists.** More than a few hundred rows render only what is visible (virtualisation).
-   Pagination changes what the user sees: it is a proposal in the report.
-5. **Work on input.** Filtering, sorting or parsing on each keystroke is debounced or moved off
-   the main thread; a click answers first, then works.
-6. **Re-renders.** In React, a parent state that re-renders a whole table on each keystroke;
-   React DevTools Profiler shows it. React Doctor (`references/review-ui.md` §3) flags common
-   cases; it downloads a package, ask first.
-7. **Animation.** Movement uses only `transform` and `opacity` (`references/motion.md` §4); no
-   `transition: all`. When the symptom is dropped frames, write the inventory of §6.1 first, then
-   work down this list, ordered by how often each is the cause. Name the one that explains the
-   recording and stop there:
-   1. Which properties animate? Layout ones first (`width`, `height`, `padding`, `margin`, `top`,
-      `left`), then `box-shadow` and `border-radius`, which do not look like layout and are missed.
-   2. Does the jank coincide with a busy page: navigation, a fetch, hydration, a long task? Then
-      the driver is the cause (§6.3): move the motion to CSS or WAAPI.
-   3. Is React re-rendering every frame from a `requestAnimationFrame`, `pointermove` or `scroll`
-      handler (§6.4)?
-   4. Does it get worse as content grows? That points at an inherited custom property (§6.4) or
-      too many nodes animating at once.
-   5. Is a CSS variable animated at all, directly or through a motion library's shorthand? Check
-      the installed Motion version before reporting `x`/`y` (§6.3).
-   6. Any animated `blur()` over 20 px? Safari pays most.
-   7. Only now, `will-change` (`references/motion.md` §4): a 1 px shift at the start or end of a
-      composited animation, or a measured paint cost on a large filtered element. It fixes
-      neither a wrong property nor a busy thread.
-8. **Bundle.** A heavy library loaded for one screen is split to that screen; an unused one is
-   reported, not removed silently.
-9. **Data requests.** Requests that wait on each other without needing to (fire independent ones
-   together), the same data fetched twice by two screens (one shared cache), a screen that renders
-   empty and fills in later. A slow endpoint itself is a finding for the backend.
+Work down the list; the order is cheapest check first, not likeliest cause. Stop at the first cause
+whose fix moves the number. A cause you saw in the code but never measured is reported as
+`read from code`, with no size attached to it.
 
-Stop at the first cause that explains the number. Report the others with their size.
+1. **Startup work.** Anything on the path to the first frame that does not have to be there:
+   work in `Application.onCreate` or the app delegate, a synchronous disk or network read, a
+   dependency graph built eagerly. On Android, check whether the project ships a **Baseline
+   Profile**: Google states they improve code execution speed by about **30 %** from the first
+   launch (Baseline Profiles overview — Google's own figure, no benchmark cited).
+2. **Images.** The decoded size matched to the display size, not the source file's: a 4000 px
+   photo decoded for a 120 dp thumbnail costs memory and a stutter on every bind. Decoding off the
+   main thread, a thumbnail where a thumbnail is shown, and a placeholder that reserves the final
+   size so nothing jumps (`references/states.md`, Loading).
+3. **Lists.** Items keyed, and the key stable: Compose wants a `key` and a `contentType` that are
+   a unique, deterministic, Bundle-saveable `key` — `Int`, `Long` or `String`, never a list index
+   and never `hashCode()` — and a `contentType` shared by items of the same kind, so slots can be
+   reused; without the key Compose recomposes every item after a move (Compose best practices). `compose.md` §8 owns lazy lists and grids. In React Native, a slow `FlatList` gets
+   `getItemLayout`; the docs name FlashList and Legend List as third-party options and recommend
+   no list component of their own (React Native performance).
+4. **Recomposition and re-render.** Compose: state read higher than it is used, an unstable
+   parameter, a lambda allocated on every pass. React Native: a context write that re-renders a
+   whole screen on each keystroke. SwiftUI: state read higher than it is used, a body that re-runs
+   while its inputs did not change. UIKit: causes 1, 2 and 6 instead.
+5. **The animation driver.** React Native's `useNativeDriver` moves the animation to the UI
+   thread, so it is "not interrupted by frame drops on the JavaScript thread" — and it defaults to
+   **`false`** "for legacy reasons", carrying only non-layout properties, `transform` and `opacity`
+   (React Native animations). It is the cheapest fix on this list.
+   `mobile.md` §15 owns off-the-JS-thread work; `compose.md` §1–§2 owns Compose motion.
+6. **Work on the wrong thread.** JSON parsing, a database read, image decoding or a crypto call on
+   the main thread (Android, iOS) or the JS thread (React Native). A press answers first, then
+   works.
+7. **Data requests.** Requests that wait on each other without needing to — fire the independent
+   ones together — the same data fetched twice by two screens, a screen that renders empty and
+   fills in later. A slow endpoint itself is a finding for the backend.
 
 ## 3. Fix
 
-- One cause at a time, then measure again.
-- No change to what the user sees, except the removed jumps and delays.
+- One cause at a time, then measure again on the same device, at the same thermal state and, for a
+  launch, the same start type.
+- No change to what the user sees, except the removed stutters and delays.
 - A fix that needs a dependency, a build change or a data change is a proposal in the report.
 
-## 4. Old engines and embedded webviews
-
-CEP panels (Chromium 88 or 99) and system webviews are slower than a current browser: measure in
-the host (`references/visual.md` §6). A panel that must stay responsive keeps heavy work in the
-host script or a worker.
-
-## 5. Report and proof
+## 4. Report and proof
 
 ```markdown
 ## Performance: <screen>
 
-Conditions: production build, Chrome 140, 4× CPU throttling, 1440×900
+Conditions: Pixel 7a, Android 15, release build, device cool, 90 Hz
 
 | Measure | Before | After | Target |
 |---|---|---|---|
-| LCP | 4.1 s | 2.2 s | ≤ 2.5 s |
-| CLS | 0.24 | 0.02 | ≤ 0.1 |
+| frameOverrunMs P95, scrolling the list | +14.2 ms | -3.1 ms | negative at P95 |
+| Cold start, `Displayed` | 2.8 s | 1.4 s | under the 5 s excessive line |
 
-Cause: the 3.2 MB hero image loaded lazily and without dimensions.
+Cause: every row decoded the full-size photo on the binding thread.
 Other causes found, not fixed: <list with sizes>
 ```
 
-Dropped frames: one block per finding, severity from the scale in `SKILL.md`, ordered by cost:
-layout before paint, busy-main-thread before idle.
+One capture or one pasted measurement per row, taken after the last edit. A number taken before a
+later change is stale: take it again. Say which rows came from a device and which from a simulator
+or a code read — the latter are `Not verified`, naming the device run that is missing.
 
-```markdown
-**<Element>**: `path/file.tsx:42`
-Cause: <the §2 step 7 cause it addresses, by number and name>
-Before: `transition: all 200ms` (animates `padding`, triggers layout)
-After: `transition: transform 200ms` with `scale(0.97)`
-Verified: from code / needs a device recording
-```
-
-Proof: the numbers, measured twice under the same conditions; the Performance panel capture
-before and after.
-
-## 6. Motion that drops frames
-
-### 6.1 Inventory first
-
-List every animation in scope before diagnosing. Expand `transition: all` and any library
-shorthand into what it really animates.
-
-| Element | Driver | Properties | Plays during |
-|---|---|---|---|
-| Tab indicator | `motion/react` `layoutId` | layout | route change |
-| Drawer | CSS transition | `transform` | user drag |
-| Card hover | CSS transition | `all` → `padding`, `box-shadow` | hover |
-
-### 6.2 Budget and cost tiers
-
-A frame is 16.7 ms at 60 fps and about 8 ms on a 120 Hz screen: design against the smaller. A
-layout recalculation on a complex page can pass 100 ms, a dozen missed frames, not one.
-
-| Tier | Properties | Cost |
-|---|---|---|
-| Composite only | `transform`, `opacity`; also `filter`, `clip-path`, `background-color` in current Chrome and Firefox, unevenly (test across browsers) | Cheapest |
-| Paint + composite | `box-shadow`, `border-radius`, `color` | A redraw every frame |
-| Layout + paint + composite | `width`, `height`, `padding`, `margin`, `top`, `left`, `border-width` | Moves the neighbours too |
-
-Swap down a tier, the look unchanged: grow with `scale()`, move with `translate()`, show and hide
-with `opacity`, shadow with `filter: drop-shadow()`. A layout animation on an absolutely
-positioned element may show no cost, but only the swap cannot regress on a slower device.
-
-### 6.3 Where it runs
-
-| Driver | Thread |
-|---|---|
-| `requestAnimationFrame` loop (GSAP, `motion/react` components) | Main thread, always |
-| WAAPI (`element.animate()`) and CSS transitions or keyframes | Can be composited |
-
-"JS" and "main thread" are not synonyms: a library that hands off to WAAPI is accelerated, a rAF
-loop is not. Acceleration is progressive enhancement; browsers decline it silently, for example
-for percentage transforms in some versions. Keep `translateY(100%)` for elements of unknown size:
-correctness first, the optimisation second.
-
-The case to look for is motion that plays while the page works hard: a tab indicator during
-navigation, anything alongside a fetch or hydration. Move that motion to a CSS animation.
-
-Motion `x`/`y`/`scale` shorthands: accelerated from Motion 14.2.0 (changelog 2026-10-13, read
-2026-11-01; see `references/motion.md` §9). Below it, or when the path declines, they are
-main-thread and the fix is `animate={{ transform: "translateX(100px)" }}`. Read the version in
-`package.json` before reporting a finding.
-
-### 6.4 The two React traps
-
-```tsx
-// drops frames: a re-render per frame
-setY(nextY);
-// smooth: no re-render (or a motion value: y.set(nextY))
-ref.current.style.transform = `translateY(${nextY}px)`;
-```
-
-```js
-// drag slows as the list grows: styles recalculated for every descendant, every frame
-style = { "--swipe-amount": `${draggedDistance}px` };
-// only this element is touched
-style = { transform: `translateY(${draggedDistance}px)` };
-```
-
-Both use `transform` and still drop frames. Look for `setState` inside rAF, `pointermove`,
-`scroll` and drag handlers. The second is the cause whenever a `transform` animation degrades as
-content grows (`references/motion.md` §4, parent custom properties).
-
-### 6.5 Symptom to fix
+## 5. Symptom to fix
 
 | Symptom | Fix |
 |---|---|
-| Stutters on a plain animation | Animate `transform` and `opacity`, not `width`, `height`, `top`, `margin` |
-| Shadow animation is choppy | `filter: drop-shadow()` |
-| Jank only during navigation or loading | CSS or WAAPI, off the main thread |
-| Motion `x`/`y` drops frames | Check the version (§6.3); below 14.2.0, the full `transform` string |
-| Hand-rolled animation drops frames in React | Write `ref.current.style`, not state |
-| Drag gets slower as the list grows | Stop animating a custom property on the parent; `transform` on the element |
-| Blur transition lags, Safari first | Animated `blur()` under 20 px |
-| Properties nobody meant animate | Replace `transition: all` with the listed properties |
-| Element shifts 1 px as motion starts or ends | `will-change: transform`, once the shift is seen |
+| Animation stutters in React Native | `useNativeDriver: true`, or a Reanimated worklet (`mobile.md` §15) |
+| An animation on width, height or position cannot use the native driver | Animate `transform` and `opacity` instead, or move it to the native side |
+| Scrolling a list stutters as it grows | Stable keys and `contentType` (`compose.md` §8); `getItemLayout` in React Native |
+| The list stutters only on the first pass over new rows | The image decode, not the list: thumbnail size and off-thread decoding |
+| The first launch is slow and later ones are not | A Baseline Profile, and work moved off the path to the first frame |
+| Every launch is slow | Eager work in `Application.onCreate` or the app delegate |
+| A press answers late | The handler does work before it feeds back; answer first, work after |
+| The screen jumps while loading | A placeholder at the final size (`references/states.md`) |
+| JS frame rate low, UI frame rate fine | The JS thread: parsing, re-renders, a non-native animation |
+| UI frame rate low, JS frame rate fine | The native side: overdraw, image decode, blur, a heavy layout pass |
+| It is smooth for a minute, then not | Thermal throttling. Re-measure after a cool-down and say so |
 
-### 6.6 Evidence
+## 6. Evidence
 
-- Every fix names the cause it addresses. "Added `will-change`, seems smoother" is not a
-  diagnosis.
-- Never conclude "it's fine" from a fast machine. The bar is a mid-range phone over remote
-  debugging; desktop CPU throttling models a slow CPU, not a weak GPU or a small memory budget.
-- Say which findings were read from code and which need a device recording. A recording of
-  dropped frames and long tasks, not feel, confirms the fix (`references/motion.md` §11).
+- Every fix names the cause from §2 that it addresses, by number. "Refactored the list, feels
+  smoother" is not a diagnosis.
+- Never conclude "it is fine" from the newest phone in the drawer. The bar is the slowest device
+  the project supports, read from its minimum OS version or its stated device list. Nothing stated:
+  say so, measure on the slowest device you have, and mark the result as that device's.
+- Say which findings were read from code and which were measured. A frame recording or a start
+  measurement, not feel, confirms the fix.
 
 ## Anti-patterns
 
-| ❌ Default behaviour | ✅ What we want |
-|---|---|
-| `useMemo` everywhere "for performance" | The measured cause, fixed |
-| `loading="lazy"` on the hero image | Lazy below the fold only |
-| Numbers from the dev server | A production build, conditions written down |
-| A rewrite to another framework | One cause, one fix, measured |
-| "It feels faster now" | Before and after, with the target |
-| A library removed because it looked heavy | Reported with its size; removed on a yes |
-| `will-change` added first, "seems smoother" | The cause named from §2 step 7; `will-change` last |
-| "Smooth on my laptop" | A mid-range phone recording, or `Not verified` |
-| Animating a shadow with `box-shadow` | `filter: drop-shadow()` |
-| `setState` per frame in a drag or scroll handler | A ref write or a motion value |
-| Drag distance in a parent custom property | `transform` on the element itself |
-| Motion `x`/`y` flagged without a version check | Installed version read first |
+❌ Numbers from a debug build or a simulator → ✅ Release build, real device, or `Not verified`.
+❌ `useNativeDriver` set blindly → ✅ When §2 points at the driver: set it, or say why you cannot.
+❌ A list index as the lazy-item key → ✅ Unique, deterministic, Bundle-saveable. Never the index.
+❌ The full-size photo decoded for a 120 dp thumbnail → ✅ Decode at the size shown, off the main thread.
+❌ `remember` sprinkled around "for performance" → ✅ The measured cause, fixed.
+❌ A rewrite to another architecture → ✅ One cause, one fix, measured.
+❌ "It feels faster now" → ✅ Before and after, with the device and the build named.
+❌ A Baseline Profile added because it is 30 % → ✅ Only when startup is the measured cause.
+❌ One smooth scroll called proof → ✅ `frameOverrunMs` at P95, or the hitch ratio.
+❌ A number taken before the last three edits → ✅ Stale evidence is not evidence.
+❌ Measuring a hot device and calling it the floor → ✅ Note the thermal state, or cool it down first.

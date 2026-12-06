@@ -166,18 +166,20 @@ fixed band of the screen.
 | Small details: radius pairs, optical alignment, icons, surfaces | `references/details.md` |
 | Bolder, calmer or simpler as a whole | `references/emphasis.md` |
 
-## 6. Old engines
+## 6. Old OS versions
 
-CEP 11 ships Chromium 88 and CEP 12 Chromium 99 (Adobe CEP-Resources); support per caniuse:
+An API the look depends on — a blur, a shape, a dynamic colour, a haptic type — exists only from
+some release onward. Read the floor the project sets before using one: `minSdk` in
+`build.gradle(.kts)`, `IPHONEOS_DEPLOYMENT_TARGET` in the Xcode build settings, or the Expo SDK's
+own floor in `app.json`.
 
-| Feature | Needs Chromium | In CEP 11 / 12 |
-|---|---|---|
-| `oklch()`, `color-mix()`, Tailwind v4 | 111 | no. Use hex and plain CSS or Tailwind v3 |
-| `text-wrap: balance` / `pretty` | 114 / 117 | no. Harmless, simply ignored |
-| `:has()`, container queries | 105 | no |
-| `prefers-color-scheme`, `prefers-reduced-motion` | 76, 74 | yes |
+Below the floor, the value degrades rather than crashes: a blur becomes a solid tone, a dynamic
+colour becomes the token, a stronger haptic becomes the nearest available one. Write which value
+the fallback uses, and verify it on the oldest OS version the project supports — a simulator image
+of that version is enough for the look, not for the feel.
 
-Tauri renders with the system webview: check against the oldest one you ship.
+A browser page or a desktop app, including an Adobe CEP panel, is `netsu-peccable`, which keeps the
+engine table for those.
 
 ## Proof
 
@@ -198,4 +200,4 @@ Tauri renders with the system webview: check against the oldest one you ship.
 | `text-[13px] p-[13px] rounded-[20px]` | The scale steps |
 | Blurred panel over a static background, or glass stacked on glass | Translucency only over moving content; a solid layer under a second one |
 | The same blur and shadow on a chip and on a sheet | Stronger blur and deeper shadow as the surface grows |
-| Tailwind v4 and `oklch()` in a CEP panel | Hex values and plain CSS, checked in the host |
+| An API used below the project's `minSdk` or deployment target | The floor read first, and a named fallback |
