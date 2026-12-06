@@ -338,6 +338,23 @@ including every skill worth keeping, is switched off. Counted again on 2026-09-1
 - `debug` — would replace `systematic-debugging`
 - `prd` / `tasks` — check whether existing versions are good enough
 
+## Not proven yet
+
+Written, merged, and never run on a real case. Each line names the exact run that is missing, so it
+can be done later without re-deriving what to do. A line leaves this list only when `JOURNAL.md`
+carries the run.
+
+| Skill | The run that is missing | Why it was not done |
+|---|---|---|
+| `netsu-mobile-ui` | `references/performance.md` followed on a slow screen of NetsuRush Mobile, **on hardware, in a release build**. Take one number per row of §1 that applies: `adb shell am start -S -W`, Macrobenchmark `frameOverrunMs` at P95, or the Xcode Organizer panes | No Android or iOS device is attached to the machine the skill was written on. Not one number in the file has been taken; it is correct against the vendors' pages and unproven against a phone |
+| `netsu-implement` | One real feature, several files, from a request to the report. Then the same request again under `--plan` | The merge run was a one-line fix in this repo's own script: it proves the procedure holds, not that the decision blocks are the right size on a real change |
+| `netsu-agents-md` | An `AGENTS.md` written from scratch for a repository that has none, then a fresh session with `/context` confirming the file loads | The merge run only checked two files that already existed |
+
+What to watch on the `netsu-implement` run, because it is the part most likely to be wrong: how
+many decision blocks a normal change produces. The threshold — user-visible, changes stored data,
+adds a dependency, moves code between modules — is a house guess, not a measurement. Too many
+blocks means the threshold is too low, not that the discipline is wrong.
+
 ## Open questions
 
 1. **Where to start?** `skill-audit` (wave 6) pays off faster than wave 1: it is testable on the
