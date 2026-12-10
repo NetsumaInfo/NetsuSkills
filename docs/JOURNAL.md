@@ -27,6 +27,7 @@ One entry per merged skill. Evidence that the three tests in rule 11 passed.
 | 2026-12-06 | `netsu-mobile-ui` | unchanged | unchanged | not run: no device here | `performance.md` rewritten for native from Android, Apple, React Native and Compose primary pages; 46 lines of desktop and web residue cleared out of 11 children; **untested on a device** |
 | 2026-12-10 | `netsu-icon-draw` | 5/5 | 9/9 | NetsuIcon, `archive` and `forward` added to a copy of a mail pack by an agent that had only the skill | new skill, ideas from Jaksenc/icon-design (MIT), nothing copied; two critique passes (12 and 12 issues, fixed); the run on the final text found 3 small gaps, left open |
 | 2026-12-10 | `netsu-icon-motion` | routed in the same set | — | not run | the description names `netsu-icon-draw` for drawing; nothing else changed |
+| 2026-12-10 | `netsu-app-icon` | routed in the same set | — | not run | the description names `netsu-icon-draw` for interface icons; nothing else changed |
 
 ---
 
