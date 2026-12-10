@@ -40,7 +40,8 @@ Each item that fails is one finding, with every place it occurs.
    one-off `translate` per instance.
 3. **Icons.** One library, one stroke width, sizes from the scale (16 or 20 px in UI), drawn with
    `currentColor`. An icon beside text matches the text's weight: a hairline icon next to bold
-   text is a finding. The selected state shows by more than colour.
+   text is a finding. The selected state shows by more than colour. Which elements carry an
+   icon, and on which side: `references/icon-placement.md`.
 4. **Hit areas.** The visible icon stays small; the clickable area reaches the target size with
    padding or a pseudo-element (`references/components.md` §4). Neighbouring hit areas never
    overlap.

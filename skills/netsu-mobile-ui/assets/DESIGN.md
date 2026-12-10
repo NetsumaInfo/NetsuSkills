@@ -65,7 +65,7 @@ This is how the product sounds. New strings copy this register.
   primary action and the current selection>.
 - Radius: <e.g. 6px controls, 8px panels>. Shadows: <none | one level, for overlays only>.
 - Spacing scale: <4 8 12 16 24 32>.
-- Icons: <library, stroke width>. One library only.
+- Icons: <library, stroke width>, <leading or trailing> of the label, <size per text size>. One library only.
 - Motion: <minimal | standard>. Durations <120 to 200 ms>. Reduced motion keeps the feedback and
   drops the movement.
 

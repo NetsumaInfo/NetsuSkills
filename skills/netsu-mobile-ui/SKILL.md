@@ -47,7 +47,7 @@ An index for phone and tablet interfaces. Load the one file the request asks for
 A request mixing cases starts with the one that decides the others: a new screen at `new-ui.md`;
 text and screens together at `review-ui.md`, which holds the single report. A browser page or a
 desktop app is `netsu-peccable`. If no case fits, ask. Resources, loaded by the case files, never
-alone: `references/words-<lang>.md` (`fr`, `en`, `es`, `de`, `ja`, `zh`), else `references/words-any.md` — lexicon and typography, one file per language you write; `references/states.md`, what each state shows and says; `references/ai-look.md`, the dated list of generic AI visual choices; `references/voice-registers.md`, voice candidates and device budgets for copy; `references/motion-recipes.md` (per-component recipes) and `references/motion-words.md` (a vague motion request), both loaded by `motion.md`. `assets/DESIGN.md` is the setup template.
+alone: `references/words-<lang>.md` (`fr`, `en`, `es`, `de`, `ja`, `zh`), else `references/words-any.md` — lexicon and typography, one file per language you write; `references/states.md`, what each state shows and says; `references/ai-look.md`, the dated list of generic AI visual choices; `references/voice-registers.md`, voice candidates and device budgets for copy; `references/icon-placement.md`, which elements get an icon, on which side; `references/motion-recipes.md` (per-component recipes) and `references/motion-words.md` (a vague motion request), both loaded by `motion.md`. `assets/DESIGN.md` is the setup template.
 
 ## Requirements
 

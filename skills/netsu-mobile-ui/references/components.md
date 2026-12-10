@@ -23,8 +23,8 @@ grep -rlE "<(Button|Dialog|Select|Table)\b" src --include=*.tsx | head
   the default look, which this skill's parent forbids. Its `Button` has no `isLoading`; loading is `Spinner` + `aria-disabled`,
   with the click ignored in the handler (a `disabled` button drops keyboard focus, see Button).
 - Icons come from the library already imported. Never add a second one (React Doctor
-  `no-mixed-icon-libraries`). No emoji as an icon or heading decoration
-  (`no-emoji-heading-decoration`).
+  `no-mixed-icon-libraries`). No emoji as an icon (`no-emoji-heading-decoration`). Placement:
+  `references/icon-placement.md`.
 - Colors, radius and shadows come from the tokens the grep found (Tailwind v4: `@theme`).
 
 **No vendor component reaches a screen.** A library primitive — shadcn, Base UI, Material, a bare

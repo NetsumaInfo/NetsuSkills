@@ -79,7 +79,8 @@ Load `references/ai-look.md`.
    state the user came for is the most prominent thing, not a decoration.
 3. **AI tells.** Each item of `references/ai-look.md` present on the screen, unless `DESIGN.md`
    chose it. Anything that is neither content, a control nor structure must earn its place: a
-   decoration nobody chose is a finding.
+   decoration nobody chose is a finding. Icons on the screen: fill the table of
+   `references/icon-placement.md` §8; each failed check there is one finding.
 4. **Drift from `DESIGN.md`.** Values outside the tokens, a second font, a second icon library,
    radius or shadow outside `## Look`, a word outside `### Words we use`, a component rebuilt
    next to the shared one.

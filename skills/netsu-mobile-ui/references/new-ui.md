@@ -47,6 +47,7 @@ Primary action: <one verb + object>
 Secondary actions: <...>
 States: <which of empty, loading, error, partial, offline, stale apply> (references/states.md)
 Key strings (FR / EN): title, primary button, empty state, main error
+Icons: the table of references/icon-placement.md §8, or "none"
 ```
 
 - Real content only: values from the repo, its fixtures or its docs. No lorem, no "John Doe", no
