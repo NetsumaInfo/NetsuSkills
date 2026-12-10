@@ -30,6 +30,7 @@ One entry per merged skill. Evidence that the three tests in rule 11 passed.
 | 2026-12-10 | `netsu-app-icon` | routed in the same set | — | not run | the description names `netsu-icon-draw` for interface icons; nothing else changed |
 | 2026-12-10 | `netsu-peccable` | unchanged | unchanged | not run | from Leonxlnx/taste-skill 2.5.1 (MIT, ~20 reference files read), ideas reworded, nothing copied: three resources added (`voice-registers.md`, `page-sections.md`, `starters.md`) and wired from setup, new-ui, copy-pages, review-copy; three dated rows in `ai-look.md`; a page budget in `performance.md` §7; WebGL checks in `effects.md`; 5 lexicon rows in `words-en.md`; a default-cast row in `copy-pages.md`. Its hard bans are written as strong advice a `## Look` reason can override, matching `ai-look.md`; pairings and palettes that hit an `ai-look.md` row left out. Critique pass: see below
 | 2026-12-10 | `netsu-mobile-ui` | unchanged | unchanged | not run | same source: `voice-registers.md` (same file), the scrim row in `ai-look.md`, the lexicon rows, the default-cast row and the checkable fact in `copy-pages.md`; page sections, starters, web budgets and effects stay web-only |
+| 2026-12-10 | `netsu-peccable` | unchanged | unchanged | one blind run on a scattered-icons screen (16 icons, 7 sizes): 13 findings, fixed screen keeps 6 icons at 16 px | new resource `icon-placement.md` (which elements get an icon, which side, groups all-or-none, toolbars, the icon table), from Apple HIG, NN/g, Carbon, Atlassian, Fluent 2, Material, ONS; wired from new-ui, components, details, review-ui and the `DESIGN.md` template |
 
 ---
 
@@ -2001,3 +2002,18 @@ names, prefixed with the repo, as the Impeccable rows do.
 
 Descriptions unchanged, so trigger and non-trigger stand. `scan.mjs copy` run on a sample: the new
 lexicon rows fire (2 block, 3 check). Execution on a real page: not run.
+
+## `netsu-peccable` and `netsu-mobile-ui` — icon placement — 2026-12-10
+
+Asked by Netsuma: generated screens put icons anywhere. Research by one Sonnet subagent on primary
+sources (Apple HIG, NN/g, Carbon, Atlassian, Fluent 2, Material docs on GitHub, ONS, WCAG 2.2);
+m3.material.io did not render, so its exact button numbers stay unverified and are not cited.
+
+**Execution and critique in one blind run** (Sonnet, the resource alone, a TSX screen with 16 icons
+in 7 sizes, verbs on both sides, icons on headings, a destructive icon-only button). It found 13
+findings and rewrote the screen: 6 icons left, all 16 px, decorative ones hidden, Delete as a word
+in a "more" menu, one text primary action. It also listed 17 issues; 15 fixed (§1 cases numbered,
+the §8 example no longer breaks §5, heading defined, size range aligned with `details.md`, primary
+placed after "more", partial drill-down rows, internal links get no `↗`, glyph map in `## Look`,
+touch has no tooltip). Not changed: the checkmark-slot order and the loading lines without section
+numbers. Not run: on a real project, in a browser.
