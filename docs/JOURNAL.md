@@ -25,6 +25,7 @@ One entry per merged skill. Evidence that the three tests in rule 11 passed.
 | 2026-12-06 | `netsu-implement` | 5/5 | 7/7 | a real defect in `netsu-agents-md/scripts/check.mjs`, before and after | 807 lines to 266: `review.md`, `verify.md`, `fast.md` and `full.md` cut, the Opus 5 guide forbidding what `review.md` ordered; a decision discipline replaces the reversible default; 16 of 17 critique issues taken |
 | 2026-12-06 | `netsu-agents-md` | 4/4 | 2/2 | `scripts/check.mjs` on two real instruction files | new skill, writes the file while `netsu-memory-audit` keeps the audit; beat `agents-md` and `create-agentsmd` on routing; the run found two defects in its own script |
 | 2026-12-06 | `netsu-mobile-ui` | unchanged | unchanged | not run: no device here | `performance.md` rewritten for native from Android, Apple, React Native and Compose primary pages; 46 lines of desktop and web residue cleared out of 11 children; **untested on a device** |
+| 2026-12-10 | `netsu-icon-draw` | 5/5 | 9/9 | NetsuIcon, `archive` and `forward` added to a copy of a mail pack by an agent that had only the skill | new skill, ideas from Jaksenc/icon-design (MIT), nothing copied; two critique passes (12 and 12 issues, fixed); the run on the final text found 3 small gaps, left open |
 
 ---
 
@@ -1906,3 +1907,74 @@ A Bold made in 10 calls from the embolden path, with a, e, g, t, j and the marks
 Small counters close, sharp joins blot, dieresis dots merge, flat ends notch (e, t, g), and round
 letters grow past their overshoot — the list the skill now names at the embolden step. The result
 is a start, not the style: it still has to be spaced and kerned again.
+
+## `netsu-icon-draw` — 2026-12-10
+
+Atomic, one reference (`host-sets.md`). Draws interface icons in NetsuIcon that read at 16 px
+beside text, on light and dark, and match the icons the app already has. Its ideas come from
+`Jaksenc/icon-design` (MIT): judge at the size of use, a blurred row for weight, reuse the host
+set before drawing, choose a symbol against the one it could be confused with, cut holes, measure
+a stroke as it shows on screen. Nothing was copied. NetsuIcon gained what the method needs:
+`import_svg`, drawing checks in the answer of `edit_icon`, a family check in `look_pack`, and
+`review` (the family on light and dark, blurred, and each icon beside its name at 16, 20 and
+24 px). The source lives in the NetsuIcon repository, under `skills/`; this folder is its published
+copy, and the two are identical.
+
+Description: 549 characters, past the 500 aimed for. It names the five cases a user brings
+(a new icon, matching a set, an SVG to bring in, an icon that looks wrong, a pack that is not one
+family) and three siblings. Checked against all eleven skills of this repository.
+
+### Critique pass (rule 18)
+
+Run twice, each time in a fresh Sonnet context with the prompt of rule 18.
+
+**First pass, on the first text: 12 issues, all fixed.** Among them: the live area said 2 to 22,
+the procedure never created the icon before editing it, no budget, `review` could not mix icons in
+a pack with loose ones and the skill did not say so, and two lines disagreed on whether the
+family's size or the default sizes win.
+
+**Second pass, on the text after a first blind run had changed it: 12 issues.** Fixed in place:
+what the host is and when a pack counts as one (the order of precedence now says it first); how to
+measure a set (from one real SVG, a wrapper's values first); who chooses between close candidates;
+the angle of a diagonal; a filled host now sends to `references/host-sets.md`; fewer than three
+neighbours; `review` answers with a picture to look at; two rounds of fix and review at most; the
+report's limit read two ways; the checklist read as "import the whole set"; the stroke tolerance
+written as the code applies it (0.95 to 2.1 px at 16 px). Not changed: "how the agent sees a gap
+close" (the picture of `review` is that), and a component-only package with no SVG now falls back
+to drawing on the host's grid.
+
+### Trigger and non-trigger
+
+Method: a Haiku subagent with one file holding **only** the descriptions of the eleven skills,
+asked to route fourteen sentences, French and English, on the final text.
+
+Result: **5/5 trigger, 9/9 non-trigger, no wrong pick.** A toolbar icon for a pack, a heavy trash
+icon, importing the app's Lucide icons, choosing the symbol of "share outside the team", an icon
+off centre on dark: all to `netsu-icon-draw`. A hover animation and a whole pack animated went to
+`netsu-icon-motion`, an app icon with `.ico` to `netsu-app-icon`, the real taskbar to
+`netsu-taskbar-preview`, a letter of a font to `netsu-type-design`, a settings screen and Heroicons
+in a React app outside NetsuIcon to `netsu-peccable`, a React Native tab bar to `netsu-mobile-ui`,
+a README to `netsu-readme`. The same set routes the two changed descriptions of `netsu-icon-motion`
+and `netsu-app-icon`.
+
+### Execution: two blind runs
+
+Sonnet subagents with only the skill folder, the tool `guide` and the shell form of the tools.
+
+| Run | Skill text | Task | Result | Cost |
+|---|---|---|---|---|
+| 1 | after the first critique | add `archive` and `download` to a copy of the mail pack `courrier` | no drawing check failed; its first `download` looked like `inbox` at 16 px in `review`, and it changed it | 12 tool calls, 22 with retries |
+| 2 | final | add `archive` and `forward` to a copy of the same pack | no drawing check failed; `forward` came out lighter in the blurred row, was enlarged once and kept, said in the report; the last `review` was looked at here too: both read at 16 px on light and dark | 13 tool calls, 4 failed (two with the server restarting, one bad `get_icon` argument, one timeout) |
+
+**Run 1 found 9 gaps, fixed before the second critique:** the arguments of the tools (the skill
+now points to `mcp` alone, which lists them), the folder of an image not created by `mcp` (fixed in
+NetsuIcon), how to choose the neighbours, saying the new icons are still.
+
+**Run 2 found 3 small gaps, left open on purpose**, because any edit restarts the three tests
+(rule 11) and the agent got past each one alone: "if it fails, stop and say so" would stop on one
+refused connection while the server restarts (retry once would be better); with a pack as the host,
+the skill does not say to read its style from `list_icons` (the agent did); the weight of a thin
+arrow against a box in the blurred row is a judgment, and the skill gives no threshold.
+
+**Not done.** Not run on an app with its own icon package: importing real Lucide or Heroicons
+files end to end is untested. No user has looked at the new icons in a real screen.
