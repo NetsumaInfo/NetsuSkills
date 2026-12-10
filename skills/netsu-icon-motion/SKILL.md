@@ -1,6 +1,6 @@
 ---
 name: netsu-icon-motion
-description: Use when the user asks to animate an icon, add a hover, click, on/off, loading or entrance animation to an icon, make an icon move, react, switch on and off or come alive, make an animation subtler or more expressive, redo, fix or retime an icon's animation, or animate every icon of a pack, in NetsuIcon (the netsuicon MCP server). Do NOT use for drawing, redrawing or recolouring an icon or a pack, for motion of interface parts such as menus, buttons, spinners, dialogs and page transitions (netsu-peccable), or for Lottie, After Effects and video.
+description: Use when the user asks to animate an icon, add a hover, click, on/off, loading or entrance animation to an icon, make an icon move, react, switch on and off or come alive, make an animation subtler or more expressive, redo, fix or retime an icon's animation, or animate every icon of a pack, in NetsuIcon (the netsuicon MCP server). Do NOT use for drawing, redrawing or recolouring an icon or a pack (netsu-icon-draw), for motion of interface parts such as menus, buttons, spinners, dialogs and page transitions (netsu-peccable), or for Lottie, After Effects and video.
 argument-hint: "<icon or pack> [subtle|expressive]"
 ---
 
