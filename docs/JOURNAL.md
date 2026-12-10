@@ -29,6 +29,7 @@ One entry per merged skill. Evidence that the three tests in rule 11 passed.
 | 2026-12-10 | `netsu-icon-motion` | routed in the same set | — | not run | the description names `netsu-icon-draw` for drawing; nothing else changed |
 | 2026-12-10 | `netsu-app-icon` | routed in the same set | — | not run | the description names `netsu-icon-draw` for interface icons; nothing else changed |
 | 2026-12-10 | `netsu-peccable` | unchanged | unchanged | not run | from Leonxlnx/taste-skill 2.5.1 (MIT, ~20 reference files read), ideas reworded, nothing copied: three resources added (`voice-registers.md`, `page-sections.md`, `starters.md`) and wired from setup, new-ui, copy-pages, review-copy; three dated rows in `ai-look.md`; a page budget in `performance.md` §7; WebGL checks in `effects.md`; 5 lexicon rows in `words-en.md`; a default-cast row in `copy-pages.md`. Its hard bans are written as strong advice a `## Look` reason can override, matching `ai-look.md`; pairings and palettes that hit an `ai-look.md` row left out. Critique pass: see below
+| 2026-12-10 | `netsu-mobile-ui` | unchanged | unchanged | not run | same source: `voice-registers.md` (same file), the scrim row in `ai-look.md`, the lexicon rows, the default-cast row and the checkable fact in `copy-pages.md`; page sections, starters, web budgets and effects stay web-only |
 
 ---
 

@@ -1,6 +1,6 @@
 # The generic AI look
 
-Checked 2026-09-16, Impeccable rows added 2026-09-17; re-check every six months (next: 2027-03).
+Checked 2026-09-16, Impeccable rows added 2026-09-17, taste-skill rows added 2026-12-10; re-check every six months (next: 2027-03).
 
 A resource. `references/new-ui.md` loads it before proposing directions, and a review loads it
 before judging a screen. Use it to recognise a default, never to choose a look.
@@ -60,6 +60,7 @@ line citing `## Look`. Read each finding in context; the scanner is a regex heur
 | React Doctor | react-doctor 0.9.14, retired design rules, checked 2026-09-16. Latest is 0.9.21 (npm, published 2026-11-01); whether the retired rules still match that version is `Not verified` |
 | prg.sh | "Why Your AI Keeps Building the Same Purple Gradient Website", 2025-10-26 |
 | Impeccable | impeccable skill 4.1.1, github.com/pbakaus/impeccable, read 2026-09-17: detector rules in `scripts/`, and `reference/craft-floor.md` for the offset shadow |
+| taste-skill | design-taste-frontend 2.5.1, github.com/Leonxlnx/taste-skill (MIT), read 2026-12-10: the house bans in `SKILL.md`, `references/system.md` and `references/layout-v4.md` |
 
 ## Type
 
@@ -109,6 +110,7 @@ line citing `## Look`. Read each finding in context; the scanner is a regex heur
 | A 1 px border under a wide soft shadow | netsu-peccable, 2026-09-16 | `heavy-shadow` | Border or shadow: which one is the level? (`references/visual.md`) |
 | Cards inside cards | netsu-peccable, 2026-09-16 | none | Can spacing or a divider do the grouping? |
 | Hard offset shadow (`4px 4px 0` in a solid colour) as the house style | Impeccable 2026-09-17 | none | Is the page really in that idiom, or borrowing it? |
+| Text laid on a photo over a gradient, scrim or fade | taste-skill 2026-12-10 | none | Does the text have to sit on the photo? If yes, on a calm area, measured (`references/colors.md`) |
 
 ## Decoration, icons and labels
 

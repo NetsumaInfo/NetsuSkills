@@ -62,7 +62,8 @@ anything. Five at most about voice and look, each with a recommended answer take
 2. For each UI language with a formal and an informal "you" (tu/vous, tú/usted, du/Sie, 你/您,
    です・ます or plain form): which one, and for which market (fr-FR or fr-CA, es-ES or es-MX,
    zh-CN or zh-TW)? Skip what the code already answers. When it is mixed, ask which wins.
-3. Three words for the tone, and three words it must never be.
+3. Three words for the tone, and three words it must never be. Recommend two registers from
+   `references/voice-registers.md` §2 that fit question 1, never the default voice of its §1.
 4. What do users call the main things and actions? Any word the product must never use?
 5. The look: an existing brand to follow, apps it should resemble, or directions to propose?
 
