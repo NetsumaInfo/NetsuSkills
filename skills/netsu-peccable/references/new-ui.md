@@ -53,6 +53,7 @@ Key strings (FR / EN): title, primary button, empty state, main error
   `[Real customer quote needed]`.
 - Write the key strings now, before the layout: `references/copy-app.md` for text inside the
   product, `references/copy-pages.md` for a landing page, store listing or presentation page.
+  A whole site or landing page also loads `references/page-sections.md`.
   Load `references/words-<lang>.md` for each UI language (`references/words-any.md` when the
   language has no file).
 - The longest real value and the French string decide widths. French runs up to 35% longer
@@ -73,7 +74,8 @@ directions and letting the user pick (Claude Sonnet 5 prompting docs, "Design an
 defaults", platform.claude.com, read 2026-09-16). The question below is the only one this file
 asks, and it comes before any code.
 
-Load `references/ai-look.md`, then propose 3 or 4 directions in this table:
+Load `references/ai-look.md` and `references/starters.md`, then propose 3 or 4 directions in
+this table:
 
 ```markdown
 | Direction | Background | Accent, used for | Type | Density | Radius | Looks like | Why |

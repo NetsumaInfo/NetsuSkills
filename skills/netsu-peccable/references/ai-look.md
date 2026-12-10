@@ -1,6 +1,6 @@
 # The generic AI look
 
-Checked 2026-09-16, Impeccable rows added 2026-09-17; re-check every six months (next: 2027-03).
+Checked 2026-09-16, Impeccable rows added 2026-09-17, taste-skill rows added 2026-12-10; re-check every six months (next: 2027-03).
 
 A resource. `references/new-ui.md` loads it before proposing directions, and a review loads it
 before judging a screen. Use it to recognise a default, never to choose a look.
@@ -60,6 +60,7 @@ line citing `## Look`. Read each finding in context; the scanner is a regex heur
 | React Doctor | react-doctor 0.9.14, retired design rules, checked 2026-09-16. Latest is 0.9.21 (npm, published 2026-11-01); whether the retired rules still match that version is `Not verified` |
 | prg.sh | "Why Your AI Keeps Building the Same Purple Gradient Website", 2025-10-26 |
 | Impeccable | impeccable skill 4.1.1, github.com/pbakaus/impeccable, read 2026-09-17: detector rules in `scripts/`, and `reference/craft-floor.md` for the offset shadow |
+| taste-skill | design-taste-frontend 2.5.1, github.com/Leonxlnx/taste-skill (MIT), read 2026-12-10: the house bans in `SKILL.md`, `references/system.md` and `references/layout-v4.md` |
 
 ## Type
 
@@ -94,6 +95,7 @@ line citing `## Look`. Read each finding in context; the scanner is a regex heur
 | Hero over three feature boxes, then testimonials and a CTA | prg.sh 2025-10-26 (purple gradients, three-box layouts) | none | Which sections does the real material support? |
 | Identical feature cards with an icon on top | Krebs 2026-04-20; React Doctor (`no-icon-tile-heading-stack`) | none | Are the items parallel? Would a list, a table or one screenshot say more? |
 | Numbered 1-2-3 steps | Krebs 2026-04-20; React Doctor (`no-numbered-section-markers`) | none | Is the order real, and does the user follow it? |
+| Text-and-picture sections that swap sides each time down the page | taste-skill 2026-12-10 | none | Does the swap mean anything, or only break the reading line? |
 | A row of big stat numbers | Krebs 2026-04-20 | none | Are the numbers real, sourced, and the user's question? |
 | Broadsheet: hairline rules, zero radius, dense newspaper columns | Anthropic 2026-09-02 | none | Is the product read like a newspaper? |
 | One spacing value repeated through the page | React Doctor (`no-monotonous-page-spacing`) | none | Which items belong together? Tight inside, wide between |
@@ -109,6 +111,8 @@ line citing `## Look`. Read each finding in context; the scanner is a regex heur
 | A 1 px border under a wide soft shadow | netsu-peccable, 2026-09-16 | `heavy-shadow` | Border or shadow: which one is the level? (`references/visual.md`) |
 | Cards inside cards | netsu-peccable, 2026-09-16 | none | Can spacing or a divider do the grouping? |
 | Hard offset shadow (`4px 4px 0` in a solid colour) as the house style | Impeccable 2026-09-17 | none | Is the page really in that idiom, or borrowing it? |
+| Text laid on a photo over a gradient, scrim or fade | taste-skill 2026-12-10 | none | Does the text have to sit on the photo? If yes, on a calm area, measured (`references/colors.md`) |
+| Top navigation as a floating translucent pill on a web page | taste-skill 2026-12-10 | `glass` | Is anything behind it worth seeing, and why does it float? |
 
 ## Decoration, icons and labels
 

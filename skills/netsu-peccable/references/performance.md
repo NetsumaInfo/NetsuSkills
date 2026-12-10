@@ -216,6 +216,33 @@ content grows (`references/motion.md` §4, parent custom properties).
 - Say which findings were read from code and which need a device recording. A recording of
   dropped frames and long tasks, not feel, confirms the fix (`references/motion.md` §11).
 
+## 7. Budget for a page that presents the product
+
+A landing page, a site or a store page, measured on a production build. Lab numbers, to compare
+one page with another, not with field data. Source: taste-skill 2.5.1, `references/perf.md`
+(github.com/Leonxlnx/taste-skill, MIT, read 2026-12-10); its thresholds are one project's choice,
+not a standard.
+
+| Check | Warn above | Fail above |
+|---|---|---|
+| Transfer, text gzipped | 1,500 KiB | 3,000 KiB |
+| Images in all / the largest one | 1,200 / 350 KiB | 2,400 / 700 KiB |
+| JS parsed / CSS | 450 / 120 KiB | 900 / 250 KiB |
+| Requests | 60 | 110 |
+| Font families / files / bytes | 2 / 4 / 160 KiB | 3 / 6 / 320 KiB |
+| Images without `width` and `height` (or `aspect-ratio`) | 0 | 3 |
+| Below-fold images not lazy | 0 | 3 |
+| Images over 2.2× their shown width (the 2× of `srcset` plus tolerance) | 0 | 3 |
+| Live WebGL contexts | — | 4 |
+
+In the report, a Fail is `P1` and a Warn `P2`.
+
+- Hero image eager with `fetchpriority="high"`, under 350 KiB; other photos under 250 KiB, AVIF
+  or WebP through `srcset` at twice the shown width at most.
+- Photos below the fold are `<img loading="lazy" decoding="async">`, never CSS backgrounds.
+- Fonts: only the weights used, `font-display: swap`, preloads as in §2.
+- No entry loader or splash screen, no scroll listener doing layout reads.
+
 ## Anti-patterns
 
 | ❌ Default behaviour | ✅ What we want |

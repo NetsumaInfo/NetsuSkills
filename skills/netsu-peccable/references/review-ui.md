@@ -70,7 +70,7 @@ value, report the counts, and read one example per group.
 
 ## 4. Look pass
 
-Load `references/ai-look.md`.
+Load `references/ai-look.md`. A whole site or landing page also loads `references/page-sections.md`.
 
 1. **Five seconds.** Look at the 1280 px capture for five seconds (code-only: the top of the
    route's JSX). Write what the screen is for and where the primary action is. Failing either is

@@ -5,7 +5,8 @@ Google Play or Adobe Exchange listing, release notes. The output is copy built o
 the repository proves, with a character count wherever a store sets a limit.
 
 Paths to `scripts/scan.mjs` are relative to this skill's folder. French examples use *vous*;
-follow `## Voice`.
+follow `## Voice`. Before the first sentence, load `references/voice-registers.md`: a register
+from its §2 when `## Voice` names none, its device budget (§3) and its tests (§5) on the draft.
 
 ## 1. Facts before words
 
@@ -36,7 +37,8 @@ nobody can answer, leave the sentence out and list the question at the end of th
 ## 2. Hero
 
 1. Line 1: what it is and who it is for, with the noun users say. Not a slogan.
-2. Line 2: the concrete outcome, what the user has once it is done.
+2. Line 2: the concrete outcome, what the user has once it is done. The first screen holds at
+   least one fact a visitor can check, from the fact sheet: a price, a platform, a number, a date.
 3. One primary action that names itself: « Télécharger pour Windows », "Add to Chrome". Other
    platforms go in a line of links under it.
 4. A real screenshot of the product, next to the text or right under it.
@@ -51,7 +53,8 @@ nobody can answer, leave the sentence out and list the question at the end of th
 ## 3. Sections come from the content
 
 Do not start from the template (hero, three icon cards, testimonials, call to action). List what
-the fact sheet holds, then build:
+the fact sheet holds, then build. A whole site or landing page also loads
+`references/page-sections.md` for its kind, order and composition:
 
 | You have | It becomes |
 |---|---|
@@ -161,6 +164,7 @@ the report. An App Store or Play listing is `netsu-mobile-ui`, which adds the de
 | Emoji bullets | A rocket before every feature | Text, or icons from the product's own set | Wikipedia, "Emoji as formatting"; Adrian Krebs, study of 1,590 Show HN landing pages (2026-04-20) |
 | Fake urgency | "Only 3 spots left!", a countdown that resets | A real deadline with its date, or nothing | FTC, *Bringing Dark Patterns to Light* (2022-09-15), on baseless countdown timers |
 | Invented proof | "Loved by 10,000+ creators", a quote nobody said, stars with no source | A number with its source, a real quote with permission, or no section | FTC rule on consumer reviews and testimonials (announced 2024-08-14, in force 2024-10-21), which covers AI-generated reviews |
+| Default cast | Priya, Okafor, Marcus, Elara; Acme, Kestrel, Halcyon, Lumen, Nimbus as company names | Names the project gives, or no name | taste-skill 2.5.1, `references/copy-tells.md` (read 2026-12-10), names seen across unrelated generated sites |
 | Hype verbs | Unleash, Boost, Supercharge; Révolutionnez, Boostez, Libérez | The task's verb: sort, rename, export; trier, renommer, exporter | Wikipedia, "Promotional and advertisement-like language"; Wikipédia FR, *Identifier l'usage d'une IA générative* (2026-08-19) |
 
 The `references/words-<lang>.md` files carry the word-level bans; this table is about shapes the

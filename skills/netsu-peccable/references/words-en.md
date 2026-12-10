@@ -128,6 +128,11 @@ get / obtain, more / additional, before / prior to, about / regarding, end / ter
 | `magically` `like magic` | Say what happens | block |
 | `boost*` | Say what gets faster, with the number. Fine in games | check |
 | `not just` `whether you're` | Say the one thing, for the one user this screen serves | check |
+| `at your fingertips` `look no further` `one-stop shop` `join thousands` | Delete. Say what it does, or give the real count with its source | block |
+| `say goodbye to` `imagine a world` `made simple` | Start with what the product does | check |
+| `realm` `myriad` `plethora` `multifaceted` `paradigm` `synergy` | Delete, or name the thing. A game's realm stays | check |
+| `bespoke` `holistic` | Say what is made to measure, or what is covered. Bespoke tailoring stays | check |
+| `honest*` `genuine*` `truly` `thoughtful*` `intentional*` | About the product itself: show it with a fact. About something else, keep it | check |
 
 ## Lexicon: jargon
 

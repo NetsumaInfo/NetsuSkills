@@ -28,6 +28,7 @@ One entry per merged skill. Evidence that the three tests in rule 11 passed.
 | 2026-12-10 | `netsu-icon-draw` | 5/5 | 9/9 | NetsuIcon, `archive` and `forward` added to a copy of a mail pack by an agent that had only the skill | new skill, ideas from Jaksenc/icon-design (MIT), nothing copied; two critique passes (12 and 12 issues, fixed); the run on the final text found 3 small gaps, left open |
 | 2026-12-10 | `netsu-icon-motion` | routed in the same set | — | not run | the description names `netsu-icon-draw` for drawing; nothing else changed |
 | 2026-12-10 | `netsu-app-icon` | routed in the same set | — | not run | the description names `netsu-icon-draw` for interface icons; nothing else changed |
+| 2026-12-10 | `netsu-peccable` | unchanged | unchanged | not run | from Leonxlnx/taste-skill 2.5.1 (MIT, ~20 reference files read), ideas reworded, nothing copied: three resources added (`voice-registers.md`, `page-sections.md`, `starters.md`) and wired from setup, new-ui, copy-pages, review-copy; three dated rows in `ai-look.md`; a page budget in `performance.md` §7; WebGL checks in `effects.md`; 5 lexicon rows in `words-en.md`; a default-cast row in `copy-pages.md`. Its hard bans are written as strong advice a `## Look` reason can override, matching `ai-look.md`; pairings and palettes that hit an `ai-look.md` row left out. Critique pass: see below
 
 ---
 
@@ -1980,3 +1981,22 @@ arrow against a box in the blurred row is a judgment, and the skill gives no thr
 
 **Not done.** Not run on an app with its own icon package: importing real Lucide or Heroicons
 files end to end is untested. No user has looked at the new icons in a real screen.
+
+## `netsu-peccable` and `netsu-mobile-ui` — ideas from taste-skill — 2026-12-10
+
+### Critique pass (rule 18)
+
+One Sonnet subagent, fresh context, on the three new resources and every changed line. 16 issues;
+15 fixed: page loops now off by default (`motion.md` §8 wins), "moment" scoped to a whole page, an
+effect asked for by name overrides the kind budget, the grey-to-colour photo example dropped (it
+was a filter on a photo), split sections no longer break "neighbours differ", hero image budget
+aligned to the 350 KiB warn, font preloads point back to §2, the image row split in three with a
+P1/P2 mapping, the 30 fps cap reconciled with "smooth", warm and loud palettes need a `## Look`
+reason, register count aligned with setup (two), virtue-word budget keeps the lexicon's exemption,
+`review-ui.md` loads `page-sections.md`. Not changed: source lines keep taste-skill's own file
+names, prefixed with the repo, as the Impeccable rows do.
+
+### Tests
+
+Descriptions unchanged, so trigger and non-trigger stand. `scan.mjs copy` run on a sample: the new
+lexicon rows fire (2 block, 3 check). Execution on a real page: not run.

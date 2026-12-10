@@ -44,7 +44,7 @@ An index. Load the one file the request asks for and follow its frame: what it c
 
 A request mixing cases starts with the case whose result the others depend on: a new screen at `new-ui.md`, then `copy-app.md` for its text; an existing screen and its text together at `review-ui.md`, which holds the single report. A phone or tablet app — React Native, Expo, Compose, SwiftUI or UIKit — is `netsu-mobile-ui`. A web page, a PWA, an extension and an Electron or Tauri app stay here, including when seen on a phone (`adapt.md`), and so does Swift on macOS. If no case fits, ask. Resources below are loaded by the case files, never alone:
 
-- `references/words-<lang>.md` (`fr`, `en`, `es`, `de`, `ja`, `zh`), else `references/words-any.md`: lexicon and typography, one file per language you write. `references/states.md`: what each state shows and says. `references/ai-look.md`: the dated list of generic AI visual choices.
+- `references/words-<lang>.md` (`fr`, `en`, `es`, `de`, `ja`, `zh`), else `references/words-any.md`: lexicon and typography, one file per language you write. `references/states.md`: what each state shows and says. `references/ai-look.md`: the dated list of generic AI visual choices. `references/voice-registers.md`: voice candidates and device budgets for copy. `references/page-sections.md`: a whole page by kind of business. `references/starters.md`: font pairings and palette shapes for directions.
 - `references/motion-recipes.md` (per-component recipes) and `references/motion-words.md` (a vague motion request), both loaded by `motion.md`.
 
 ## Requirements

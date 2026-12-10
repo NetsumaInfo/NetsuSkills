@@ -30,6 +30,8 @@ by path; code fences tagged `text` count as text. Files the scanner cannot read 
    `references/words-any.md` when it has no file. For a language you only check, the scan applies
    its lexicon; read its Quick reference row in `words-any.md` and send its fixes to a
    translator. Load `references/states.md` before proposing any error, empty or loading message.
+   When the text "sounds like AI" or like every other site, load `references/voice-registers.md`
+   and count its §3 devices on the whole page.
 
 ## 3. Collect
 

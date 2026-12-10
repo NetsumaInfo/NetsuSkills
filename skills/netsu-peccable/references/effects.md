@@ -54,6 +54,13 @@ one. No code before the answer.
   (`references/performance.md` §1).
 - Keyboard and screen-reader users reach the same content.
 - It still works at 375 px and in every UI language.
+- On a whole page with no effect asked for by name, it fits the kind's budget in
+  `references/page-sections.md` §6.
+- WebGL: four live contexts per page at most; a poster image shown first and kept if the shader
+  fails; pixel ratio 1.5 at most; noise, particles and ray marching at half resolution and capped
+  at 30 fps, which counts as smooth for them; paused off screen and in a hidden tab. A still ground is drawn once and its context
+  released (taste-skill 2.5.1, `references/effects-usage.md`, read 2026-12-10).
+- Text over an effect sits on its calm part at 4.5:1 or more.
 
 ## 5. Record and report
 
