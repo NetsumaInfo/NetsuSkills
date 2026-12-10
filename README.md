@@ -65,15 +65,16 @@ two copies of the same sentence means one of them goes stale.
 | [`netsu-memory-audit`](skills/netsu-memory-audit) | umbrella, 4 children, 1 script | stale lines in memory and docs |
 | [`netsu-app-icon`](skills/netsu-app-icon) | atomic, 1 reference | application icons |
 | [`netsu-taskbar-preview`](skills/netsu-taskbar-preview) | command-oriented, 1 script | an icon in the real Windows taskbar |
+| [`netsu-icon-draw`](skills/netsu-icon-draw) | atomic, 1 reference | drawing interface icons |
 | [`netsu-icon-motion`](skills/netsu-icon-motion) | atomic, 3 references | animating interface icons |
 | [`netsu-type-design`](skills/netsu-type-design) | atomic, 3 references | drawing a font |
 
 What gets built next, and what it replaces: [`docs/BACKLOG.md`](docs/BACKLOG.md).
 
 > [!NOTE]
-> Three of these drive editors that are not in this repository. `netsu-app-icon` and
-> `netsu-icon-motion` need the `netsuicon` MCP server, `netsu-type-design` needs `netsufont`.
-> Without those servers connected, the three do nothing. `netsu-taskbar-preview` is Windows-only
+> Four of these drive editors that are not in this repository. `netsu-app-icon`,
+> `netsu-icon-draw` and `netsu-icon-motion` need the `netsuicon` MCP server, `netsu-type-design`
+> needs `netsufont`. Without those servers connected, the four do nothing. `netsu-taskbar-preview` is Windows-only
 > and needs Windows PowerShell 5. The remaining five have no dependency beyond Node 18 for the
 > two that ship a scanner, and a real phone for anything `netsu-mobile-ui` says about feel.
 
