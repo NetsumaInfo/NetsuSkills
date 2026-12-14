@@ -91,6 +91,8 @@ report-only request, fill the copy inside the report instead.
   silent you write the Default column of `references/words-<lang>.md`.
 - `### Words we use` comes from the existing glossary and the inventory. When the code names one
   concept with several words, keep the one users say and list the others under "Never say".
+  A concept with no word yet, or a word nobody has checked against the market, goes through
+  `references/conventions.md`; its row carries the Source cell that file defines.
 - `## Look` holds what the code already uses and what the user chose, nothing else. A value taken
   from the code keeps its origin: `Fonts: Inter (in use, no recorded reason)`. A review treats
   such a line as the current state, not a decision, and raises it at most as a P3 question.

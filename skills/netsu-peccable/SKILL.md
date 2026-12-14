@@ -1,6 +1,6 @@
 ---
 name: netsu-peccable
-description: Use when the user wants to design, build, redesign, critique or polish a front-end interface in a browser or a desktop app (page, screen, dashboard, form, dialog, component), change its fonts, colors, spacing, dark mode or animations, make it bolder, calmer, simpler or premium instead of cheap and vibe-coded, check its accessibility, speed up its loading or scrolling, add a drag or swipe, stress-test it, compare variants, extract components, add delight, design a dashboard, a first-run flow, or a streak that brings people back, review a branch or pull request, or explain how it was built; or write, rewrite, translate or review product text in any language: buttons, labels, tooltips, errors, onboarding, emails, landing copy, store listings. Sets up DESIGN.md; catches AI-sounding copy and the generic AI look. Do NOT use for a phone or tablet app, React Native, Expo, Compose or iOS (netsu-mobile-ui), a README, an article, backend-only work, logic a user never sees, or an icon animation (netsu-icon-motion).
+description: Use when the user wants to design, build, redesign, critique or polish a front-end interface in a browser or a desktop app (page, screen, form, component), change its fonts, colors, spacing, dark mode or animations, make it bolder, calmer, simpler or premium, not vibe-coded, check its accessibility, speed it up, add a drag or swipe, stress-test it, roast it as a new user, compare variants, extract components, add delight, design a dashboard, a first-run flow or a streak, review a branch or pull request, explain how it was built, or turn it, or a phone app, into a product demo video, launch film or looping UI card; or write, rewrite, translate or review product text in any language: buttons, labels, tooltips, errors, onboarding, emails, landing copy, store listings. Sets up DESIGN.md; catches AI-sounding copy and the generic AI look. Do NOT use for phone or tablet screens, React Native, Expo, Compose or iOS (netsu-mobile-ui), a README, an article, backend-only work, or an icon animation (netsu-icon-motion).
 argument-hint: "<screen, component, branch or text to work on>"
 ---
 
@@ -37,15 +37,17 @@ An index. Load the one file the request asks for and follow its frame: what it c
 | Extract shared components or tokens | `references/extract.md` |
 | Adapt a screen to phone, tablet, desktop, touch or another platform | `references/adapt.md` |
 | Make a slow or janky screen faster | `references/performance.md` |
-| First launch, onboarding, hints, a tour | `references/onboarding.md` |
+| First launch, onboarding, a getting-started checklist, hints, a tour | `references/onboarding.md` |
+| Roast the app, test it as a new user from install to first result | `references/roast.md` |
 | A moment of delight | `references/delight.md` |
 | An ambitious visual effect | `references/effects.md` |
 | Explain how an interface or an effect was built | `references/explain-ui.md` |
+| A product demo video, a launch film, an animated or looping UI card for a site | `references/ui-film.md` |
 
-A request mixing cases starts with the case whose result the others depend on: a new screen at `new-ui.md`, then `copy-app.md` for its text; an existing screen and its text together at `review-ui.md`, which holds the single report. A phone or tablet app — React Native, Expo, Compose, SwiftUI or UIKit — is `netsu-mobile-ui`. A web page, a PWA, an extension and an Electron or Tauri app stay here, including when seen on a phone (`adapt.md`), and so does Swift on macOS. If no case fits, ask. Resources below are loaded by the case files, never alone:
+A request mixing cases starts with the case whose result the others depend on: a new screen at `new-ui.md`, then `copy-app.md` for its text; an existing screen and its text together at `review-ui.md`, which holds the single report. A phone or tablet app — React Native, Expo, Compose, SwiftUI or UIKit — is `netsu-mobile-ui`, except a film of it, which is `ui-film.md` here. A web page, a PWA, an extension and an Electron or Tauri app stay here, including when seen on a phone (`adapt.md`), and so does Swift on macOS. If no case fits, ask. Resources below are loaded by the case files, never alone:
 
-- `references/words-<lang>.md` (`fr`, `en`, `es`, `de`, `ja`, `zh`), else `references/words-any.md`: lexicon and typography, one file per language you write. `references/states.md`: what each state shows and says. `references/ai-look.md`: the dated list of generic AI visual choices. `references/voice-registers.md`: voice candidates and device budgets for copy. `references/page-sections.md`: a whole page by kind of business. `references/starters.md`: font pairings and palette shapes for directions. `references/icon-placement.md`: which elements get an icon, on which side.
-- `references/motion-recipes.md` (per-component recipes) and `references/motion-words.md` (a vague motion request), both loaded by `motion.md`.
+- `references/words-<lang>.md` (`fr`, `en`, `es`, `de`, `ja`, `zh`), else `references/words-any.md`: lexicon and typography, one file per language you write. `references/states.md`: what each state shows and says. `references/ai-look.md`: the dated list of generic AI visual choices. `references/voice-registers.md`: voice candidates and device budgets for copy. `references/page-sections.md`: a whole page by kind of business. `references/starters.md`: font pairings and palette shapes for directions. `references/icon-placement.md`: which elements get an icon, on which side. `references/conventions.md`: the market's word or glyph for a new name.
+- `references/motion-recipes.md` (per-component recipes) and `references/motion-words.md` (a vague motion request), both loaded by `motion.md`; `references/ui-film-directing.md` (a film over 6 s) and `references/ui-film-scenes.md` (an illustrated scene), loaded by `ui-film.md`.
 
 ## Requirements
 

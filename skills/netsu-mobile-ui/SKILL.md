@@ -1,6 +1,6 @@
 ---
 name: netsu-mobile-ui
-description: Use when the user wants to design, build, redesign, critique or polish a phone or tablet interface — a screen, component, list, sheet, tab bar, gesture, swipe, haptic, one-handed reach — in React Native, Expo, Compose, Kotlin, Swift: fonts, colours, spacing, dark mode, animation, accessibility, scroll and startup speed, dashboards and stats screens, first-run and onboarding flows, streaks and what brings people back, store screenshots and listings, making it feel premium rather than cheap, template-made or vibe-coded; or write, rewrite, translate or review its text in any language: buttons, labels, errors, empty states, notifications. Sets up DESIGN.md; catches AI-sounding copy and the generic AI look. Do NOT use for a browser page or a desktop app, including a website seen on a phone (netsu-peccable), a README, backend work or logic that changes nothing a user sees, or an icon animation in NetsuIcon (netsu-icon-motion).
+description: Use when the user wants to design, build, redesign, critique or polish a phone or tablet interface — a screen, component, list, sheet, tab bar, gesture, swipe, haptic, one-handed reach — in React Native, Expo, Compose, Kotlin, Swift: fonts, colours, spacing, dark mode, animation, accessibility, scroll and startup speed, dashboards and stats screens, first-run and onboarding flows, streaks and what brings people back, store screenshots and listings, making it feel premium, not vibe-coded, roasting it as a new user; or write, rewrite, translate or review its text in any language: buttons, labels, errors, empty states, notifications. Sets up DESIGN.md; catches AI-sounding copy and the generic AI look. Do NOT use for a browser page or a desktop app, including a website seen on a phone (netsu-peccable), a README, backend work or logic that changes nothing a user sees, a demo video or launch film, even of a phone app (netsu-peccable), or an icon animation in NetsuIcon (netsu-icon-motion).
 argument-hint: "<screen, component, flow or text to work on>"
 ---
 
@@ -20,7 +20,8 @@ An index for phone and tablet interfaces. Load the one file the request asks for
 | Make it feel premium instead of cheap, template-made or vibe-coded | `references/premium.md` |
 | A dashboard, a stats screen, a recap of the user's own figures | `references/dashboard.md` |
 | A streak, a daily goal, a badge, a mechanic that brings people back | `references/streaks.md` |
-| First launch, onboarding, hints, a tour | `references/onboarding.md` |
+| First launch, onboarding, a getting-started checklist, hints, a tour | `references/onboarding.md` |
+| Roast the app, test it as a new user from install to first result | `references/roast.md` |
 | Change the look as a whole: tokens, radius, shadows | `references/visual.md` |
 | Fonts, text size, wrapping, numbers | `references/typography.md` |
 | Colours, contrast, a palette, dark mode | `references/colors.md` |
@@ -47,7 +48,7 @@ An index for phone and tablet interfaces. Load the one file the request asks for
 A request mixing cases starts with the one that decides the others: a new screen at `new-ui.md`;
 text and screens together at `review-ui.md`, which holds the single report. A browser page or a
 desktop app is `netsu-peccable`. If no case fits, ask. Resources, loaded by the case files, never
-alone: `references/words-<lang>.md` (`fr`, `en`, `es`, `de`, `ja`, `zh`), else `references/words-any.md` — lexicon and typography, one file per language you write; `references/states.md`, what each state shows and says; `references/ai-look.md`, the dated list of generic AI visual choices; `references/voice-registers.md`, voice candidates and device budgets for copy; `references/icon-placement.md`, which elements get an icon, on which side; `references/motion-recipes.md` (per-component recipes) and `references/motion-words.md` (a vague motion request), both loaded by `motion.md`. `assets/DESIGN.md` is the setup template.
+alone: `references/words-<lang>.md` (`fr`, `en`, `es`, `de`, `ja`, `zh`), else `references/words-any.md` — lexicon and typography, one file per language you write; `references/states.md`, what each state shows and says; `references/ai-look.md`, the dated list of generic AI visual choices; `references/voice-registers.md`, voice candidates and device budgets for copy; `references/icon-placement.md`, which elements get an icon, on which side; `references/conventions.md`, the market's word or glyph for a new name; `references/motion-recipes.md` (per-component recipes) and `references/motion-words.md` (a vague motion request), both loaded by `motion.md`. `assets/DESIGN.md` is the setup template.
 
 ## Requirements
 

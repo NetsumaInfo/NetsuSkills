@@ -83,7 +83,8 @@ Load `references/ai-look.md`. A whole site or landing page also loads `reference
    `references/icon-placement.md` §8; each failed check there is one finding.
 4. **Drift from `DESIGN.md`.** Values outside the tokens, a second font, a second icon library,
    radius or shadow outside `## Look`, a word outside `### Words we use`, a component rebuilt
-   next to the shared one.
+   next to the shared one. A name or glyph the market says otherwise, or a `DESIGN.md` row with
+   no Source, is a P3 question (`references/conventions.md`).
 
 ## 5. Use pass
 
@@ -102,6 +103,24 @@ Load `references/ai-look.md`. A whole site or landing page also loads `reference
   code can read (WCAG 2.2 SC 1.1.1, 2.4.2, 1.3.1, read 2026-09-17). One `h1`, headings in
   order and landmarks (`header`, `nav`, `main`) are the usual way to get there, a practice
   rather than a criterion.
+- **Findability.** Can a user who knows the trade find each thing without help?
+  - The product's main output action (Export in an editor, Send in a mail app) is a visible
+    button in the main view, not only a menu item.
+  - Every panel, drawer or view that opens has a visible control that closes or collapses it; one
+    that opens on hover also closes without hover; a hidden panel reopens from a visible control.
+  - Standard shortcuts work as the platform has them (`Ctrl+S`/`⌘S`, `Ctrl+Z`/`⌘Z`, copy, cut,
+    paste; `⌘,` for settings on macOS; `F1` for help on Windows), and a domain shortcut matches
+    the leaders of `references/conventions.md` where they agree. Double-click opens or enters an
+    item; zoom centres on the pointer.
+  - A desktop app has the platform's menu bar, standard menus in their usual order (Apple HIG,
+    *The menu bar*, read 2026-12-14), each command in the menu where the leaders put it.
+  - An advanced view (node graph, scopes) says in one line what it is for the first time it
+    opens, and closes with `Esc`.
+  - A control that does nothing visible when clicked (no change, no message) is a finding: click
+    every control on the main task once.
+
+  No way to find how to finish the main task, or no way out of a view, is P1; any other failure
+  here is P2.
 - **Tooltips.** Each one adds what the label cannot hold, in the UI language, opens on keyboard
   focus as well as hover, and holds nothing the user needs to finish the task.
 - **Heuristics** (a subset of Nielsen's ten, NN/g):

@@ -31,7 +31,10 @@ One entry per merged skill. Evidence that the three tests in rule 11 passed.
 | 2026-12-10 | `netsu-peccable` | unchanged | unchanged | not run | from Leonxlnx/taste-skill 2.5.1 (MIT, ~20 reference files read), ideas reworded, nothing copied: three resources added (`voice-registers.md`, `page-sections.md`, `starters.md`) and wired from setup, new-ui, copy-pages, review-copy; three dated rows in `ai-look.md`; a page budget in `performance.md` §7; WebGL checks in `effects.md`; 5 lexicon rows in `words-en.md`; a default-cast row in `copy-pages.md`. Its hard bans are written as strong advice a `## Look` reason can override, matching `ai-look.md`; pairings and palettes that hit an `ai-look.md` row left out. Critique pass: see below
 | 2026-12-10 | `netsu-mobile-ui` | unchanged | unchanged | not run | same source: `voice-registers.md` (same file), the scrim row in `ai-look.md`, the lexicon rows, the default-cast row and the checkable fact in `copy-pages.md`; page sections, starters, web budgets and effects stay web-only |
 | 2026-12-10 | `netsu-peccable` | unchanged | unchanged | one blind run on a scattered-icons screen (16 icons, 7 sizes): 13 findings, fixed screen keeps 6 icons at 16 px | new resource `icon-placement.md` (which elements get an icon, which side, groups all-or-none, toolbars, the icon table), from Apple HIG, NN/g, Carbon, Atlassian, Fluent 2, Material, ONS; wired from new-ui, components, details, review-ui and the `DESIGN.md` template |
+| 2026-12-13 | `netsu-peccable`, `netsu-mobile-ui` | see below | unchanged | **NOT PROVEN**: no film rendered with the new rules | ui-motion V2.0 brought in: 30 fps default, §1b text in its box, springs, drawn iPhone sizes, new resource `ui-film-scenes.md`; a film of a phone app now routes to netsu-peccable (gap of 2026-12-12 closed) |
+| 2026-12-12 | `netsu-peccable` | 3/3 (demo video, looping UI card, Remotion film) | 5/5 | **NOT PROVEN**: no film built and rendered with the case; its ffmpeg checks run on a test clip | new case `ui-film.md` (product video, launch film, looping UI card) and resource `ui-film-directing.md`, template `assets/SHOTS.md`; ideas from @norwell_tw's ui-motion skill (no licence in the archive: reworded, kit and scripts not copied, its scripts replaced by ffmpeg commands). Description trimmed to fit (1002 chars). Critique: see below |
 | 2026-12-10 | `netsu-mobile-ui` | unchanged | unchanged | not run | same `icon-placement.md` and the same wiring |
+| 2026-12-13 | `netsu-implement` | 3/3 (NaN receipt, flaky CI test, crash on save) | 2/2 (explain-only → none, keep-behaviour cleanup → netsu-refactor) | a planted bug in a scratch Node project (`Total: NaN EUR`, origin one file upstream): reproduced, test seen red, fixed at the origin, real mutation run | from obra/superpowers (MIT, commit 522986d): two resources `bugfix.md` (from systematic-debugging, root-cause-tracing, condition-based-waiting) and `tests.md` (from test-driven-development, writing-good-tests), wired from Before the first edit; third failed hypothesis is a second mid-run stop; four anti-patterns; `--plan` steps name files and checks. Description 806 chars (over 500 aim since before). Critique: see below |
 
 ---
 
@@ -2018,3 +2021,151 @@ the §8 example no longer breaks §5, heading defined, size range aligned with `
 placed after "more", partial drill-down rows, internal links get no `↗`, glyph map in `## Look`,
 touch has no tooltip). Not changed: the checkmark-slot order and the loading lines without section
 numbers. Not run: on a real project, in a browser.
+
+## `netsu-peccable` — UI film, from ui-motion — 2026-12-12
+
+Asked by Netsuma: bring the ui-motion skill (@norwell_tw, archive with no licence file) into
+netsu-peccable. Ideas reworded; its kit (CSS, fonts, `motion.js` helpers) and its scripts
+(`framing.mjs`, `motion_report.py`, `sound.mjs`…) are not shipped: tied to HyperFrames and
+unlicensed. Measures redone with ffmpeg (`freezedetect`, `tile`, `scene`, `ssim`, `ebur128`), each
+command run on a 5 s test clip with a 1 s freeze and two cuts: freeze found at 2-3 s, cuts at 2 s and
+3 s, sheets written, loudness lines printed.
+
+**Routing** (one Sonnet agent, descriptions only, 8 sentences): demo video, looping card and a flat
+Remotion film → netsu-peccable; icon hover → netsu-icon-motion; modal fade → netsu-peccable; music
+video → none; README → netsu-readme. Gap found: a video of an Expo app routes nowhere
+(netsu-mobile-ui has no video wording); left open.
+
+**Critique** (same agent, after routing): 12 issues. Fixed: legibility floor unit (frame px, not
+screen px), frame 0 vs a typed title, 0.2 s payoff vs crash zoom, 2 s hold vs 0.9-1.2 s centre stage,
+which cursor table wins, sound default vs §8 music, default display width for 1:1 and 9:16, default
+length, title → interface choice, screens rebuilt in HTML, 40 px at 1080, fresh-eyes pass bar,
+Remotion fps, "3 % past". Not changed: no `DESIGN.md` fallback in the case (the parent already sends
+to `setup.md`, rule 19).
+
+## `netsu-implement` — bug fixing and tests, from superpowers — 2026-12-13
+
+Asked by Netsuma: bring obra/superpowers into the skills it fits. Read: systematic-debugging (and
+its three references), test-driven-development, writing-good-tests, verification-before-completion,
+writing-plans. Ideas reworded, nothing copied verbatim. Taken into `netsu-implement` only, the one
+skill that fixes and tests code:
+
+- `references/bugfix.md`: reproduce first, find where the bad value is made (recent changes, a
+  working path, backward trace, layer logging), one hypothesis at a time with each failed edit
+  undone, stop at the third, fix at the origin, condition-based waiting, the no-root-cause case.
+- `references/tests.md`: red first for the right reason, name the break, hand-derived literals, no
+  change detectors, mock rules, the mutation check with one real run.
+- `SKILL.md`: loads them, a second mid-run stop, `--plan` steps with files and checks, four
+  anti-patterns (patching where it throws, stacking fixes, test after fix, trusting a subagent's
+  "done"). `code.md` §4: the pre-edit red run can be the test written first.
+
+Left out: defense-in-depth (a guard at every layer contradicts `code.md` §3), the 1% skill-loading
+bootstrap, brainstorming (covered by grill-me, outside this repo), plan files under `docs/`,
+subagent-driven development, worktrees, finishing a branch (`netsu-implement` stops at the working
+tree), code review (`netsu-code-review` stays scoped in `BACKLOG.md`), writing-skills (this repo's
+`SKILL-RULES.md` owns that). `netsu-refactor` untouched: uncommitted work in progress.
+
+**Critique** (one Sonnet agent, fresh context, 12 issues). Fixed, the five my change brought: the
+"before the first edit or not at all" line now names its exception; the order reproduce → origin →
+red test → fix stated; flaky baseline aligned on twenty runs with `0/20` as the bar; "new logic"
+defined; the mental mutation check made observable (one real run, in **Checks run**). Not changed,
+pre-existing and out of scope: load order vs `--plan`, the repeated identifier rule (rule 17's one
+allowed repetition), duplication thresholds, neighbour precedence, the notes cap, the file-set
+wording, "touches a screen".
+
+**Tests** (one Sonnet agent, descriptions only, then the skill). Routing 5/5 as expected; the
+installed `debug` skill named as second candidate for the flaky test. Execution: planted bug
+`Total: NaN EUR` (`load.js` read `unitPrice`, the API sends `unit_price`). The run reproduced it,
+wrote `test/receipt.test.js`, saw it red, fixed `src/load.js:3` (not `total.js` where NaN shows),
+ran the mutation for real (`# fail 1`), restored. Read back: `# pass 2`, `# fail 0`,
+`Total: 25.00 EUR`. Friction reported and not changed: a project test command already broken has no
+rule beyond "name what was already failing".
+
+
+## `netsu-peccable` + `netsu-mobile-ui` — ui-motion V2.0 — 2026-12-13
+
+Asked by Netsuma: bring ui-motion 2.0 (@norwell_tw, still no licence file) into the UI film case.
+Same rule as V1: ideas reworded, kit, fonts, looks, examples and scripts not shipped (`framing.mjs`,
+`plate.sh`, `brand.py`, `sound.mjs`…). Taken: 30 fps by default (60 only on request or to copy a
+60 fps reference), text in its box (role paddings, no truncation, contrast on a picture), springs
+for position, one layer entering at a time, the drawn iPhone's measured sizes and island order,
+still frames ≤ 10 % and no second over 30 %, empty-frame and look-cheaply checks, and illustrated
+scenes as `ui-film-scenes.md`. Left out: brand-film recreation side by side with the original
+(copies another company's film and sound), the kit's five looks (`DESIGN.md` stays the source).
+
+Descriptions: netsu-peccable now names "a phone app" for films (1021 chars); netsu-mobile-ui sends
+"a demo video or launch film, even of a phone app" to netsu-peccable (1001 chars).
+
+## `netsu-peccable` + `netsu-mobile-ui` — conventions, onboarding, roast — 2026-12-14
+
+Asked by Netsuma after a French video review of an AI-built desktop video editor: a 6-step setup
+wizard full of model names, a shallow tour ending on « Précédent », a phase called "Lumen", no
+visible Export, a node view with no way out, sentences that say nothing. He asked for a research
+phase on the words and icons everyone already uses, and for onboarding research including
+published skills.
+
+**Sources.** Three Sonnet research agents (onboarding, words, glyphs), one gap-finding agent, one
+agent on published skills. Read in full: impeccable `onboard`, `clarify`, `critique`,
+`critique-rubric`; coreyhaines31/marketingskills `onboarding` (v2.0.8) with
+`minimum-path-to-value.md`, `activation-models.md`, `video`; jezweb `ux-audit` and `onboarding-ux`
+(registry text); firecrawl `demo-walkthrough` and `qa` (needs an API key: idea kept, tool not).
+Primary: Apple HIG *Onboarding*, *Icons*, *Menus*, *The menu bar*; NN/g heuristics, *UI Copy*,
+*Icon Usability*, floppy-disk and hamburger studies (2025), *How to Test Digital Icons*; Microsoft
+Terminology; AOSP strings; Pontoon. Not verified: the Microsoft fr-FR style guide PDF, Premiere and
+Final Cut French UI names, the Android share glyph, Chameleon's tour figures (not cited).
+
+**Arbitration, written before editing.** The reviewer (a practitioner) says onboarding is where
+the Pro plan is introduced; Apple HIG says let people experience the app before purchase prompts.
+Kept both: a Pro badge, the offer on click, one Pro item last in the checklist after the first
+result. marketingskills (practitioner) "default to no product tour" agrees with the house rule:
+the tour stays on request, the checklist is the default (Netsuma agreed). impeccable's 40-point
+score dropped: `review-ui.md` forbids scores. UserTesting's 88/60/34 % icon figures dropped: no
+date (rule 8).
+
+**Changed.** New resource `conventions.md` (words: platform strings, then 3 leaders' manuals, an
+invention gate; glyphs: match the reference, or invent with a visible label and a 4-of-5
+recognition test; record with a Source column, added to `assets/DESIGN.md`). `onboarding.md`
+rewritten: workspace first, detect instead of asking, dependencies install themselves, no technical
+names, one state per capability, one onboarding, getting-started checklist, animated vignettes
+(rendered loop through `ui-film.md` §7, or a live demo in the real UI), tour only on request,
+paid features, events proposed not added. New entry point `roast.md`: a new user's walk with a log,
+two personas, ten-second test, click every control, five support questions, an `Incomplete` gate.
+`copy-app.md`: *Sentences that say nothing*. `review-ui.md`: Findability. Pointers in `setup.md`,
+`new-ui.md`, `icon-placement.md`, `review-copy.md`, both `SKILL.md`. `netsu-implement`: first-run
+events only when asked, pointing to `onboarding.md` §10. The mobile copies adapted (sheets, system
+back, emulator data cleared, reduce-motion setting, Help or Settings screen).
+
+**Sizes past "Aim for".** `onboarding.md` 260 lines, `review-ui.md` 251, `copy-app.md` 239 (mobile
+258), `review-copy.md` 261: each is one case's whole procedure; splitting would make a child load
+another for every run. Descriptions: netsu-peccable 1021 chars ("roast it as a new user" added,
+"dialog" and "instead of cheap" cut), netsu-mobile-ui 997. Overlap checked against the installed
+set: `impeccable` (onboard, critique), netsu-implement.
+
+**Critique pass** (Sonnet, fresh context, the rule 18 prompt). 13 issues. Fixed 10: the tour and
+"one onboarding" lines aligned, a vignette counts as the one hint per screen, the early-exit proof
+of §2, the findings row format, roast's data-folder exception and its questions, severity for
+checks with no owner level, the ten-second test judged from the screen alone, "length" in words,
+leaders taken from `## Product` or asked, the Android share glyph marked unverified, house-rule
+numbers labelled, the silhouette check tied to the recognition test. Not changed: the duplicated
+"No vendor component" paragraph (the one repetition rule 17 allows), Rename vs Edit glyphs (two
+actions), the setup exception at `SKILL.md:66` (older than this change).
+
+**Tests.** Routing on 176 installed descriptions, no bodies: 8 of 8 PASS (roast desktop, checklist
+Tauri, Expo first launch, standard word, Android new user → expected skills; marketing emails,
+a Rust endpoint, a launch film → not the roast). Execution on the real case (the video's frames
+and transcript, Pelicular not runnable): verdict `Incomplete` as the gate requires, 14 findings
+(4 P1). It found 9 defects, all fixed: a menu example that broke its own 3-word verb rule, two
+example rows contradicting §2, the setup report-only rule missing from roast, a gate that could not
+accept a user's recording, no log section in the template, "no way out of a view" now P1, a
+dependency to install now P1, a tour offer at launch counts as a tour, "out of reach" support
+answers. The test was not blind: the files quote this case.
+
+**Execution re-run on the final text** (Sonnet, fresh context, same case given as the user's
+recording, no network, no `DESIGN.md`): PASS. Verdict `Incomplete` for the right reasons (steps 4
+to 6 not observable in a recording), 18 findings, cap applied (3 P3 cut and counted), interaction
+log, five support questions, setup's report-only draft at the end. Routing unchanged since the
+first run (no description edited after it). Left open, handled sensibly by the run and not
+changed here: whether an `Incomplete` roast keeps its findings table (it did), a step not
+observable in a recording vs skipped, which severity wins when §5 and an owner file disagree
+(it took the higher), a sign-in gate before the workspace has no owner level (P2), the order
+inside one severity before the cap, and how to cite a frame of a contact sheet.

@@ -27,6 +27,9 @@ icon is necessary" (ONS). An icon earns its place when one of these is true:
 | 3. The icon is the object | A file type, a folder, the user's avatar, a status (error, success) |
 | 4. Navigation destinations | A tab bar, a sidebar |
 
+Which glyph a chosen icon draws is `references/conventions.md` §3 to §5: the reference glyph
+when one exists, an invented one only after the logged search.
+
 No icon for: a heading (`h1` to `h6`, a toolbar or page title included), a card title, a form label, a paragraph, an action with no
 standard symbol ("edit" stays text on Apple's own toolbars), a menu item whose icon you would
 have to invent (Apple *Menus*: "don't display an icon if you can't find one that clearly

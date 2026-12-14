@@ -35,10 +35,10 @@ One word per concept, in every screen, email and store listing.
 
 One column per UI language.
 
-| Concept | FR | EN | Never say |
-|---|---|---|---|
-| <main object> | <rush> | <clip> | <asset, média> |
-| <main action> | <exporter> | <export> | <générer, process> |
+| Concept | FR | EN | Never say | Source |
+|---|---|---|---|---|
+| <main object> | <rush> | <clip> | <asset, média> | <in use in the code, 40 hits> |
+| <main action> | <exporter> | <export> | <générer, process> | <platform or 3 leaders, date; or invented: no market word, date> |
 
 ### Words we never use
 

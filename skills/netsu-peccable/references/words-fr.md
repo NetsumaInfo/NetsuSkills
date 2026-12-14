@@ -157,6 +157,7 @@ Pairs worth a lookup: `effectuer` / `faire`, `débuter` / `commencer`, `ultérie
 | `générer` `générez` | "créer", "faire", or the glossary verb | check |
 | `exécuter` `exécutez` | "lancer" | check |
 | `authentifi*` | "se connecter", "confirmer votre identité" | check |
+| `Entrer avec` `Se connecter avec` `Connecte-toi` (on a sign-in button) | The way in, its mark and its name only: « Discord », « Google », « Clé d’accès ». The verb goes in `aria-label` (« Se connecter avec Discord »), never on the button, and never « entrer » (Netsuma, 2026-12-07) | check |
 | `upload*` | "importer", "envoyer" ("téléverser" in Québec) | block |
 | `download*` | "télécharger" | block |
 | `checker` `checkez` `checke` `checké*` | "vérifier" | block |

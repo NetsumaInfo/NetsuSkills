@@ -35,7 +35,9 @@ node <skill dir>/scripts/scan.mjs copy src --list
   "Open" as a status are two keys: « Ouvrir » and « Ouvert ».
 - Name keys by place and meaning (`export.dialog.title`), not by their text (`delete_3_clips`).
 - Take the noun from `### Words we use`. When the glossary is silent, `--list` shows what the
-  product already says: 40 hits for "rush" and 2 for "clip" means the product says "rush".
+  product already says: 40 hits for "rush" and 2 for "clip" means the product says "rush". A
+  concept the product has never named yet is looked up with `references/conventions.md` before
+  it is written.
 - Write the source language from `## Voice` first, then translate from it. Add every locale in
   the same change: a missing key ships as the raw key or as the fallback language.
 
@@ -97,6 +99,22 @@ System, error messages (read 2026-09-16): a title of 3 to 4 words, a body of 1 o
 
 Missing or wrong input is not the user's fault in the sentence: « Le nom du projet est vide »
 blames nobody, « Vous n'avez pas saisi de nom » does.
+
+### Sentences that say nothing
+
+Generated interfaces fill space with sentences no user needs. In any language, rewrite or delete
+these; the word-level lists stay in `references/words-<lang>.md`.
+
+| Pattern | Before | After |
+|---|---|---|
+| States what the user already knows | Les projets restent là où tu les enregistres. | Delete it |
+| Fake complicity, a chatty promise | Ça va vite, et tu m'arrêtes quand tu veux. | Visite guidée · 4 étapes |
+| A literary heading | Ce que la fenêtre propose, et les touches de qui | Interface et raccourcis |
+| How it works inside, where the user wanted what it does | La connexion passe par votre navigateur ; seul un jeton est gardé dans le trousseau du système. | Connectez-vous dans votre navigateur. |
+| A menu item that is a sentence | Suivi de sujet : image douteuse suivante | Vérifier l'image suivante (the rest in its tooltip) |
+
+Test: a sentence that would not change what the user does next is deleted. Implementation detail
+(tokens, keychains, folders, model names) goes behind a « Détails » disclosure, or nowhere.
 
 ### Transactional email
 
@@ -212,6 +230,8 @@ Locale files carry their language in their path. For strings inline in component
 | "Are you sure?" with Yes / No | "Delete 3 clips?" with Delete / Cancel |
 | A tooltip "Split" on a button labelled Split | "Split at playhead (S)" |
 | A seven-step welcome tour | The empty state shows the first action |
+| « Les projets restent là où tu les enregistres. » | Nothing: a sentence that changes no action is cut |
+| A phase called « Lumen » where every leader says « Étalonnage » | The market's word, from `references/conventions.md` |
 | "clip", "media" and "asset" for the same object | The one word in `### Words we use` |
 | `t("deleted") + n + t("files")` | One key with an ICU plural |
 | `n + " Go"`, `date.toLocaleString()` with no locale | `Intl` with the UI locale |

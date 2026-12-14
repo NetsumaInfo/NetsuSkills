@@ -31,7 +31,10 @@ by path; code fences tagged `text` count as text. Files the scanner cannot read 
    its lexicon; read its Quick reference row in `words-any.md` and send its fixes to a
    translator. Load `references/states.md` before proposing any error, empty or loading message.
    When the text "sounds like AI" or like every other site, load `references/voice-registers.md`
-   and count its §3 devices on the whole page.
+   and count its §3 devices on the whole page. In product text, read every string against the
+   table *Sentences that say nothing* of `references/copy-app.md` §3; each hit is a finding. A
+   name the market says otherwise (a phase, a menu, a command) is checked with
+   `references/conventions.md`.
 
 ## 3. Collect
 

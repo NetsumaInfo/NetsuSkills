@@ -47,6 +47,7 @@ Secondary actions: <...>
 States: <which of empty, loading, error, partial, offline, stale apply> (references/states.md)
 Key strings (FR / EN): title, primary button, empty state, main error
 Icons: the table of references/icon-placement.md §8, or "none"
+New names: each word and glyph not yet in DESIGN.md, with its source (references/conventions.md)
 ```
 
 - Real content only: values from the repo, its fixtures or its docs. No lorem, no "John Doe", no

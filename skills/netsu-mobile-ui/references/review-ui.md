@@ -83,7 +83,8 @@ Load `references/ai-look.md`.
    `references/icon-placement.md` §8; each failed check there is one finding.
 4. **Drift from `DESIGN.md`.** Values outside the tokens, a second font, a second icon library,
    radius or shadow outside `## Look`, a word outside `### Words we use`, a component rebuilt
-   next to the shared one.
+   next to the shared one. A name or glyph the market says otherwise, or a `DESIGN.md` row with
+   no Source, is a P3 question (`references/conventions.md`).
 
 ## 5. Use pass
 
@@ -103,6 +104,19 @@ Load `references/ai-look.md`.
   code can read (WCAG 2.2 SC 1.1.1, 2.4.2, 1.3.1, read 2026-09-17). One `h1`, headings in
   order and landmarks (`header`, `nav`, `main`) are the usual way to get there, a practice
   rather than a criterion.
+- **Findability.** Can a user who knows the trade find each thing without help?
+  - The product's main output action (Export, Send, Save) is a visible button on its screen, not
+    only inside a "more" menu.
+  - Every sheet, drawer or overlay closes by a visible control as well as by the gesture, and the
+    system back (Android) or swipe back (iOS) leaves it.
+  - Gestures do what the platform's own apps do with them, and a domain gesture matches the
+    leaders of `references/conventions.md` where they agree.
+  - An advanced screen says in one line what it is for the first time it opens.
+  - A control that does nothing visible when tapped (no change, no message) is a finding: tap
+    every control on the main task once.
+
+  No way to find how to finish the main task, or no way out of a view, is P1; any other failure
+  here is P2.
 - **Tooltips.** Each one adds what the label cannot hold, in the UI language, opens on keyboard
   focus as well as hover, and holds nothing the user needs to finish the task.
 - **Heuristics** (a subset of Nielsen's ten, NN/g):

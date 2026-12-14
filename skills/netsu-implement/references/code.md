@@ -113,8 +113,9 @@ Run the touched modules and their direct callers on the final tree. The extra ru
 for — twenty for a race, one pre-edit failure for a new test, forward then rollback for a migration
 — are in addition to that, not a breach of it. The whole repository only when the diff touches
 something everything depends on: a build config, a global type, a dependency version. A test you
-add must fail when your change is reverted: see it fail once against a pre-edit copy of the file,
-never against a stash holding someone else's work.
+add must fail when your change is reverted: see it fail once on the untouched code — written first
+(`references/tests.md`), or run against a pre-edit copy of the file — never against a stash
+holding someone else's work.
 
 Fix what your change introduced. Name what was already failing and leave it alone.
 
