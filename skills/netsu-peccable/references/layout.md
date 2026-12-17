@@ -53,7 +53,8 @@ grep -rnE '\b(ml|mr|pl|pr|left|right)-[0-9]|margin-(left|right)|padding-(left|ri
    clips it: a scrolling dialog keeps its action row; a pane keeps its main button in view.
 10. **Sticky and stacked layers.** A sticky bar never hides the focused element
     (`scroll-padding-top`, WCAG 2.2 SC 2.4.11, read 2026-09-17). Full-height layouts use
-    `100dvh`; fixed bars add `env(safe-area-inset-*)`. One z-index scale in tokens (base,
+    `100svh` (`dvh` follows the phone's toolbar and resizes mid-scroll:
+    `references/layout-shift.md`); fixed bars add `env(safe-area-inset-*)`. One z-index scale in tokens (base,
     sticky, dropdown, overlay, toast); no `z-[9999]`.
 11. **Adapting to size.** Breakpoints come from the content, not from device presets: keep the
     wide layout while it fits. A component in a side panel, a split view or a resizable window

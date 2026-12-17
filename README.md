@@ -60,8 +60,9 @@ two copies of the same sentence means one of them goes stale.
 | [`netsu-readme`](skills/netsu-readme) | umbrella, 5 children | repository and profile READMEs |
 | [`netsu-implement`](skills/netsu-implement) | atomic, 3 references | a request to decided, verified code |
 | [`netsu-agents-md`](skills/netsu-agents-md) | atomic, 1 script | writing an `AGENTS.md` or `CLAUDE.md` |
-| [`netsu-peccable`](skills/netsu-peccable) | umbrella, 52 children, 2 scripts | browser and desktop-app interfaces, and product text |
+| [`netsu-peccable`](skills/netsu-peccable) | umbrella, 53 children, 2 scripts | browser and desktop-app interfaces, and product text |
 | [`netsu-mobile-ui`](skills/netsu-mobile-ui) | umbrella, 45 children | phone and tablet interfaces, and their text |
+| [`netsu-refactor`](skills/netsu-refactor) | command-oriented, 1 script | a measured refactor that keeps behaviour, with Archify |
 | [`netsu-memory-audit`](skills/netsu-memory-audit) | umbrella, 4 children, 1 script | stale lines in memory and docs |
 | [`netsu-app-icon`](skills/netsu-app-icon) | atomic, 1 reference | application icons |
 | [`netsu-taskbar-preview`](skills/netsu-taskbar-preview) | command-oriented, 1 script | an icon in the real Windows taskbar |
@@ -75,8 +76,9 @@ What gets built next, and what it replaces: [`docs/BACKLOG.md`](docs/BACKLOG.md)
 > Four of these drive editors that are not in this repository. `netsu-app-icon`,
 > `netsu-icon-draw` and `netsu-icon-motion` need the `netsuicon` MCP server, `netsu-type-design`
 > needs `netsufont`. Without those servers connected, the four do nothing. `netsu-taskbar-preview` is Windows-only
-> and needs Windows PowerShell 5. The remaining five have no dependency beyond Node 18 for the
-> two that ship a scanner, and a real phone for anything `netsu-mobile-ui` says about feel.
+> and needs Windows PowerShell 5. `netsu-refactor` needs Archify (github.com/tt-a1i/archify),
+> git and ripgrep. The remaining five have no dependency beyond Node 18 for the two that ship a
+> scanner, and a real phone for anything `netsu-mobile-ui` says about feel.
 
 ## Writing your own
 

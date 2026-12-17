@@ -24,7 +24,7 @@ and the script once.
 | Horizontal scroll on a phone | `overflow-x: clip` on the root; a word sized in `vw` gets `white-space: nowrap` and a clipping parent | shoot |
 | Text never appears | Content is in the markup and visible; nothing waits for a script or an observer (`motion.md` §1) | shoot |
 | Broken media, console errors, failed requests | Every URL exists in the project or comes from the user; never an invented media URL | shoot |
-| A hero cut by the phone's bars | `height: 100vh; height: 100dvh;` and `padding-bottom: max(36px, env(safe-area-inset-bottom))` | CSS |
+| A hero cut by the phone's bars | `height: 100vh; height: 100svh;` and `padding-bottom: max(36px, env(safe-area-inset-bottom))` | CSS |
 | Layout jump from typed, rotating or counting text | The line has a fixed height; the slot has the width of its longest value | CSS |
 | A hover or scrub effect stuck on touch | Off under `(hover: none)`, with a static version that still shows the content | CSS |
 | A one-screen hero cropped on a short laptop | Height breakpoints at `max-height: 850px` and `720px` tighten it | CSS, then shoot at 1440×800 |

@@ -43,7 +43,8 @@ Record the conditions: device, throttling, build (production, never dev).
    `font-display: swap`, preloaded when a font draws the first visible text
    (`references/typography.md` §4).
 3. **Layout shift.** Space reserved for content that arrives later: skeletons with the final
-   size (`references/states.md`, Loading), no banner pushing the page down.
+   size (`references/states.md`, Loading), no banner pushing the page down. Causes, fixes and
+   the proof: `references/layout-shift.md`.
 4. **Long lists.** More than a few hundred rows render only what is visible (virtualisation).
    Pagination changes what the user sees: it is a proposal in the report.
 5. **Work on input.** Filtering, sorting or parsing on each keystroke is debounced or moved off

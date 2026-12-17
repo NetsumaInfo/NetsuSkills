@@ -43,7 +43,7 @@ React and Tailwind; for Adobe CEP or Tauri, check compatibility first.
 | Job | Pick |
 |---|---|
 | Unstyled accessible primitives (dialog, popover, menu, select) | `base-ui` |
-| Command menu, toasts, OTP input | `cmdk`, `sonner`, `input-otp` |
+| Command menu, toasts, OTP input, drawer or bottom sheet | `cmdk`, `sonner`, `input-otp`, Base UI Drawer (keep `vaul` where installed) |
 | Springs, layout and exit animation (a hover or fade stays CSS) | `motion` |
 | Animated numbers | `NumberFlow` |
 | Drag and drop, long lists | `dnd kit`, `Virtuoso` |

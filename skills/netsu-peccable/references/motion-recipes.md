@@ -230,6 +230,30 @@ fixes it.
 - Under 20 px, in practice 2 to 4 px. Heavy blur is expensive, worst in Safari.
 - A feel call code cannot settle: play it at 2 to 5× duration before calling it fixed.
 
+## 14. Choreography: several things moving at once
+
+From Emil Kowalski, github.com/emilkowalski/skills (MIT), 2f93ed7, read 2026-12-17, `choreograph`. Durations and stagger limits stay in `references/motion.md` §2 and §7.
+
+- **Cast first**: one lead (moves first and furthest), support (less), decoration (fades only),
+  static (everything else). Two leads is a hierarchy problem motion cannot fix. Most groups shrink
+  here: a panel slides in and its items are simply there.
+- **One entrance per container**: never the panel's entrance and a stagger of its children.
+- **Together by default.** Sequence only when order carries meaning (reading order, cause then
+  effect) or when both at once would look broken (two dense views in a box changing width and
+  height); then the second starts just before the first ends.
+- **Never a uniform stagger**: delays that shrink down the group, the lead travelling furthest.
+- **A leaving element leaves the layout at once** (Motion `mode="popLayout"`, or
+  `position: absolute`), so its siblings close the gap while it fades. Swapping two views in one
+  container is a crossfade the same way, never `mode="wait"`.
+- **One timing family per component**: a drawer that opens in 500 ms does not resize in 200 ms.
+- **Duration follows the distance**: `clamp(0.15s, Δheight / 500, 0.27s)` for a container
+  resizing between views.
+- **Direction**: forward enters from the right, back from the left; with Motion, pass the
+  direction as `custom` to `AnimatePresence` and to the child, or the exit uses the old one.
+- **Exits** run all at once, shorter, and leave the way they came. Never reverse-stagger.
+- **Linked values**: a backdrop's opacity derived from the drag progress of its sheet
+  (`useTransform`), never a second animation.
+
 ## Anti-patterns
 
 | ❌ Default behaviour | ✅ What we want |

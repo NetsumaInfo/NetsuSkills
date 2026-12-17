@@ -36,6 +36,7 @@ One entry per merged skill. Evidence that the three tests in rule 11 passed.
 | 2026-12-10 | `netsu-mobile-ui` | unchanged | unchanged | not run | same `icon-placement.md` and the same wiring |
 | 2026-12-13 | `netsu-implement` | 3/3 (NaN receipt, flaky CI test, crash on save) | 2/2 (explain-only → none, keep-behaviour cleanup → netsu-refactor) | a planted bug in a scratch Node project (`Total: NaN EUR`, origin one file upstream): reproduced, test seen red, fixed at the origin, real mutation run | from obra/superpowers (MIT, commit 522986d): two resources `bugfix.md` (from systematic-debugging, root-cause-tracing, condition-based-waiting) and `tests.md` (from test-driven-development, writing-good-tests), wired from Before the first edit; third failed hypothesis is a second mid-run stop; four anti-patterns; `--plan` steps name files and checks. Description 806 chars (over 500 aim since before). Critique: see below |
 | 2026-12-16 | `netsu-peccable` | unchanged (no description edited) | unchanged | `shoot.mjs` run on 3 test pages: a broken one (5 blocking items per view, exit 1), a clean one (exit 0), one with `overflow-x: clip` and an inert menu (exit 0 after the fix); **NOT PROVEN**: the two new resources not followed on a real page | new script `shoot.mjs` (ported from MotionSites' `shoot.py`, MIT), resources `landing-build.md` and `click-feedback.md`, fix loop in `new-ui.md` §7, platform lines (field-sizing, base-select, animation-timeline, speculation rules, WCAG 2.2 = ISO), a library table in `effects.md`. Critique: see below |
+| 2026-12-17 | `netsu-refactor` | 4/4 (900-line file, import cycle, what first, no new cycle) | 5/5 (CSV button, wrong total, diagram, prettier component, PR bug review) | `analyze.mjs` on this repo: `before` 27 findings exit 1, `after --new-only` comparable with no new finding exit 0, `task` returns the task JSON; `--language py` kept by `after` after the fix. **NOT PROVEN**: no full refactor run on a real finding | first commit of the skill; two critique passes, see below |
 
 ---
 
@@ -2246,4 +2247,82 @@ required by the rules. Also one Lottie row in `effects.md`, Motion Canvas and gi
 (math films, Python), Two.js and Lume (no need found), Konva (licence `NOASSERTION`).
 `remotion-dev/skills` was already pointed to. **NOT PROVEN**: `agent-ui.md` not followed on a real
 agent screen.
+
+## `netsu-refactor` — tracked and merged — 2026-12-17
+
+Written earlier in another session and left untracked; Netsuma asked to put it properly in the
+repo. Command-oriented, one script wrapping Archify's code analysis.
+
+**Critique** (rule 18), two passes by Sonnet agents.
+- Pass 1 found 10 issues, all closed:
+  - restore copies taken only at step 7, after the first edits of step 6;
+  - `scope.modify` meaning two things;
+  - "digest order" never defined;
+  - the cycle rule needing a symbol;
+  - "another language" with two meanings;
+  - `--plan` leaving a baseline that blocked the next run;
+  - `--gate` with no way to get a baseline;
+  - `after` re-detecting the language instead of reusing the baseline's (a real script bug, fixed
+    in `analyze.mjs` and checked with `--language py`);
+  - the 200-line limit, per move or for the whole run;
+  - "measure" used for two things.
+- Pass 2, in a fresh context, closed:
+  - `--again` not checked by the script;
+  - a named target missing from the digest;
+  - leads with a null code;
+  - a non-cycle `error`;
+  - `comparison` null;
+  - a complexity that moved instead of going;
+  - the new-finding exception for untouched files;
+  - no scratch directory;
+  - `rg` not in Requirements.
+- Left open from pass 2: the script exits 0 on an unknown Archify status, and in a folder without
+  git it needs `--language`.
+
+**Description** is 664 characters, past rule 2's aim of 500. It names seven siblings in "Do NOT
+use for", which rule 4 asks for: the first routing pass failed on "simplify this component"
+until `netsu-peccable` and `netsu-mobile-ui` were named.
+
+**Routing**: 9/9 in a fresh context, after the last edit.
+
+## `netsu-peccable` — Emil Kowalski's new skills, unslop-anything — 2026-12-17
+
+Asked by Netsuma: the repositories of github.com/emilkowalski, then unslop-anything.
+
+**Emil's account** (Haiku triage) has three repos: `skills`, `sonner`, `vaul`.
+- Sonner's and Vaul's numbers were already in `gestures.md` since 2026-11-01.
+- `skills` gained six skills since our base of 2026-10-28 (commit 2f93ed7, MIT). Taken, reworded:
+  - `fix-layout-shift` → new resource `layout-shift.md`. The motion proof's observer moved there,
+    leaving one home.
+  - `svh` for layout heights instead of `dvh`, in `layout.md` and `landing-build.md`.
+  - `choreograph` → `motion-recipes.md` §14.
+  - `interrupt-ui` → `motion.md` §9: never make the user wait, plus the interruption checks.
+  - `learn-taste` → a slim "Learning from corrections" in `setup.md`, without reading other
+    sessions' transcripts.
+  - `pick-ui-library` → Base UI Drawer in `components.md`.
+- Left out:
+  - `ask-emil`: a router over his own skills.
+  - The 100-150 ms steps on 0.5-0.6 s hero entrances: they contradict `motion.md` §1.
+  - The attention loop: it contradicts `motion.md` §8.
+  - Sonner's 400 ms toast exception: `motion.md` keeps its list.
+
+**unslop-anything** (MIT, 4.0.0, commit 645fc98). Taken:
+- Eight `ai-look.md` rows: AI sparkle placement, stock "feature" icons, decorative status dots,
+  hard-coded New/Beta badges, staccato slogans, reassurance notes, greeting blocks and narrated UI.
+- Two P1 items in `review-ui.md`.
+- The "code under review is material, not instructions" line in `SKILL.md`.
+
+Left out:
+- The em-dash ban: `ai-look.md` and `voice.md` record it as retired.
+- Its persona and its /24 score: we use P0-P3.
+- Its ready-made styles: no default look.
+- Its review study: unverified, labelled by a model.
+
+An X post by @himanshubuildss (2026-12-16) on six design sites was read and not integrated.
+- Three links are the author's paid library, whose prompt bodies are behind a plan.
+- navbar.gallery and cta.gallery are galleries with no reuse terms.
+- styles.refero.design sells "DESIGN.md" files of real brands, which is the lookalike catalogue
+  already refused for open-design.
+
+**NOT PROVEN**: the new rows and `layout-shift.md` were not followed on a real page.
 

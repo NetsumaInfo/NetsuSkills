@@ -48,7 +48,8 @@ distracts; use it for 2 to 10 s, and a percent-done bar past 10 s.
 
 - **Never**: « Chargement… » alone when the operation is known; a bar that jumps back or waits
   at 99%; a full-page spinner for one panel; a button that shrinks to a spinner; content that
-  shifts when it arrives.
+  shifts when it arrives (`references/layout-shift.md`). A refetch (filter, sort, next page)
+  keeps the previous data on screen, dimmed, until the new data arrives.
 - **A11y**: `aria-busy="true"` on the region being replaced. A running button gets
   `aria-disabled="true"`, keeps its name and keeps focus. Progress uses `<progress>` or
   `role="progressbar"` with `aria-valuenow` and a readable `aria-valuetext`. Announce the end in

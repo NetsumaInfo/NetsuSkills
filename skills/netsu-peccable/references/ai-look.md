@@ -59,6 +59,7 @@ line citing `## Look`. Read each finding in context; the scanner is a regex heur
 | Sonnet 5 docs | platform.claude.com, "Prompting Claude Sonnet 5", read 2026-09-16 |
 | React Doctor | react-doctor 0.9.14, retired design rules, checked 2026-09-16. Latest is 0.9.21 (npm, published 2026-11-01); whether the retired rules still match that version is `Not verified` |
 | prg.sh | "Why Your AI Keeps Building the Same Purple Gradient Website", 2025-10-26 |
+| unslop-anything | github.com/erkamyaman/unslop-anything (MIT) 4.0.0, commit 645fc98, read 2026-12-17: `skills/unslop-anything/references/tells.md` |
 | Impeccable | impeccable skill 4.1.1, github.com/pbakaus/impeccable, read 2026-09-17: detector rules in `scripts/`, and `reference/craft-floor.md` for the offset shadow |
 | taste-skill | design-taste-frontend 2.5.1, github.com/Leonxlnx/taste-skill (MIT), read 2026-12-10: the house bans in `SKILL.md`, `references/system.md` and `references/layout-v4.md` |
 | Hallmark | github.com/Nutlope/hallmark (MIT), commit of 2026-11-11, read 2026-12-17: `skills/hallmark/references/gates.md` |
@@ -134,6 +135,10 @@ line citing `## Look`. Read each finding in context; the scanner is a regex heur
 | Grid, dot or stripe pattern as the page background | Impeccable 2026-09-17 | none | Does the pattern mean anything here? |
 | A pulsing dot or fake cursor to say "live" | Impeccable 2026-09-17 | `bounce-pulse` | Is it live? Then say what updates, in text |
 | A scroll cue, a version or BETA pill in the hero, `01 / 04` counters on sections | Hallmark 2026-12-17 (`gates.md`, gate 66) | none | Does the visitor need it to act? Otherwise cut it |
+| An AI sparkle icon in the toolbar where search was; an AI feature in the core path with no way to dismiss it | unslop-anything 2026-12-17 | none | Does the AI do the user's job here? Then name what it does, and let them turn it off |
+| Stock icons as "a feature" (`Zap`, `Rocket`, `Shield`, `TrendingUp`) at default size and stroke | unslop-anything 2026-12-17 | none | Does the icon say something the label does not? Often no icon is better |
+| A coloured dot beside labels that encodes no status | unslop-anything 2026-12-17 | none | Is it a status the user acts on? Then a word or shape says it too |
+| "New", "Beta" or "Hot" written into the markup | unslop-anything 2026-12-17 | none | Render it from a release date or flag, so it expires |
 | A marquee of logos or words | Impeccable 2026-09-17 | none | Are the logos real customers? It needs a pause control (`references/motion.md`) |
 
 ## Generic copy inside layouts
@@ -148,6 +153,10 @@ The layout tells above usually arrive with filler text. Fix the words with
 | 1-2-3 steps | "Sign up. Connect. Ship." | The real onboarding has exactly those steps |
 | Testimonials, logo wall | "Jane D., CEO at Acme" | A real person or company agreed to it (`placeholder-persona`) |
 | Section header | "Clarity without the clutter" | It states a fact about the product a user can check |
+| Staccato slogan | "Plan. Track. Ship." | Never: one sentence saying what the product does |
+| Reassurance note under a button | "No credit card required", "Cancel anytime", "No spam, ever" | It is the real policy, stated where the user decides, with its terms |
+| Greeting as the screen's first block | "Welcome back!", "Nice to see you again" | Never on a working screen: show what the user came to do |
+| Narrated interface | "Click the button below", "This chart shows", "Use the menu on the left" | Never: the control or the chart says it; name the action instead |
 
 ## Anti-patterns
 

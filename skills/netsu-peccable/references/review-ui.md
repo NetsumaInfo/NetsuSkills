@@ -161,7 +161,8 @@ Accessibility failures are P0 when they block the main task, P1 otherwise: no vi
 focus rings under 3:1 (SC 1.4.11), a control with no accessible name (SC 4.1.2), a keyboard trap
 (SC 2.1.2), a target under 24×24 CSS px without spacing (SC 2.5.8). Read 2026-09-16. Also P1 at
 least: reduced motion ignored, content clipped at 320 px or 200% zoom, a truncated value with no
-way to read it, a destructive action with no confirmation or undo, a change shown only by motion.
+way to read it, a destructive action with no confirmation or undo, a change shown only by motion
+or only by colour, a failed request shown as an empty state.
 
 ## 7. Report
 

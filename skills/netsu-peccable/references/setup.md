@@ -110,6 +110,19 @@ sections in `VOICE.md` at the project root, and name both files in the §4 line.
 second file for the look. `PRODUCT.md` is not a design file: create `DESIGN.md` next to it, and let
 `## Product` point to it instead of copying it.
 
+### Learning from corrections
+
+When the user corrects the same kind of thing twice, or says « retiens ça » / "remember this",
+propose one line for `DESIGN.md` and stop until they say yes:
+
+- At the level of the class, not the instance: "Secondary actions are text buttons", not "the
+  Cancel button in the export dialog is a text button".
+- With the user's reason in their words; never invent one. No reason given: ask once.
+- A rule `scripts/scan.mjs` could check beats a sentence: say which rule id would catch it, or
+  that none does.
+- Never from another session's transcript, and never a rule the user did not state
+(Emil Kowalski, github.com/emilkowalski/skills (MIT), 2f93ed7, read 2026-12-17, `learn-taste`).
+
 ## 4. Point every agent at it
 
 Add one line so an agent that writes UI follows the file even when this skill does not load:

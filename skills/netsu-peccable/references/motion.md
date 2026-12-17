@@ -226,6 +226,12 @@ dependency for one fade.
   `data-state="closed"` with an exit transition, or `@starting-style` with
   `transition-behavior: allow-discrete` (Chromium 117+, so not in Adobe CEP panels).
 - An interrupted animation restarts from the **live on-screen value**, never from the target.
+- **Never make the user wait for an animation**: no disabled trigger, no `isAnimating` guard, no
+  queued click. State changes on the click; the animation shows it. A closing overlay takes
+  `pointer-events: none` at once; a timeout or `animationend` from an earlier run is cancelled.
+- Prove it: slow it in the Animations panel, then at full speed close it while opening, toggle it
+  five times in a second (it ends in the last state), press Escape halfway (it closes, focus
+  returns to the trigger), click behind it while it closes (the click goes through) (Emil Kowalski, github.com/emilkowalski/skills (MIT), 2f93ed7, read 2026-12-17, `interrupt-ui`).
 - Motion `x`/`y`/`scale` shorthands: hardware-accelerated from Motion 14.2.0 (changelog
   2026-10-13, read 2026-11-01). Below that version they run on the main thread and drop frames on
   a busy page — then animate the full `transform` string. Check the installed version before
@@ -258,14 +264,8 @@ Pick the checks that show the change you made. A duration fix needs the scan and
 document.getAnimations().map((a) => ({ what: a.transitionProperty ?? a.animationName, ms: a.effect.getTiming().duration, easing: a.effect.getTiming().easing, keyframes: a.effect.getKeyframes().map((k) => k.easing).join(",") }))
 ```
 
-- Layout shift: record the interaction in the Performance panel and expect an empty Layout shifts
-  track, or run this and expect no line:
-
-```js
-new PerformanceObserver((list) => {
-  for (const e of list.getEntries()) console.log("layout shift", e.value.toFixed(4), e.hadRecentInput ? "after input" : "");
-}).observe({ type: "layout-shift", buffered: true });
-```
+- Layout shift: an empty Layout shifts track, or no line from the observer in
+  `references/layout-shift.md` §3.
 
 - `node <skill dir>/scripts/scan.mjs ui <changed files>`: zero `transition-all`; each
   `bounce-pulse` finding is a skeleton or a loader tied to real work, or it goes. In Playwright,
