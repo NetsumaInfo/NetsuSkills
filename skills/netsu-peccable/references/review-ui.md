@@ -90,7 +90,8 @@ Load `references/ai-look.md`. A whole site or landing page also loads `reference
 
 - **Keyboard only**, through the main task: everything reachable, focus always visible and never
   hidden under a sticky bar, order matching the layout, dialogs trapping focus and returning it.
-- **States.** Load `references/states.md`. Trigger empty, loading and error: devtools offline or
+- **States.** Load `references/states.md` (and `references/agent-ui.md` on an AI chat or agent
+  screen). Trigger empty, loading and error: devtools offline or
   throttled, a fixture with `[]`, a mocked 500. Code-only: find the branches (`isLoading`,
   `error`, `.length === 0`, a `catch`); a missing branch is a finding.
 - **Stress.** A 100-character name, the French strings (15 to 35% longer than English; Crowdin,

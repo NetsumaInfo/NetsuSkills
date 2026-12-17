@@ -2238,3 +2238,12 @@ library table (logo outline or glow from a distance field, heavy cost). `Vanilag
 "16 styles, 120 combinations" claims were not checked and not used; the quoted post sells a
 course and was left out.
 
+Same day, an X post by @wuyi_ai (2026-12-16) listing 14 animation repos; licences read with
+`gh api`. New resource `agent-ui.md` (AI chat, tool calls, approvals, agent runs), from affectUI
+(MIT): no file covered these screens. Its own components, registry and paid items are not
+required by the rules. Also one Lottie row in `effects.md`, Motion Canvas and gifenc in
+`ui-film.md`. Left out: anime.js, shifty, ola, TweenJS (Motion already covers tweening), Manim
+(math films, Python), Two.js and Lume (no need found), Konva (licence `NOASSERTION`).
+`remotion-dev/skills` was already pointed to. **NOT PROVEN**: `agent-ui.md` not followed on a real
+agent screen.
+

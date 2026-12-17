@@ -165,7 +165,8 @@ question. A request to plan without building stops here, with the content sheet 
 5. Motion last, only where `references/motion.md` says it earns its place.
 
 A marketing page (landing, hero, product or portfolio site) also loads
-`references/landing-build.md` before step 2: its guards go in from the first line of CSS.
+`references/landing-build.md` before step 2: its guards go in from the first line of CSS. A
+screen that shows an AI model or an agent at work loads `references/agent-ui.md` the same way.
 
 Images: `width` and `height` (or `aspect-ratio`) on every one, so nothing shifts; `srcset` for
 large ones; `loading="lazy"` below the fold only, never on the hero; never an empty `src`.

@@ -50,6 +50,7 @@ one. No code before the answer.
 | Rows added, removed or sorted, with no setup | AutoAnimate (`formkit/auto-animate`) | MIT |
 | A number that changes with a fixed unit | NumberFlow (`barvian/number-flow`) | MIT |
 | A shader or gradient ground | Paper Shaders (`paper-design/shaders`) | Apache-2.0 |
+| An animation a designer made in After Effects | Lottie (`airbnb/lottie-web`), from the designer's exported JSON, never redrawn | MIT |
 | A small WebGL globe | COBE (`shuding/cobe`) | MIT |
 | A hand-drawn underline or circle on words | Rough Notation (`rough-stuff/rough-notation`) | MIT |
 | An outline, glow or distortion that follows a logo's shape | A distance field from the transparent logo (`dy/bitmap-sdf`), drawn in a WebGL shader (TWGL.js, `greggman/twgl.js`); heavy cost class (`references/landing-build.md` §3) | MIT, MIT (read 2026-12-17) |

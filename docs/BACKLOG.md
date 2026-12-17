@@ -362,6 +362,7 @@ carries the run.
 | `netsu-mobile-ui` | `references/performance.md` followed on a slow screen of NetsuRush Mobile, **on hardware, in a release build**. Take one number per row of §1 that applies: `adb shell am start -S -W`, Macrobenchmark `frameOverrunMs` at P95, or the Xcode Organizer panes | No Android or iOS device is attached to the machine the skill was written on. Not one number in the file has been taken; it is correct against the vendors' pages and unproven against a phone |
 | `netsu-implement` | One real feature, several files, from a request to the report. Then the same request again under `--plan` | The merge run was a one-line fix in this repo's own script: it proves the procedure holds, not that the decision blocks are the right size on a real change |
 | `netsu-agents-md` | An `AGENTS.md` written from scratch for a repository that has none, then a fresh session with `/context` confirming the file loads | The merge run only checked two files that already existed |
+| `netsu-peccable` | `agent-ui.md` followed on a real agent chat or run screen (NetsuGate or an app using it) | Written from affectUI the same day, not tried |
 | `netsu-peccable` | `landing-build.md` and `click-feedback.md` followed on a real landing page and a real list screen, with `shoot.mjs` before and after | Written from sources the same day; `shoot.mjs` ran on test pages only |
 
 What to watch on the `netsu-implement` run, because it is the part most likely to be wrong: how
