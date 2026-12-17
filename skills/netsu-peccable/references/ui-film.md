@@ -193,7 +193,7 @@ screens: for 0.3 s the viewer sees both and reads neither.
 - **A changing total** rolls: one whole, readable number on every frame, never a blur of digits.
 - **Lists**: rows `y 16 → 0`, 40 ms apart. When one item is chosen, dim the others to 0.25. A row
   that leaves takes its gap with it: the rows below rise as it fades. A hole reads as a bug.
-- **Typing**: 22-45 ms a character. The final text is written in the HTML and revealed; the
+- **Typing**: 22-45 ms a character, a line written on screen 2 s at most (Manim `Write`). The final text is written in the HTML and revealed; the
   placeholder goes at the first character; a caret follows.
 - **Numbers and charts**: a key number counts up in 0.8-1.2 s `power3.out` while its chart draws
   left to right over the same span; the camera pushes on the number as it lands. Frame 0 starts the

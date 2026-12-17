@@ -21,7 +21,7 @@ and the script once.
 | Failure | Guard | Checked by |
 |---|---|---|
 | White flash on a dark page | The first CSS rule sets `background` on `html, body`. A hero video shows its `poster` (its first frame) at once and replaces it on `loadeddata`; an image has `width`, `height` and the page colour behind it | shoot (warning, then look at `desktop-early.png`) |
-| Horizontal scroll on a phone | `overflow-x: clip` on the root; a word sized in `vw` gets `white-space: nowrap` and a clipping parent | shoot |
+| Horizontal scroll on a phone | `overflow-x: clip` on the root. A word that spans the width is sized by measuring it, never by a guessed `vw`: set 100 px, read its `offsetWidth`, set `100 × available ÷ width` px, again after `document.fonts.ready` and on resize; `white-space: nowrap` (Scrolltide `type.md`, MIT) | shoot |
 | Text never appears | Content is in the markup and visible; nothing waits for a script or an observer (`motion.md` §1) | shoot |
 | Broken media, console errors, failed requests | Every URL exists in the project or comes from the user; never an invented media URL | shoot |
 | A hero cut by the phone's bars | `height: 100vh; height: 100svh;` and `padding-bottom: max(36px, env(safe-area-inset-bottom))` | CSS |

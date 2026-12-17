@@ -260,14 +260,14 @@ alone (React Doctor `design-no-vague-button-label`).
 - Extra information only. Never the only place for an action or a required fact.
 - Opens on hover and on focus, closes on Escape, stays open while hovered (WCAG 2.2 SC 1.4.13,
   read 2026-09-16). Touch has no hover: put the fact in the UI instead.
-- Never repeats the visible label. Never sits directly on a disabled button: it gets no events.
+- Never repeats the visible label. Never sits on a disabled button (no events). Delays: `press-feel.md` §5.
 
 ## 8. Proof
 
 1. Render every state from the contract on one page: a fixture page, a story, or a temporary route
    such as `/_states/<component>`, deleted afterwards unless the user keeps it. Capture it at
    375 px and at desktop width — emulate the width, never resize the window (`references/new-ui.md`
-   §8) — with the long French label in it (full method: `references/stress-test.md`).
+   §8), with the long French label in it (`stress-test.md`), then `scripts/press.mjs` (`press-feel.md` §6).
 2. Keyboard only: reach, activate, open, close. Write where focus went after each step.
 3. Scan the files you touched. Zero `block` findings. The scan is a regex heuristic that misses
    run-time strings and can flag code: read each finding in context, never auto-fix from it.

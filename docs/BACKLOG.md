@@ -363,6 +363,8 @@ carries the run.
 | `netsu-implement` | One real feature, several files, from a request to the report. Then the same request again under `--plan` | The merge run was a one-line fix in this repo's own script: it proves the procedure holds, not that the decision blocks are the right size on a real change |
 | `netsu-agents-md` | An `AGENTS.md` written from scratch for a repository that has none, then a fresh session with `/context` confirming the file loads | The merge run only checked two files that already existed |
 | `netsu-peccable` | `agent-ui.md` followed on a real agent chat or run screen (NetsuGate or an app using it) | Written from affectUI the same day, not tried |
+| `netsu-peccable` | `press-feel.md` and `scripts/press.mjs` on a real app's controls (a `/_states` route, a Motion `whileTap` button, a roving-tabindex toolbar); fast-tap `data-pressed` and the iOS `touchstart` fix on a phone | Tested on two fixture pages only, 2026-12-17 |
+| `netsu-peccable` | `scroll-stage.md` followed on a real scroll scene (a scrubbed film with holds, on a phone), and `shoot.mjs --scroll` on it | Written from Scrolltide's skill; the script tested on three fixture pages only, 2026-12-17 |
 | `netsu-peccable` | `landing-build.md` and `click-feedback.md` followed on a real landing page and a real list screen, with `shoot.mjs` before and after | Written from sources the same day; `shoot.mjs` ran on test pages only |
 
 What to watch on the `netsu-implement` run, because it is the part most likely to be wrong: how

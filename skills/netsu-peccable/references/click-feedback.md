@@ -88,15 +88,40 @@ does any change moving more than 20 rows.
   (developer.chrome.com, "View transitions in 2025", 2025-10-08, read 2026-12-16). Where it is
   unsupported, the list changes without animation; never a hand-built FLIP instead.
 
-## 6. Haptics and sound
+## 6. Wrong input, duplicates and limits
+
+A refusal is an answer too, and it points at the thing refused. Values from the `-clean` components
+of affectUI (github.com/flohoeller/affectui, MIT, commit 8c4be48, read 2026-12-17).
+
+- **A field turns invalid on submit or blur**: the field nudges sideways once, 320 ms,
+  −3 px then +2 px then back, `--ease-out`; the error fades into the line already reserved under
+  it (`layout-shift.md`), 260 ms, rising 3 px. Never on each keystroke.
+- **Wrong code in a code field**: the slots nudge once (420 ms, −6, +5, −3, +2 px), input pauses,
+  then the slots clear and focus returns to the first one before 1 s, with the message.
+- **A duplicate** (a tag or an email already in the list): no error text; the existing item
+  flashes its tinted background once, 700 ms, so the user sees where it already is.
+- **A held stepper** repeats after 400 ms, then every 120 ms, each tick 0.9× the last down to
+  40 ms; it stops at the limit and that button turns disabled. Only the text swaps
+  (`motion-recipes.md` §10).
+- Reduced motion: no nudge, no flash travel; the error text and colour still appear.
+
+## 7. Haptics and sound
 
 - Never the only cue: every haptic or sound pairs with a visible change.
 - Only on a user gesture, short, for a discrete event (Apple HIG, Playing haptics, read
   2026-12-16). `navigator.vibrate()` is not Baseline (MDN, modified 2025-11-30): feature-detect it,
   and expect nothing on iOS.
-- No sound in a product without the user's consent and a mute (`references/delight.md` §3).
+- No sound in a product without the user's consent and a mute (`references/delight.md` §3). Keep
+  it for rare moments that end something: a delete, a reward, a sent payment, never every click
+  (Benji Taylor, "Family Values", 2024-07-08). React: `use-sound` (github.com/joshwcomeau/use-sound,
+  MIT, read 2026-12-17) with `interrupt: true` so fast repeats cut the last sound instead of
+  stacking; it plays nothing before the first user gesture or before the file has loaded.
+- iOS web has no vibration API. Libraries such as `web-haptics` (MIT) click a hidden
+  `<input type="checkbox" switch>` to borrow its system haptic; the `ios-haptics` README gives
+  iOS 17.4 to 26.4 and says 26.5 patched it (read 2026-12-17, not verified on a device). Treat it
+  as a bonus that may do nothing, never as the feedback.
 
-## 7. Check
+## 8. Check
 
 - [ ] For each action: the press, the object's new state and every other place showing it, in a
       capture of the running screen taken after the click.

@@ -254,6 +254,30 @@ From Emil Kowalski, github.com/emilkowalski/skills (MIT), 2f93ed7, read 2026-12-
 - **Linked values**: a backdrop's opacity derived from the drag progress of its sheet
   (`useTransform`), never a second animation.
 
+## 15. Library defaults to override
+
+Motion (MIT, motion-dom commit 95c12c6, 2026-12-15) ships defaults that break `motion.md`:
+
+| Default | Effect | Set instead |
+|---|---|---|
+| `x`, `y`, `rotate` with no `transition`: spring, stiffness 500, damping 25 | About 12 % overshoot | `transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}` |
+| `layout` with no `transition`: 450 ms | Over the 300 ms product cap | `transition={{ layout: { duration: 0.22 } }}` |
+| `MotionConfig` `reducedMotion: "never"` | Nothing reduced | `<MotionConfig reducedMotion="user">` at the root |
+
+## 16. SVG strokes, split text, staggers
+
+From anime.js v4 (github.com/juliangarnier/anime, MIT, commit 271ec67, read 2026-12-17).
+- **Line drawing**: `pathLength="1"` on the path, then animate `stroke-dashoffset` from 1 to 0
+  with `stroke-dasharray: 1 1`. Never grow the dash from 0 instead: a zero-length dash with a round
+  cap paints a dot (seen in Chrome, 2026-12-17).
+- **Split text**: the animated pieces get `aria-hidden="true"` beside a visually hidden copy of
+  the sentence, or screen readers spell it.
+- **Stagger from a total**: when the count varies, derive the step from the total of `motion.md`
+  §7, within its step range, delays shrinking down the group (§14). On a grid, the delay follows
+  the distance from the clicked cell, so the wave spreads in a circle.
+- **A spring in plain CSS**: its position sampled at 100 steps becomes a `linear(…)` easing, the
+  settle time its duration (Motion does this on WAAPI). anime.js's own default is 1000 ms: set it.
+
 ## Anti-patterns
 
 | ❌ Default behaviour | ✅ What we want |

@@ -241,6 +241,9 @@ In the report, a Fail is `P1` and a Warn `P2`.
 - Hero image eager with `fetchpriority="high"`, under 350 KiB; other photos under 250 KiB, AVIF
   or WebP through `srcset` at twice the shown width at most.
 - Photos below the fold are `<img loading="lazy" decoding="async">`, never CSS backgrounds.
+- A hero video loop: H.264 (`-c:v libx264 -preset slow -crf 24`) plus VP9 (`-b:v 0 -crf 34`),
+  1920 wide, no audio (`-an`), `-movflags +faststart`, a WebP poster, under about 6 MB (Scrolltide
+  `video-hero.md`, MIT, read 2026-12-17).
 - Fonts: only the weights used, `font-display: swap`, preloads as in §2.
 - No entry loader or splash screen, no scroll listener doing layout reads.
 - The next page a visitor most likely opens (the primary CTA's target) may be prerendered with

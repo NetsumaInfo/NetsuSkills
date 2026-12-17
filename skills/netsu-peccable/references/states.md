@@ -36,7 +36,7 @@ distracts; use it for 2 to 10 s, and a percent-done bar past 10 s.
 |---|---|
 | Under 0.1 s | Nothing |
 | 0.1 to 1 s | Nothing for the first 300 ms, then the loading state. Once shown, keep it at least 500 ms so it does not flicker. Both numbers are project defaults, not measured limits |
-| 1 to 10 s | Content: a skeleton with the final layout's size. Action: a spinner inside the button, which keeps its width and its label |
+| 1 to 10 s | Content: a skeleton with the final layout's size, fading in over 300 ms; its sheen sweeps every 1.6 s with a rest, none under reduced motion. Action: a spinner inside the button, which keeps its width and its label; under reduced motion it turns 3× slower, never stops (affectUI (github.com/flohoeller/affectui, MIT, commit 8c4be48, read 2026-12-17)) |
 | Over 10 s | A progress bar with a percentage or a step, a way to cancel, and the rest of the app usable. See Long operation |
 | No progress for 60 s | Stop waiting: say it, with Retry and Cancel. A spinner never turns forever (open-design, `craft/state-coverage.md`, read 2026-12-17) |
 

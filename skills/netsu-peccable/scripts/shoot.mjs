@@ -12,17 +12,20 @@ import { pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
 
 const HELP = `Usage:
-  node shoot.mjs <file.html | http://localhost:5173/path> [out_dir] [--wait 2.5] [--full] [--views desktop,mobile,small,tablet,wide]
+  node shoot.mjs <file.html | http://localhost:5173/path> [out_dir] [--wait 2.5] [--full] [--views desktop,mobile,small,tablet,wide] [--scroll 0,25,50,75,100] [--reduced]
 
 Writes <out_dir>/desktop.png, mobile.png and desktop-early.png (default out_dir: shots), then prints
 a JSON report. Exit 1 when a blocking item is found, 2 when Playwright cannot start.
 Needs playwright-core (or playwright) resolvable from the current folder, and Chrome or Edge
-installed; no browser download.`;
+installed; no browser download.
+--scroll also writes <view>-scroll-NN.png at each percentage of the scrollable height: blocking
+when a stop is not reached, a warning when two neighbouring stops look identical (a stuck stage).
+--reduced emulates prefers-reduced-motion: reduce.`;
 
 const argv = process.argv.slice(2);
 if (argv.includes("--help")) { console.log(HELP); process.exit(0); }
 const flag = (n, d) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : d; };
-const pos = argv.filter((a, i) => !a.startsWith("--") && !["--wait", "--views"].includes(argv[i - 1]));
+const pos = argv.filter((a, i) => !a.startsWith("--") && !["--wait", "--views", "--scroll"].includes(argv[i - 1]));
 const target = pos[0];
 if (!target) { console.log(HELP); process.exit(2); }
 const out = resolve(pos[1] || "shots");
@@ -30,6 +33,8 @@ const wait = Number(flag("--wait", "2.5")) * 1000;
 const full = argv.includes("--full");
 const ALL = { desktop: [1440, 900], mobile: [390, 844], small: [320, 640], tablet: [768, 1024], wide: [1920, 1080] };
 const views = flag("--views", "desktop,mobile").split(",").filter((v) => ALL[v]);
+const stops = flag("--scroll", "") ? flag("--scroll", "").split(",").map(Number).filter((n) => n >= 0 && n <= 100) : [];
+const reduced = argv.includes("--reduced");
 const url = /^[a-z]+:\/\//i.test(target) ? target : pathToFileURL(resolve(target)).href;
 
 let chromium;
@@ -86,7 +91,7 @@ const report = { url, browser: engine, blocking: [], warnings: [] };
 for (const view of views) {
   const [width, height] = ALL[view];
   const mobile = view === "mobile";
-  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile });
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, reducedMotion: reduced ? "reduce" : "no-preference" });
   const page = await ctx.newPage();
   const errors = [], failed = [];
   page.on("console", (m) => m.type() === "error" && errors.push(m.text().slice(0, 200)));
@@ -115,6 +120,49 @@ for (const view of views) {
   if (qa.brokenImages.length) b.push(`${view}: ${qa.brokenImages.length} broken image(s)`);
   if (qa.textAtOpacityZero.length) b.push(`${view}: text still at opacity 0 after ${wait / 1000} s (${qa.textAtOpacityZero.join(", ")})`);
   if (qa.videos.some((v) => v.error && engine !== "bundled chromium")) b.push(`${view}: a video failed to load`);
+  if (stops.length) {
+    // A script can scroll a page the visitor cannot: check the root's overflow first.
+    const locked = await page.evaluate(() => {
+      const oy = (el) => getComputedStyle(el).overflowY, cut = (v) => v === "hidden" || v === "clip";
+      const root = oy(document.documentElement);
+      const off = cut(root) || (root === "visible" && cut(oy(document.body)));
+      return off && document.documentElement.scrollHeight > innerHeight + 1;
+    });
+    if (locked) b.push(`${view}: the page is taller than the screen but html or body has overflow-y hidden: the visitor cannot scroll`);
+    const shots = [];
+    for (const stop of stops) {
+      const want = await page.evaluate((s) => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        const y = Math.round((max * s) / 100);
+        window.scrollTo({ top: y, behavior: "instant" });
+        return { y, max };
+      }, stop);
+      await page.waitForTimeout(900);
+      const got = await page.evaluate(() => scrollY);
+      const name = `${view}-scroll-${String(stop).padStart(2, "0")}.png`;
+      await page.screenshot({ path: join(out, name) });
+      // Compare without the right 20 px: an overlay scrollbar moves there on every stop.
+      const png = await page.screenshot({ clip: { x: 0, y: 0, width: width - 20, height } });
+      shots.push({ stop, wanted: want.y, reached: Math.round(got), png: png.toString("base64") });
+      if (Math.abs(got - want.y) > Math.max(4, want.max * 0.01)) b.push(`${view}: scroll stop ${stop} % not reached (wanted ${want.y}, at ${Math.round(got)})`);
+    }
+    // Share of pixels that differ by more than 16 in a channel; under 0.1 % reads as the same frame
+    // (sub-pixel rendering of a pinned layer differs a little from stop to stop).
+    const changed = (a, b) => page.evaluate(async ([a, b]) => {
+      const load = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.src = "data:image/png;base64," + src; });
+      const [ia, ib] = await Promise.all([load(a), load(b)]);
+      const px = (img) => { const c = new OffscreenCanvas(img.width, img.height); const x = c.getContext("2d"); x.drawImage(img, 0, 0); return x.getImageData(0, 0, img.width, img.height).data; };
+      const da = px(ia), db = px(ib); let n = 0;
+      for (let k = 0; k < da.length; k += 4) if (Math.abs(da[k] - db[k]) > 16 || Math.abs(da[k + 1] - db[k + 1]) > 16 || Math.abs(da[k + 2] - db[k + 2]) > 16) n++;
+      return n / (da.length / 4);
+    }, [a, b]);
+    for (let i = 1; i < shots.length; i++) {
+      shots[i].changedFromPrevious = Number((await changed(shots[i - 1].png, shots[i].png)).toFixed(4));
+      if (shots[i].changedFromPrevious < 0.001 && shots[i].reached !== shots[i - 1].reached)
+        report.warnings.push(`${view}: scroll ${shots[i - 1].stop} % and ${shots[i].stop} % look identical: a stage that does not move, or a hold`);
+    }
+    qa.scroll = shots.map(({ png, ...rest }) => rest);
+  }
   await ctx.close();
 }
 await browser.close();

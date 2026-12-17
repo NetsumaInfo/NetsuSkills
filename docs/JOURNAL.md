@@ -2338,3 +2338,101 @@ before they work (`setup.md` §2 twice, `netsu-implement` Questions):
 The one-message rule stays. No description changed, so routing was not re-run. **NOT PROVEN**: no
 setup or `--plan` run with a follow-up round yet.
 
+
+## 2026-12-17 — Press feel and `press.mjs`
+
+An X post by @Ethanm876 (2026-12-16, "Your AI agent is missing these 14 repos") lists the same
+14 animation repos as the @wuyi_ai post read the day before: nothing new to take from them. The
+request behind it was clicks that feel good, so two agents read press and click sources instead.
+
+- New resource `references/press-feel.md`: one state layer for every control (Material 3 token
+  values via Flutter's `state.json`), press in under 50 ms and release over `--dur-state`
+  (Comeau's 3D button, 34 ms), a minimum visible press for fast taps, the mechanics a custom
+  control must copy (React Aria `usePress`, Motion tap cancel, Space and Enter, the iOS
+  `touchstart` rule from WebKit bug 310540), raised buttons without overshoot, tooltip and submenu
+  hover intent (Base UI and Radix defaults, Floating UI `safePolygon`).
+- New script `scripts/press.mjs`: hovers, holds the mouse down, releases off the control, Tab-focuses
+  each visible control; writes `press-sheet.png` (rest, hover, pressed, focus) and a JSON report.
+  Blocks on no visible keyboard focus; warns on no hover, nothing while held, scale under 0.95,
+  growth, a target under 24 px, `transition: all`.
+- `click-feedback.md` §6: sound only for rare closing moments, `use-sound` with `interrupt`; the
+  iOS switch-haptic trick as a bonus that may do nothing (said patched in iOS 26.5, unverified).
+- Pointers from `motion.md` §2 and §5, `components.md` Tooltip and §8 Proof, `SKILL.md`.
+
+Left out: Comeau's springy release (y 1.5, against `motion.md` §3); the Boop effect (a hover
+wiggle is idle decoration in product UI); `ios-haptics` (licence not stated on its README).
+
+Critique: `motion.md` said 100 to 160 ms for the press; now that range is the release, the row
+names the press-in. One home each: press build here, scale and tokens in `motion.md`, after the
+press in `click-feedback.md`, haptics and sound in `click-feedback.md` §6.
+
+Execution: `press.mjs` on a fixture with a good, a flat, a too-deep and an 18 px button: exit 1,
+the flat button blocked on focus, 5 warnings as expected; first run flagged every button on focus
+because `el.focus()` does not set `:focus-visible`, fixed by a real Shift+Tab, Tab. The state-layer
+CSS of §1 on three variants (dark, ghost, tinted): exit 0, the sheet shows hover and press on all
+three. **NOT PROVEN**: no real app's controls, no phone.
+
+## 2026-12-17 — Third look at the 14 animation repos, read in the code
+
+An X post by @LiorNsnd (2026-12-17, credited to @maxinspo) lists the same 14 repos for the third
+time. This time three Sonnet agents read the source, file by file, against our references.
+Licences all MIT, Konva included (its file is MIT; the GitHub API's `NOASSERTION` was a detection gap).
+
+Taken:
+- **A bug of ours**: `gestures.md` §4 showed `duration: 0.4, bounce: 0.2` and said to pass the
+  release velocity. In Motion a `duration` spring starts from rest (`spring.ts`, `inheritVelocity`,
+  commit 95c12c6): the example now uses `visualDuration`. Checked in the source.
+- `motion-recipes.md` §15: Motion's defaults that break our rules (transform spring 500/25, about
+  12 % overshoot; layout 450 ms; `reducedMotion: "never"`), all three read in the source.
+- `motion-recipes.md` §16 (anime.js v4): line drawing with `pathLength="1"`, split text kept
+  readable, stagger derived from a total, a spring as CSS `linear()`.
+- `click-feedback.md` §6 (affectUI): field nudge on an invalid submit, wrong-code reset, duplicate
+  flash, stepper hold-to-repeat. Haptics and sound move to §7, the check to §8.
+- `states.md`: skeleton fade-in and sheen, spinner slower under reduced motion (affectUI).
+- `press-feel.md`: leaving and returning still counts; Motion's tap handles Enter only; hover held
+  while pressed; invisible input grows the hit area; tooltip 120 ms close grace.
+- `gestures.md` §2: Motion's 100 ms velocity window, 3 px mouse start, `grab`/`grabbing` cursor.
+- `ui-film.md` §6: a written line takes 2 s at most (Manim `Write`).
+
+Left out: affectUI's press scales of 0.9 and 0.94, its overshoots, `ease-in` exits and animated
+widths (against `motion.md` §3 to §5); anime's 1000 ms default and its 2000 ms stagger examples;
+Manim's 1.2 emphasis (idle pulse in product UI); TweenJS (overshoot eases); two.js, Lume, Konva,
+shifty (no rule to take; shifty's easings are BSD).
+
+Critique: the stagger line first said "divide the total by the count", a uniform stagger against
+§14 and below §7's 30 ms step; rewritten. The anime claim "a round cap leaves a dot at zero
+length" was rendered in Chrome: with the recommended `1 1` dash and offset 1 nothing shows; the dot
+appears only with a `0 1` dash. The recipe now says that. **NOT PROVEN**: the affectUI values and
+Motion defaults are read in code, not watched on a real screen.
+
+## 2026-12-17 — Scrolltide's skill repo: scroll stages and `shoot.mjs --scroll`
+
+Scrolltide's site was left out on 2026-12-16 (prompts behind a paywall). Its skill repo,
+github.com/scrolltide/ai-studio-skill (commit c8f31ea), read by a Sonnet agent: the skill text is
+MIT; the nine `library/` builds are all rights reserved and their prompts download asset archives
+from a storage bucket. No telemetry, no install script.
+
+Taken, reworded:
+- New resource `references/scroll-stage.md`, loaded by `effects.md` §3: pinned stage geometry in
+  `svh`, one rAF loop (read then write, no CSS transition on a written property), Lenis only with
+  the user's yes, a frame film on a canvas (290 to 480 WebP frames, coarse-to-fine loading,
+  `HTMLImageElement` not `ImageBitmap`, holds by a monotone cubic), layers cut from one render, a
+  path that draws itself with its marker and caption, a sideways reel.
+- `shoot.mjs --scroll 0,25,…` captures each stop on every view, blocks when the page is taller
+  than the screen and the root's `overflow-y` is hidden, blocks on a stop not reached, warns when
+  two neighbours differ by under 0.1 % of pixels. `--reduced` emulates reduced motion.
+- `landing-build.md`: a width-spanning word is measured, not sized by a guessed `vw`.
+- `performance.md` §7: hero loop encode settings (crf 24 H.264, crf 34 VP9, under about 6 MB).
+
+Left out: the build library and its "reproduce exactly" step (cloning, and all rights reserved),
+the house style (fonts, palette, italic serif word: an `ai-look.md` row), 0.8 s reveals hidden
+until an observer fires, the 0.9 s video fade, the preloader screen, overshoot, ticking readouts,
+the `mix-blend-mode: difference` nav (fails contrast on mid-grey), the "mention Scrolltide" lines.
+
+Execution: three fixture pages. A sticky stage moved by the scroll: exit 0, no warning, smallest
+change between stops 0.77 % of pixels. The same stage frozen: three warnings on desktop and three
+on mobile. A first version hashed the PNGs: on mobile the overlay scrollbar and sub-pixel
+rendering of the pinned box (0.03 to 0.05 % of pixels) made frozen frames differ; fixed by the
+right-edge crop and a pixel-share threshold. With `overflow: hidden` on the root, a script still
+scrolls, so "stop not reached" never fired: the overflow check was added (exit 1 on that page).
+**NOT PROVEN**: no real scroll scene, no phone.

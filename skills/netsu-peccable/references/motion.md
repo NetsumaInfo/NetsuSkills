@@ -58,7 +58,7 @@ a scroll observer.
 
 | Use | Duration |
 |---|---|
-| Press, toggle, hover colour | 100 to 160 ms |
+| Press, toggle, hover colour | 100 to 160 ms (press-in under 50 ms: `press-feel.md` §2) |
 | Tooltip, small popover | 125 to 200 ms |
 | Dropdown, select, state change in place | 150 to 250 ms |
 | Modal | 200 to 300 ms |
@@ -153,8 +153,8 @@ Extend the project's tokens; never add a parallel set. Tailwind v4: `duration-(-
   `transform-origin: var(--transform-origin)` (Base UI; Radix exposes
   `--radix-popover-content-transform-origin`). **Modals are exempt** — nothing anchors them, so
   they stay centred.
-- After the press, the object, its counts and moving rows: `references/click-feedback.md`.
-  Icon swaps, counters, tab indicators, other recipes: `references/motion-recipes.md`.
+- Press build and timing: `press-feel.md`. After the press: `click-feedback.md`. Icon swaps,
+  counters, tab indicators, other recipes: `motion-recipes.md` (all in `references/`).
 
 ## 6. Reduced motion
 

@@ -70,10 +70,11 @@ propagating, or the click handler ignores an event whose `pointerup` followed a 
   (`sonner/src/index.tsx:321`, `vaul/src/index.tsx:276`, read 2026-11-01).
 - **Keep the grab offset.** The element moves by the pointer's delta, not to the pointer's
   position: snapping its centre to the finger on grab breaks the illusion of holding it.
-- **Keep a short history** of the last few `pointermove` positions and timestamps — release needs
-  the velocity, and the last two frames alone are noise.
-- **Movement threshold before committing**, about 10 px: below it the gesture may still become a
-  tap. Detect the plausible gestures in parallel and cancel the losers once the direction is clear.
+- **Keep a short history** of the `pointermove` positions and timestamps of the last 100 ms (Motion
+  `PanSession`): release needs the velocity, and the last two frames alone are noise.
+- **Movement threshold before committing**, about 10 px (Motion locks the axis there; a mouse drag
+  may start at 3 px). Below it the gesture may still become a tap; `cursor: grab`, then `grabbing`
+  while held, for a fine pointer only. Detect the plausible gestures in parallel and cancel the losers once the direction is clear.
   Recognisers that only report a final state (`swipeleft`-style events) throw away the tracking
   this file is about.
 - **Ignore extra pointers.** `if (isDragging) return` at the top of the press handler: switching
@@ -138,20 +139,22 @@ user aimed at (`vaul` disables velocity swiping when snap points are set).
 ## 4. Settle with a spring, and hand the velocity over
 
 Release is the one place in this skill where a spring earns its place: it starts from the value and
-the velocity the finger had, so a reversed gesture never restarts from zero. Duration-based easing
-cannot do that, and neither can `@keyframes`.
+the velocity the finger had, so a reversed gesture never restarts from zero. CSS easing cannot do
+that, and neither can `@keyframes`.
 
 ```jsx
 <motion.div
   drag="y"
   dragConstraints={{ top: 0, bottom: 0 }}
   dragElastic={0.2}
-  transition={{ type: "spring", duration: 0.4, bounce: 0.2 }}
+  transition={{ type: "spring", visualDuration: 0.4, bounce: 0.2 }}
 />
 ```
 
 - **Pass the release velocity** as the spring's initial velocity, or there is a visible seam
-  between finger and animation. Motion takes absolute px/s in its `velocity` option.
+  between finger and animation. Motion takes absolute px/s in its `velocity` option, and only a
+  physics spring (`stiffness`, `damping`) or `visualDuration` uses it: a `duration` spring starts
+  from rest (motion-dom `spring.ts`, commit 95c12c6, 2026-12-15).
 - **Bounce 0.1 to 0.3, only after a gesture that carried momentum** (a flick, a throw, a drag
   release). This is the one exception to the no-bounce rule in `references/motion.md` §3: a menu
   that merely faded in never overshoots. In Apple's terms, damping 1.0 by default, about 0.8 after

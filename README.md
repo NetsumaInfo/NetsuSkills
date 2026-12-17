@@ -60,7 +60,7 @@ two copies of the same sentence means one of them goes stale.
 | [`netsu-readme`](skills/netsu-readme) | umbrella, 5 children | repository and profile READMEs |
 | [`netsu-implement`](skills/netsu-implement) | atomic, 3 references | a request to decided, verified code |
 | [`netsu-agents-md`](skills/netsu-agents-md) | atomic, 1 script | writing an `AGENTS.md` or `CLAUDE.md` |
-| [`netsu-peccable`](skills/netsu-peccable) | umbrella, 53 children, 2 scripts | browser and desktop-app interfaces, and product text |
+| [`netsu-peccable`](skills/netsu-peccable) | umbrella, 55 children, 3 scripts | browser and desktop-app interfaces, and product text |
 | [`netsu-mobile-ui`](skills/netsu-mobile-ui) | umbrella, 45 children | phone and tablet interfaces, and their text |
 | [`netsu-refactor`](skills/netsu-refactor) | command-oriented, 1 script | a measured refactor that keeps behaviour, with Archify |
 | [`netsu-memory-audit`](skills/netsu-memory-audit) | umbrella, 4 children, 1 script | stale lines in memory and docs |

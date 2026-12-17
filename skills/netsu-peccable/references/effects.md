@@ -39,7 +39,8 @@ one. No code before the answer.
 
 - The simplest technique that gives the effect: CSS first (transitions, `@starting-style`,
   scroll-driven animations where supported), then the motion library the project has, then a
-  canvas or WebGL only when nothing lighter works.
+  canvas or WebGL only when nothing lighter works. A pinned scene the scroll drives (a scrubbed
+  film, parting layers, a path drawing itself, a sideways reel): `references/scroll-stage.md`.
 - The project has no library for the need: one of these, a new dependency asked for first
   (licences read on GitHub 2026-12-16). Never a copy-paste kit of ready-made effects: their
   shimmer buttons, beams and marquees are `references/ai-look.md` rows.
