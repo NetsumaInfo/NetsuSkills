@@ -95,7 +95,7 @@ In JSON or JSX, type Japanese characters as they are in a UTF-8 file.
 - Japanese uses fewer characters than English but each is wider: `デスクトップ` has one character
   less than `desktop` and takes more room (W3C Internationalization, "Text size in translation",
   read 2026-09-16). Microsoft 2.1.3 asks for short translations for the same reason.
-- CJK text needs more line height than Latin text (same W3C page). Check the string in the real
+- CJK text needs more line height than Latin text (same W3C page; values in `typography.md` §2.5). Check the string in the real
   component at its narrowest width.
 - A button stays on one line. Shorten the words, never truncate a button with `…`.
 

@@ -40,6 +40,19 @@ one. No code before the answer.
 - The simplest technique that gives the effect: CSS first (transitions, `@starting-style`,
   scroll-driven animations where supported), then the motion library the project has, then a
   canvas or WebGL only when nothing lighter works.
+- The project has no library for the need: one of these, a new dependency asked for first
+  (licences read on GitHub 2026-12-16). Never a copy-paste kit of ready-made effects: their
+  shimmer buttons, beams and marquees are `references/ai-look.md` rows.
+
+| Need | Library | Licence |
+|---|---|---|
+| React or vanilla motion, springs, layout animation | Motion (`motiondivision/motion`) | MIT |
+| Rows added, removed or sorted, with no setup | AutoAnimate (`formkit/auto-animate`) | MIT |
+| A number that changes with a fixed unit | NumberFlow (`barvian/number-flow`) | MIT |
+| A shader or gradient ground | Paper Shaders (`paper-design/shaders`) | Apache-2.0 |
+| A small WebGL globe | COBE (`shuding/cobe`) | MIT |
+| A hand-drawn underline or circle on words | Rough Notation (`rough-stuff/rough-notation`) | MIT |
+| An outline, glow or distortion that follows a logo's shape | A distance field from the transparent logo (`dy/bitmap-sdf`), drawn in a WebGL shader (TWGL.js, `greggman/twgl.js`); heavy cost class (`references/landing-build.md` §3) | MIT, MIT (read 2026-12-17) |
 - Content is visible without the effect: no `opacity: 0` waiting for a script
   (`references/motion.md` §1).
 - A fallback for browsers without support, and for CEP panels and older webviews
@@ -55,7 +68,7 @@ one. No code before the answer.
 - Keyboard and screen-reader users reach the same content.
 - It still works at 375 px and in every UI language.
 - On a whole page with no effect asked for by name, it fits the kind's budget in
-  `references/page-sections.md` §6.
+  `references/page-sections.md` §6, and its cost class in `references/landing-build.md` §3.
 - WebGL: four live contexts per page at most; a poster image shown first and kept if the shader
   fails; pixel ratio 1.5 at most; noise, particles and ray marching at half resolution and capped
   at 30 fps, which counts as smooth for them; paused off screen and in a hidden tab. A still ground is drawn once and its context

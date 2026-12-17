@@ -84,7 +84,9 @@ a screen reader. What each level looks like here:
 | P3 | A redundant `role`; a heading level skipped in a footer |
 
 The failures listed in `references/review-ui.md` §6 are never below P1. WCAG 2.2 criteria are
-cited by number (w3.org/TR/WCAG22, read 2026-09-17). RGAA 4.1.2, the French
+cited by number (w3.org/TR/WCAG22, read 2026-09-17); the same text is ISO/IEC 40500:2025
+(W3C, 2025-10-21). WCAG 3 is a working draft whose contrast method is still open (2026-09-10): no
+check is built on it. RGAA 4.1.2, the French
 reference, turns WCAG 2.1 AA into 106 criteria (accessibilite.numerique.gouv.fr, read 2026-09-17);
 cite its criterion only when the user asks for RGAA.
 

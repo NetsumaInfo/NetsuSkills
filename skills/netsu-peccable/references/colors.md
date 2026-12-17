@@ -82,6 +82,9 @@ a W3C standard, so it is not the pass line here.
 - **Secondary text on a tinted surface** is mixed from ink and that surface:
   `color-mix(in oklab, var(--color-ink) 65%, var(--color-surface))`, then measured.
 - **Fix contrast with lightness**, keep the hue.
+- **Hover and pressed never lower contrast**: change the background lightness, never fade the text
+  toward `ink-muted`; measure the pair in each state (open-design, `core-slim.ts`, read
+  2026-12-17).
 - **Colour on a solid layer**, never on a translucent foreground: an accent over blur shifts
   with whatever moves behind it, and its ratio cannot be measured once.
 - **Icons** draw with `currentColor` (scan `svg-fixed-color`).

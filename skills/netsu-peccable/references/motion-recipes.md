@@ -197,7 +197,8 @@ Content is in the markup and visible with no script. The effect is CSS-only and 
   page and JS-off all see the content.
 - One hero entrance and one or two moments, never every section, never on the product's own
   screens (`motion.md` §1).
-- A browser without `animation-timeline` shows everything at rest. That is the fallback.
+- `animation-timeline` is Baseline 2026 (October 2026, MDN, read 2026-12-16); the `@supports`
+  gate stays for older engines and webviews, which show everything at rest.
 
 ## 12. Clip-path toolkit
 

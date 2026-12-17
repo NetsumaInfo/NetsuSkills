@@ -184,15 +184,15 @@ alone (React Doctor `design-no-vague-button-label`).
 - On submit: focus the first invalid field. Several errors: a summary at the top linking to each.
 - The error sits under its field, linked by `aria-describedby`, with `aria-invalid="true"`.
 - Right `type`, `inputMode` and `autoComplete`. Never block paste. Never clear input on error.
-- iOS Safari zooms into a focused input under 16 px: mobile inputs use 16 px text.
-- Required or optional in words beside the label; radios and checkboxes in a `fieldset` with a
-  `legend`; a show button on password; read-only stays focusable and copyable, unlike disabled.
+  iOS Safari zooms into a focused input under 16 px: mobile inputs use 16 px text.
+  A growing textarea: `field-sizing: content`, `min-height`, `max-height` (Baseline June 2026).
+- Required or optional in words; radios and checkboxes in a `fieldset`; a show button on password;
+  read-only stays focusable and copyable, unlike disabled.
 
 ### Select and combobox
-- 2 to 7 options: show them all (radio or toggle group). More: select. Needs search: combobox.
-- Native `<select>` when no custom rendering is needed: accessible and fast on old engines.
-- Combobox focus stays in the input; `aria-activedescendant` points at the active option.
-- No match shows a message, not an empty popover. The chosen value stays readable when truncated.
+- 2 to 7 options: radio or toggle group. More: select. Search: combobox. Native `<select>` unless custom rendering is needed; `appearance: base-select` only as an enhancement (Limited, MDN 2026-08-13).
+- Combobox focus stays in the input, `aria-activedescendant` on the active option. No match shows
+  a message, not an empty popover. The chosen value stays readable when truncated.
 
 ### Dialog and confirm
 - A modal only when the task needs protected focus. Otherwise inline, a popover or a sheet.

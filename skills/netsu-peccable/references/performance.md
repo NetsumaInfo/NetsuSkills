@@ -242,6 +242,10 @@ In the report, a Fail is `P1` and a Warn `P2`.
 - Photos below the fold are `<img loading="lazy" decoding="async">`, never CSS backgrounds.
 - Fonts: only the weights used, `font-display: swap`, preloads as in §2.
 - No entry loader or splash screen, no scroll listener doing layout reads.
+- The next page a visitor most likely opens (the primary CTA's target) may be prerendered with
+  speculation rules, `eagerness: "moderate"`: Chrome keeps 2 such prerenders on mobile and on
+  desktop (developer.chrome.com, updated 2026-11-13). Never on a link that changes state
+  (sign out, add to cart).
 
 ## Anti-patterns
 

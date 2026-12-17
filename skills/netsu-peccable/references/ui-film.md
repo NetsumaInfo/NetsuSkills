@@ -3,7 +3,12 @@
 Turn the product's interface into motion design: a launch or feature film, an app demo video, an
 animated card for a website, a looping product visual. Built in HTML and rendered to video
 (HyperFrames, Remotion or any HTML-to-video tool). Load this when the user asks for one, or says
-such an animation looks flat, static, small, generic or AI-made.
+such an animation looks flat, static, small, generic or AI-made. The tool's own API is in its own
+agent skills (`npx skills add remotion-dev/skills`, `npx skills add heygen-com/hyperframes`,
+checked 2026-12-16); this file covers the direction. A short loop made in one page (a logo
+animation, a square social clip) can be encoded to MP4 in the browser with Mediabunny
+(`Vanilagy/mediabunny`, MPL-2.0: using it is free, changes to its own files must be published;
+read 2026-12-17), then measured with §9 like any render.
 
 This is a film of the interface, not the interface: `references/motion.md` rules for product
 screens (frequency tiers, no idle motion, data that never moves for style) do not apply inside the

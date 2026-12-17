@@ -35,6 +35,7 @@ One entry per merged skill. Evidence that the three tests in rule 11 passed.
 | 2026-12-12 | `netsu-peccable` | 3/3 (demo video, looping UI card, Remotion film) | 5/5 | **NOT PROVEN**: no film built and rendered with the case; its ffmpeg checks run on a test clip | new case `ui-film.md` (product video, launch film, looping UI card) and resource `ui-film-directing.md`, template `assets/SHOTS.md`; ideas from @norwell_tw's ui-motion skill (no licence in the archive: reworded, kit and scripts not copied, its scripts replaced by ffmpeg commands). Description trimmed to fit (1002 chars). Critique: see below |
 | 2026-12-10 | `netsu-mobile-ui` | unchanged | unchanged | not run | same `icon-placement.md` and the same wiring |
 | 2026-12-13 | `netsu-implement` | 3/3 (NaN receipt, flaky CI test, crash on save) | 2/2 (explain-only → none, keep-behaviour cleanup → netsu-refactor) | a planted bug in a scratch Node project (`Total: NaN EUR`, origin one file upstream): reproduced, test seen red, fixed at the origin, real mutation run | from obra/superpowers (MIT, commit 522986d): two resources `bugfix.md` (from systematic-debugging, root-cause-tracing, condition-based-waiting) and `tests.md` (from test-driven-development, writing-good-tests), wired from Before the first edit; third failed hypothesis is a second mid-run stop; four anti-patterns; `--plan` steps name files and checks. Description 806 chars (over 500 aim since before). Critique: see below |
+| 2026-12-16 | `netsu-peccable` | unchanged (no description edited) | unchanged | `shoot.mjs` run on 3 test pages: a broken one (5 blocking items per view, exit 1), a clean one (exit 0), one with `overflow-x: clip` and an inert menu (exit 0 after the fix); **NOT PROVEN**: the two new resources not followed on a real page | new script `shoot.mjs` (ported from MotionSites' `shoot.py`, MIT), resources `landing-build.md` and `click-feedback.md`, fix loop in `new-ui.md` §7, platform lines (field-sizing, base-select, animation-timeline, speculation rules, WCAG 2.2 = ISO), a library table in `effects.md`. Critique: see below |
 
 ---
 
@@ -2169,3 +2170,71 @@ changed here: whether an `Incomplete` roast keeps its findings table (it did), a
 observable in a recording vs skipped, which severity wins when §5 and an owner file disagree
 (it took the higher), a sign-in gate before the workspace has no owner level (P2), the order
 inside one severity before the cap, and how to cite a frame of a contact sheet.
+
+## `netsu-peccable` — MotionSites, tweets and a web pass — 2026-12-16
+
+Asked by Netsuma after `docs/scoping/2026-12-16-motionsites-and-web-research.md`: integrate the
+proposals, and research components, motion and how a screen answers a click. Sources:
+Motionsites-AI/claude-skill (MIT for instructions and scripts; examples and media not
+redistributable, not used), three X posts read through the fxtwitter API (@kaigooddev: the unit of
+a counter never moves; @Jose_ub_ and @WasimShips: lists of animation libraries, licences checked
+with `gh api`), and two Haiku research agents on primary sources.
+
+Taken: proposals 1-5 and 7-11 of the scoping file. Not taken: 6 (a prompt case for Lovable, Bolt
+or v0): the description is at 1 021 characters and the case needs its own trigger words, so it
+waits for a decision. 12 (European Accessibility Act): only a secondary source, EUR-Lex not read.
+13 (Vercel guidelines audit) and 14 (type scale) are still open. Haptics: only what Apple's
+Safari 18 notes and MDN state; the iOS switch trick package has no licence and was not used.
+
+**Critique** (one Sonnet agent, fresh context): 12 issues and 9 contradictions with existing files,
+plus 5 script defects. All fixed:
+
+- The long marketing entrances (0.6-1.1 s, 100 ms stagger) broke `motion.md` §1 and §7, so they
+  were removed and `motion.md` owns durations.
+- The text scrim broke `page-sections.md` §5 and `ai-look.md`. Media is moved first now, and a text
+  shadow is the last resort.
+- Removed: the 650-1000 ms click lock (it broke interruptibility), the scale-0 check (it broke the
+  `--enter-scale` token), and row animation on frequent lists (it broke the frequency table).
+- "Same frame" became "same render". The coverage claim now matches what `shoot.mjs` checks.
+- Script: a root with `overflow-x: clip` was flagged as overflowing, and inert or `aria-hidden` text
+  was flagged at opacity 0. The first-paint background is now a warning, not a blocking item. No
+  argument and a slow document no longer crash it. Both false positives were reproduced on a test
+  page before the fix and gone after it.
+
+## `netsu-peccable` — "Top 10 Claude design skills" post — 2026-12-17
+
+Asked by Netsuma: an X post by @Ethanm876 (2026-12-16) ranking ten design skills. Read through the
+fxtwitter API. Already integrated before: impeccable, taste-skill, emilkowalski/skills;
+`ui-ux-pro-max` already rejected (see BACKLOG); `archify` is installed. Three Sonnet agents read
+the five others in shallow clones.
+
+- **Nutlope/hallmark** (MIT, 2026-11-11). Taken, reworded: three `ai-look.md` rows (an email
+  sign-up closing a non-subscribe page, hero scroll cues and BETA pills, section counters) and the
+  rule that a form never shows success without a request (`states.md`). Its gates carry no source
+  or date (rule 8), so only tells we can check by eye came in. Left out: dealt themes, the
+  self-score, never-waivable taste rules, the font ban list (it contradicts `starters.md`), the
+  420 ms modal and 800 ms tooltip delay (they contradict `motion.md`). Its eval method, render
+  gates and redesign inventory went to BACKLOG.
+- **nexu-io/open-design** (Apache-2.0). Taken: caps tracking (+0.06 to +0.1em) and display
+  tracking by size, CJK and Arabic line heights (`typography.md` §2.5-2.6; `words-ja.md` and
+  `words-zh.md` now point there), the weight-ladder tell, the 60 s stop for a spinner, and hover
+  never lowering contrast. Left out: its 150 "inspired by <brand>" design systems (lookalikes, and
+  `SKILL.md` has no default look), its default brief (Inter, electric blue), its jury scores.
+- **JCodesMore/ai-website-cloner-template** (MIT). Not a skill for us: cloning someone else's
+  site copies their text, images and fonts. Taken: the measuring half, in `setup.md` §1 (measure
+  a named reference site, record the origin, never copy assets, never get around a bot check).
+- **zarazhangrui/frontend-slides** (MIT): no skill of ours covers decks; recorded as the
+  `netsu-slides` idea in BACKLOG.
+- **cathrynlavery/diagram-design** (MIT): `archify` already covers it. Skipped.
+
+`shoot.mjs` gained the views `small` 320×640, `tablet` 768×1024 and `wide` 1920×1080; a run on the
+clean test page with `--views small,tablet,wide` exited 0 and wrote the three captures.
+`claude plugin validate .` passed. **NOT PROVEN**: the new rows were not followed on a real page.
+
+Same day, an X post by @shmidtqq (2026-12-16) on a browser logo mixer: three repos, licences read
+with `gh api`. `dy/bitmap-sdf` and `greggman/twgl.js` (MIT) became one row of the `effects.md`
+library table (logo outline or glow from a distance field, heavy cost). `Vanilagy/mediabunny`
+(MPL-2.0) became one line in `ui-film.md`: MP4 encoded in the browser, then measured with §9. Its
+"16 styles, 120 combinations" claims were not checked and not used; the quoted post sells a
+course and was left out.
+

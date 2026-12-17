@@ -97,7 +97,7 @@ In JSON or JSX, type Chinese characters as they are in a UTF-8 file.
 - Chinese is compact: text translated out of Chinese usually grows. Each Chinese character is
   counted as two English characters of width (W3C Internationalization, "Text size in
   translation", read 2026-09-16). A shorter string can still be as wide as the English one.
-- Chinese needs more line height than Latin text (same page). Check the string in the real
+- Chinese needs more line height than Latin text (same page; values in `typography.md` §2.5). Check the string in the real
   component at its narrowest width, in every script the product ships.
 - A button stays on one line. Shorten the words, never truncate a button with `…`.
 

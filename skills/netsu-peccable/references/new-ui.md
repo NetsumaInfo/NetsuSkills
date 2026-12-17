@@ -164,6 +164,9 @@ question. A request to plan without building stops here, with the content sheet 
 4. The strings from step 3, then a copy pass on the rest.
 5. Motion last, only where `references/motion.md` says it earns its place.
 
+A marketing page (landing, hero, product or portfolio site) also loads
+`references/landing-build.md` before step 2: its guards go in from the first line of CSS.
+
 Images: `width` and `height` (or `aspect-ratio`) on every one, so nothing shifts; `srcset` for
 large ones; `loading="lazy"` below the fold only, never on the hero; never an empty `src`.
 
@@ -211,9 +214,16 @@ Keyboard pass, on the running screen:
 - [ ] No keyboard trap.
 - [ ] The browser console of the page is empty: an error there is a finding.
 
+A web page: `node <skill dir>/scripts/shoot.mjs <url or file> <scratch>/shots`. Exit 1 lists the
+blocking items: console errors, failed requests, horizontal overflow, broken images, text left at
+`opacity: 0`, no background at the first paint. Fix every one, then open the three PNGs and fix
+the **two weakest** things you see, each written as a value, never an adjective ("H1 from 40 px to
+`clamp(40px, 6vw, 72px)`", not "bigger heading"). Shoot again. Two rounds at most; what is still
+weak after them goes in the report.
+
 ## 8. Show
 
-Screenshot at 375×812 and 1280×800, in both themes when both exist, once entrance animations
+Screenshot at 375×812 and 1280×800 (`shoot.mjs` gives 390×844 and 1440×900, which count), in both themes when both exist, once entrance animations
 have finished. Look at the screenshots before sending them: overflow, truncated French, focus
 ring, empty and error states. A page that
 shows every state stacked gives one capture per width instead of one per state.

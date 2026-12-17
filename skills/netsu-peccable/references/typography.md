@@ -51,9 +51,13 @@ Each line that fails is one finding, with every place it occurs.
    2026-09-17). Emphasis by weight or size, never by gradient text or one italic serif word.
 5. **Line height.** About 1.5 for body, 1.1 to 1.25 for headings, unitless. Text that wraps to
    three lines or more gets at least 1.4, even in a tight row (same source). Raise it for scripts
-   with tall ascenders or descenders; tighten it only in dense information UI.
+   with tall ascenders or descenders; tighten it only in dense information UI. Chinese and
+   Japanese: 1.7 to 1.8 for body, 1.3 to 1.4 for headings, never negative tracking; Arabic: 1.5
+   to 1.75 for body, no tracking (open-design, `craft/typography.md`, Apache-2.0, read 2026-12-17, `rtl-and-bidi.md`).
 6. **Tracking.** Size-specific, never one value. Slightly positive on small text for legibility
-   (+0.01em to +0.02em), near 0 on body, negative on large display text, never past -0.04em.
+   (+0.01em to +0.02em), near 0 on body, negative on large display text: -0.01 to -0.02em from
+   32 px, -0.02 to -0.03em from 48 px, never past -0.04em. Text set in capitals needs +0.06 to
+   +0.1em, or its letters crowd (open-design, `craft/typography.md`, Apache-2.0, read 2026-12-17).
    Tracked small capitals above a heading are the eyebrow pattern of
    `references/ai-look.md`: only if `## Look` says so.
 7. **Measure.** 60 to 75 characters for reading text (`max-w-[65ch]`). Tables and dense panels

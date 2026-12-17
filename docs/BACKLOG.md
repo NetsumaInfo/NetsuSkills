@@ -334,6 +334,19 @@ including every skill worth keeping, is switched off. Counted again on 2026-09-1
   its A–F grade, the second contributes `stale-refs` (= rung 1) and the caps-as-trigger idea.
   Open question for wave 6: `skill-audit` rates installed skills, this rates memory and docs —
   same output shape, different subject. Kept separate for now.
+- **`netsu-slides`** (HTML decks), from `zarazhangrui/frontend-slides` (MIT, read 2026-12-17):
+  a fixed 1920×1080 stage scaled whole, slides switched by visibility never `display`, speaker-led
+  (1-3 bullets) vs reading-first (4-8) density, split a slide instead of shrinking it, 3 real
+  first-slide previews to choose from. No skill covers decks; qualify the moment first.
+- **An eval for `netsu-peccable`**, after Hallmark's `eval/` (MIT, read 2026-12-17): fixed briefs
+  run with `claude -p` with and without the skill, `shoot.mjs` and `scan.mjs ui --json` on each
+  output, a blind pairwise judge on the screenshots, and a `scripts/fixtures/` sloppy page whose
+  `scan ui` rule ids are asserted. Its own linter score is circular; the with/without judge is the
+  signal.
+- **More render checks for `shoot.mjs`**, from Hallmark's gates 71-75 and 49a: text closer than
+  8 px to a box edge, a button label that wraps, running text under 12 px, text painted under
+  another element, focus ring under 3:1 found by tabbing. And a redesign "wiring inventory":
+  every link, field, handler and test hook before, none lost after.
 - `design-system` — tokens, scales, themes
 - `debug` — would replace `systematic-debugging`
 - `prd` / `tasks` — check whether existing versions are good enough
@@ -349,6 +362,7 @@ carries the run.
 | `netsu-mobile-ui` | `references/performance.md` followed on a slow screen of NetsuRush Mobile, **on hardware, in a release build**. Take one number per row of §1 that applies: `adb shell am start -S -W`, Macrobenchmark `frameOverrunMs` at P95, or the Xcode Organizer panes | No Android or iOS device is attached to the machine the skill was written on. Not one number in the file has been taken; it is correct against the vendors' pages and unproven against a phone |
 | `netsu-implement` | One real feature, several files, from a request to the report. Then the same request again under `--plan` | The merge run was a one-line fix in this repo's own script: it proves the procedure holds, not that the decision blocks are the right size on a real change |
 | `netsu-agents-md` | An `AGENTS.md` written from scratch for a repository that has none, then a fresh session with `/context` confirming the file loads | The merge run only checked two files that already existed |
+| `netsu-peccable` | `landing-build.md` and `click-feedback.md` followed on a real landing page and a real list screen, with `shoot.mjs` before and after | Written from sources the same day; `shoot.mjs` ran on test pages only |
 
 What to watch on the `netsu-implement` run, because it is the part most likely to be wrong: how
 many decision blocks a normal change produces. The threshold — user-visible, changes stored data,

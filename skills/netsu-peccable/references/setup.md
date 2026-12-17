@@ -44,6 +44,11 @@ A `DESIGN.md` in another format (YAML tokens in its front matter, sections from 
 `## Do's and Don'ts`, as Stitch and Impeccable write it) covers the look through its colour,
 typography, layout, elevation and shape sections. Wherever this skill says `## Look`, read those.
 
+**A reference site the user names** ("like Linear"): measure it in the browser (fonts, sizes,
+colours, spacing, radius, durations) and record in `## Look` what is taken, as "from <URL>,
+measured <date>". Never copy its text, images, logos, icons or font files. A page behind a bot
+check: ask the user for a capture, never get around it.
+
 When documents disagree (`PRODUCT.md`, the design file, the code), the newest decision wins.
 List every conflict in the report instead of picking one silently.
 

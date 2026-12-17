@@ -88,7 +88,8 @@ a checklist of questions, not a template to fill:
 
 ## 6. Motion and effects by kind
 
-Motion follows `references/motion.md`. On a whole page its budget depends on the kind:
+Motion follows `references/motion.md`; the guards, the media hero and each effect's cost class are
+in `references/landing-build.md`. On a whole page its budget depends on the kind:
 
 | Kind | Effects (shader, WebGL, video ground) | Moments per page | Timed loops |
 |---|---|---|---|

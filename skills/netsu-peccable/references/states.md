@@ -38,6 +38,7 @@ distracts; use it for 2 to 10 s, and a percent-done bar past 10 s.
 | 0.1 to 1 s | Nothing for the first 300 ms, then the loading state. Once shown, keep it at least 500 ms so it does not flicker. Both numbers are project defaults, not measured limits |
 | 1 to 10 s | Content: a skeleton with the final layout's size. Action: a spinner inside the button, which keeps its width and its label |
 | Over 10 s | A progress bar with a percentage or a step, a way to cancel, and the rest of the app usable. See Long operation |
+| No progress for 60 s | Stop waiting: say it, with Retry and Cancel. A spinner never turns forever (open-design, `craft/state-coverage.md`, read 2026-12-17) |
 
 | Where | FR | EN |
 |---|---|---|
@@ -84,6 +85,9 @@ distracts; use it for 2 to 10 s, and a percent-done bar past 10 s.
 - **Optimistic**: show the result at once; if the server refuses, put the old value back where it
   was, with the reason next to it. Never for a payment, or for a deletion without Undo.
 - **Say**: the thing and where it went.
+- **Only after the real result**: never "Sent" or "Saved" from a form that sends nothing. A form
+  with no endpoint yet keeps its button and shows no success state (Hallmark, gate 70, read
+  2026-12-17).
 
 | Case | FR | EN |
 |---|---|---|

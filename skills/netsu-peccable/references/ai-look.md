@@ -61,6 +61,8 @@ line citing `## Look`. Read each finding in context; the scanner is a regex heur
 | prg.sh | "Why Your AI Keeps Building the Same Purple Gradient Website", 2025-10-26 |
 | Impeccable | impeccable skill 4.1.1, github.com/pbakaus/impeccable, read 2026-09-17: detector rules in `scripts/`, and `reference/craft-floor.md` for the offset shadow |
 | taste-skill | design-taste-frontend 2.5.1, github.com/Leonxlnx/taste-skill (MIT), read 2026-12-10: the house bans in `SKILL.md`, `references/system.md` and `references/layout-v4.md` |
+| Hallmark | github.com/Nutlope/hallmark (MIT), commit of 2026-11-11, read 2026-12-17: `skills/hallmark/references/gates.md` |
+| open-design | github.com/nexu-io/open-design (Apache-2.0), read 2026-12-17: `craft/typography-hierarchy.md` |
 
 ## Type
 
@@ -71,6 +73,7 @@ line citing `## Look`. Read each finding in context; the scanner is a regex heur
 | One italic serif word inside a sans headline | Krebs 2026-04-20; Anthropic 2026-09-02; React Doctor (`no-italic-serif-display-heading`) | none | Does one word need emphasis? Would order or weight carry it? |
 | High-contrast serif display on a warm off-white page | Anthropic 2026-09-02 | none | Is this product read like a publication? |
 | Monospace for small data labels, as a "technical" costume | Anthropic 2026-09-02 | none | Is it code, data or a measurement? Otherwise the UI face with tabular numerals |
+| Weights that step by 100 at every level (400, 500, 600, 700) | open-design 2026-12-17 | none | Which two levels must differ? Make the jump visible, and use fewer weights |
 | A generic root font nobody picked | React Doctor (`no-common-root-font`) | `default-font` | Was it chosen? A native desktop tool may choose the system stack on purpose |
 
 ## Colour
@@ -99,6 +102,7 @@ line citing `## Look`. Read each finding in context; the scanner is a regex heur
 | A row of big stat numbers | Krebs 2026-04-20 | none | Are the numbers real, sourced, and the user's question? |
 | Broadsheet: hairline rules, zero radius, dense newspaper columns | Anthropic 2026-09-02 | none | Is the product read like a newspaper? |
 | One spacing value repeated through the page | React Doctor (`no-monotonous-page-spacing`) | none | Which items belong together? Tight inside, wide between |
+| An email sign-up closing a page whose job is not to subscribe | Hallmark 2026-12-17 (`gates.md`, gate 85) | none | What should a convinced visitor do last: buy, book, download, visit? |
 | KPI card grid as the first thing in an app; a hero inside a dashboard | netsu-peccable, 2026-09-16 | none | What is the user's first question on this screen? |
 
 ## Surfaces
@@ -129,6 +133,7 @@ line citing `## Look`. Read each finding in context; the scanner is a regex heur
 | Radial glow or spotlight behind the hero | Impeccable 2026-09-17 | `radial-glow` | What should the eye land on? Size and contrast can do it |
 | Grid, dot or stripe pattern as the page background | Impeccable 2026-09-17 | none | Does the pattern mean anything here? |
 | A pulsing dot or fake cursor to say "live" | Impeccable 2026-09-17 | `bounce-pulse` | Is it live? Then say what updates, in text |
+| A scroll cue, a version or BETA pill in the hero, `01 / 04` counters on sections | Hallmark 2026-12-17 (`gates.md`, gate 66) | none | Does the visitor need it to act? Otherwise cut it |
 | A marquee of logos or words | Impeccable 2026-09-17 | none | Are the logos real customers? It needs a pause control (`references/motion.md`) |
 
 ## Generic copy inside layouts

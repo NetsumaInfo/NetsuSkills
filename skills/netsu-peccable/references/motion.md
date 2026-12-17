@@ -3,7 +3,7 @@
 Add, fix or remove movement in an interface. Read the `Motion:` line of `## Look` first
 (`minimal` or `standard`, with its durations). It wins over the defaults below.
 
-Four files carry the rest: `references/motion-recipes.md` for the per-component implementations,
+Five files carry the rest: `references/click-feedback.md` for what an action changes, `references/motion-recipes.md` for the per-component implementations,
 `references/gestures.md` for anything a finger drives, `netsu-mobile-ui` for phones and
 `references/motion-words.md` when the request names motion vaguely ("make it pop",
 "smoother", "more alive"). Load one only when the request is about it.
@@ -153,8 +153,8 @@ Extend the project's tokens; never add a parallel set. Tailwind v4: `duration-(-
   `transform-origin: var(--transform-origin)` (Base UI; Radix exposes
   `--radix-popover-content-transform-origin`). **Modals are exempt** — nothing anchors them, so
   they stay centred.
-- Icon swaps, counters, tab indicators and every other per-component recipe:
-  `references/motion-recipes.md`.
+- After the press, the object, its counts and moving rows: `references/click-feedback.md`.
+  Icon swaps, counters, tab indicators, other recipes: `references/motion-recipes.md`.
 
 ## 6. Reduced motion
 

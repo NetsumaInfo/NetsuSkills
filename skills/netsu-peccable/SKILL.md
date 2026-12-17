@@ -46,7 +46,7 @@ An index. Load the one file the request asks for and follow its frame: what it c
 
 A request mixing cases starts with the case whose result the others depend on: a new screen at `new-ui.md`, then `copy-app.md` for its text; an existing screen and its text together at `review-ui.md`, which holds the single report. A phone or tablet app — React Native, Expo, Compose, SwiftUI or UIKit — is `netsu-mobile-ui`, except a film of it, which is `ui-film.md` here. A web page, a PWA, an extension and an Electron or Tauri app stay here, including when seen on a phone (`adapt.md`), and so does Swift on macOS. If no case fits, ask. Resources below are loaded by the case files, never alone:
 
-- `references/words-<lang>.md` (`fr`, `en`, `es`, `de`, `ja`, `zh`), else `references/words-any.md`: lexicon and typography, one file per language you write. `references/states.md`: what each state shows and says. `references/ai-look.md`: the dated list of generic AI visual choices. `references/voice-registers.md`: voice candidates and device budgets for copy. `references/page-sections.md`: a whole page by kind of business. `references/starters.md`: font pairings and palette shapes for directions. `references/icon-placement.md`: which elements get an icon, on which side. `references/conventions.md`: the market's word or glyph for a new name.
+- `references/words-<lang>.md` (`fr`, `en`, `es`, `de`, `ja`, `zh`), else `references/words-any.md`: lexicon and typography, one file per language you write. `references/states.md`: what each state shows and says. `references/ai-look.md`: the dated list of generic AI visual choices. `references/voice-registers.md`: voice candidates and device budgets for copy. `references/page-sections.md`: a whole page by kind of business. `references/starters.md`: font pairings and palette shapes for directions. `references/icon-placement.md`: which elements get an icon, on which side. `references/conventions.md`: the market's word or glyph for a new name. `references/landing-build.md`: guards, media hero and effect cost for a marketing page. `references/click-feedback.md`: what an action changes after the press.
 - `references/motion-recipes.md` (per-component recipes) and `references/motion-words.md` (a vague motion request), both loaded by `motion.md`; `references/ui-film-directing.md` (a film over 6 s) and `references/ui-film-scenes.md` (an illustrated scene), loaded by `ui-film.md`.
 
 ## Requirements
@@ -57,6 +57,8 @@ full path from the project root. Commands are POSIX shell (Git Bash on Windows).
 - `scripts/scan.mjs` needs Node 18 or later; check `node --version` first. It reads web files,
   styles and icon SVGs; in `copy` mode also locale catalogs in JSON or TS and extension manifests,
   where `// scan: content` marks liturgy and names.
+- `scripts/shoot.mjs` needs `playwright-core` resolvable from the project and Chrome or Edge
+  installed; it downloads no browser. Missing, it exits 2: ask before `npm i -D playwright-core`.
 - `npx react-doctor@latest design --verbose` and `npx playwright` download packages: ask first.
 
 ## Rules that hold in every case
@@ -69,7 +71,7 @@ full path from the project root. Commands are POSIX shell (Git Bash on Windows).
 
 **Never invent, stay in the frame.** No user counts, ratings, testimonials, logos, prices or features the project does not state. Change what the request names, reuse the project's own components and tokens, and stop where the loaded file says.
 
-**Show it, once.** One capture of the real render in a browser or app window before the change and one after, or the `scan.mjs` output in the mode the case file names; one proof per change. What the skill could not observe is `Not verified`, with what is missing — never inferred from the code and written as seen.
+**Show it, once.** One capture of the real render in a browser or app window before the change and one after (a web page: `scripts/shoot.mjs`), or the `scan.mjs` output in the mode the case file names; one proof per change. What the skill could not observe is `Not verified`, with what is missing — never inferred from the code and written as seen.
 
 ## The report
 
