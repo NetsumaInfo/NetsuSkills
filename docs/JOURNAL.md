@@ -2326,3 +2326,15 @@ An X post by @himanshubuildss (2026-12-16) on six design sites was read and not 
 
 **NOT PROVEN**: the new rows and `layout-shift.md` were not followed on a real page.
 
+## Questions in rounds — `netsu-peccable`, `netsu-mobile-ui`, `netsu-implement` — 2026-12-17
+
+Asked by Netsuma after comparing the local `grill-me` with upstream: mattpocock/skills now routes
+`grill-me` to `grilling` (MIT, last change 2026-08-15). Taken into the three skills that ask
+before they work (`setup.md` §2 twice, `netsu-implement` Questions):
+- a fact the project can answer is looked up, never asked;
+- each question is worded so that "yes" accepts its recommended answer;
+- an answer that opens an unseen choice gets one more round, still before any writing.
+
+The one-message rule stays. No description changed, so routing was not re-run. **NOT PROVEN**: no
+setup or `--plan` run with a follow-up round yet.
+

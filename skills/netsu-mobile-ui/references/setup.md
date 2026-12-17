@@ -68,9 +68,13 @@ anything. Five at most about voice and look, each with a recommended answer take
 5. The look: an existing brand to follow, apps it should resemble, or directions to propose?
 
 The task may need product facts the code cannot give: what an action produces, whether it can be
-undone, where the data comes from. Add them to the same message. Nothing is asked later.
+undone, where the data comes from. Add them to the same message. A fact the project or the code
+can answer is looked up, never asked: only choices go to the user. Word each question so that
+"yes" accepts its recommended answer. When an answer opens a choice nobody had seen, ask it in
+one more round, still before writing; nothing is asked after that.
 
-Use the question tool when there is one; otherwise send one message with numbered questions.
+Use the question tool when there is one; otherwise send one message with numbered questions
+(mattpocock/skills `grilling`, MIT, read 2026-12-17, for rounds and looked-up facts).
 
 Question 5 does not choose the look. Without a brand, the choice happens in
 `references/new-ui.md` (directions), `references/typography.md` or `references/colors.md`, and the

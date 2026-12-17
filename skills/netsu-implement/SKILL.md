@@ -111,7 +111,7 @@ and do not offer to.
 
 ## Questions
 
-Before the first edit, or not at all — except the two mid-run stops below. Under `--plan`, all of them in one message. Once a line is
+Before the first edit, or not at all — except the two mid-run stops below. Under `--plan`, all of them in one message, numbered, each with its recommended answer, worded so that "yes" accepts it. A fact the repository or a tool can answer is looked up, never asked. An answer that opens a new choice gets one more round, still before the first edit. Once a line is
 written you finish: an unforeseen choice goes through **Decide** above. Two mid-run stops, no
 others: an **action** outside the scope you were given — deleting data, touching a provider,
 anything that leaves the repo, which is authority, not design; and a bug fix whose **third**
