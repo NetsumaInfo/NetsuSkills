@@ -37,6 +37,7 @@ One entry per merged skill. Evidence that the three tests in rule 11 passed.
 | 2026-12-13 | `netsu-implement` | 3/3 (NaN receipt, flaky CI test, crash on save) | 2/2 (explain-only → none, keep-behaviour cleanup → netsu-refactor) | a planted bug in a scratch Node project (`Total: NaN EUR`, origin one file upstream): reproduced, test seen red, fixed at the origin, real mutation run | from obra/superpowers (MIT, commit 522986d): two resources `bugfix.md` (from systematic-debugging, root-cause-tracing, condition-based-waiting) and `tests.md` (from test-driven-development, writing-good-tests), wired from Before the first edit; third failed hypothesis is a second mid-run stop; four anti-patterns; `--plan` steps name files and checks. Description 806 chars (over 500 aim since before). Critique: see below |
 | 2026-12-16 | `netsu-peccable` | unchanged (no description edited) | unchanged | `shoot.mjs` run on 3 test pages: a broken one (5 blocking items per view, exit 1), a clean one (exit 0), one with `overflow-x: clip` and an inert menu (exit 0 after the fix); **NOT PROVEN**: the two new resources not followed on a real page | new script `shoot.mjs` (ported from MotionSites' `shoot.py`, MIT), resources `landing-build.md` and `click-feedback.md`, fix loop in `new-ui.md` §7, platform lines (field-sizing, base-select, animation-timeline, speculation rules, WCAG 2.2 = ISO), a library table in `effects.md`. Critique: see below |
 | 2026-12-17 | `netsu-refactor` | 4/4 (900-line file, import cycle, what first, no new cycle) | 5/5 (CSV button, wrong total, diagram, prettier component, PR bug review) | `analyze.mjs` on this repo: `before` 27 findings exit 1, `after --new-only` comparable with no new finding exit 0, `task` returns the task JSON; `--language py` kept by `after` after the fix. **NOT PROVEN**: no full refactor run on a real finding | first commit of the skill; two critique passes, see below |
+| 2026-12-20 | `netsu-implement` | unchanged except one phrase ("review comments to apply"; 816 chars, over the 500 aim since before) | unchanged | one Sonnet run, fresh context, on a scratch repo with four review comments (one false premise, one contradicting a test, one on uncalled code, one vague): 0 edits, 2 refuted with `path:line`, 1 proposed as deletion, 1 held as a question; tree unchanged, `node --test` 2/2 | from obra/superpowers again (MIT, still commit 522986d, nothing newer): `references/handed-work.md` (plan shape, plan handed over, review comments). Routing not re-run. See the section at the end |
 
 ---
 
@@ -2436,3 +2437,33 @@ rendering of the pinned box (0.03 to 0.05 % of pixels) made frozen frames differ
 right-edge crop and a pixel-share threshold. With `overflow: hidden` on the root, a script still
 scrolls, so "stop not reached" never fired: the overflow check was added (exit 1 on that page).
 **NOT PROVEN**: no real scroll scene, no phone.
+
+## `netsu-implement` — handed-over work, second read of superpowers — 2026-12-20
+
+Asked by Netsuma: take what is valuable from obra/superpowers. The repo is still at commit 522986d
+(v7.1.0), the one read on 2026-12-13: nothing changed in systematic-debugging, test-driven-development
+or writing-good-tests. Read the rest. Reworded, nothing copied.
+
+| superpowers | Verdict |
+|---|---|
+| systematic-debugging, test-driven-development | already in `references/bugfix.md`, `tests.md` (2026-12-13) |
+| verification-before-completion | covered: report `Proof`, "Reports success because the code looks right", "Takes a subagent's done as proof" |
+| writing-plans | taken: `handed-work.md` §1 (signatures between steps, bodies only where undecided, closing checks, up to three uncovered inputs) |
+| executing-plans | taken in part: `handed-work.md` §2 (read all, run each check, closing checks). Not taken: branch off `main`, commit steps, ledger, final reviewer (`Stop at the working tree`, user's git rules) |
+| receiving-code-review | taken: `handed-work.md` §3 and one anti-pattern. Not taken: the wording police beyond "no thanks" |
+| brainstorming | covered by `grill-me` (user's global skill); its 7.1 "small fix in one message" is how `netsu-implement` already works |
+| subagent-driven-development, dispatching-parallel-agents | not for us: a fresh implementer and reviewer per task is the ceremony the user's rules cut; "do not trust a subagent's done" is already an anti-pattern |
+| requesting-code-review | `netsu-code-review` stays scoped in `BACKLOG.md` |
+| using-git-worktrees, finishing-a-development-branch | not for us: `netsu-implement` stops at the working tree |
+| writing-skills, using-superpowers, diagnosing-superpowers | `SKILL-RULES.md` owns skill writing; the rest is about superpowers itself |
+
+Proposals, not done: rule 4 of `SKILL-RULES.md` could say a description names when to use the skill and
+never summarises its steps (writing-skills: an agent that reads a summary follows it, not the body).
+Our `netsu-implement` description lists situations only, so nothing is broken today.
+
+**Tests**: one Sonnet agent, descriptions not re-routed. It followed `SKILL.md`, loaded `handed-work.md`
+§3 and refused two comments with evidence. It reported three unclear points; one fixed (a deletion
+proposed in place of a build, and a held item, now have a name in the report). Not changed: an unclear
+item holds all edits of the batch, on purpose (items interact). **NOT PROVEN**: `--plan` §1 and a handed
+plan §2 were not run; routing of "apply these review comments" not tested against `fix-pr-comments`.
+

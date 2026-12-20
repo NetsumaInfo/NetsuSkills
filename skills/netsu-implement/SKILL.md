@@ -1,6 +1,6 @@
 ---
 name: netsu-implement
-description: Use when the user asks to implement, build, add, wire up, finish, fix, change or migrate something in the code — a feature, a bug fix, a crash or a failing test to fix, an endpoint, the logic behind a button, a setting, a schema change — or says "one shot this", "just make it work", or hands over a plan, an issue or a task file to execute. Do NOT use for reviewing or debugging without changing code, refactoring that keeps behaviour (netsu-refactor), writing a README (netsu-readme) or an AGENTS.md (netsu-agents-md), auditing docs or memory against the code (netsu-memory-audit), designing, restyling or critiquing an interface or writing its text (netsu-peccable for a browser page or desktop app, netsu-mobile-ui for a phone or tablet app), or for committing, pushing and opening a pull request.
+description: Use when the user asks to implement, build, add, wire up, finish, fix, change or migrate something in the code — a feature, a bug fix, a crash or a failing test to fix, an endpoint, the logic behind a button, a setting, a schema change — or says "one shot this", "just make it work", or hands over a plan, an issue, a task file or review comments to apply. Do NOT use for reviewing or debugging without changing code, refactoring that keeps behaviour (netsu-refactor), writing a README (netsu-readme) or an AGENTS.md (netsu-agents-md), auditing docs or memory against the code (netsu-memory-audit), designing, restyling or critiquing an interface or writing its text (netsu-peccable for a browser page or desktop app, netsu-mobile-ui for a phone or tablet app), or for committing, pushing and opening a pull request.
 argument-hint: "[--plan] <what to implement>"
 ---
 
@@ -18,7 +18,7 @@ not already taken.
 | Call | What happens |
 |---|---|
 | No flag | Research, decide, implement. Ask nothing once the first edit has started — except the two stops under **Questions**; an unavoidable question goes in one message before it |
-| `--plan` | Research, decide, show the decisions and the implementation order — each step with the files it writes and the check that proves it. Write no code. Load `references/code.md` before deciding. Whatever questions are left go in one message, together |
+| `--plan` | Research, decide, show the decisions and the implementation order — each step with the files it writes and the check that proves it. Write no code. Load `references/code.md` and `references/handed-work.md` §1 before deciding. Whatever questions are left go in one message, together |
 
 Do not announce the mode. The user typed the flag or did not.
 
@@ -63,6 +63,8 @@ git status --porcelain=v1 --untracked-files=all
 - The request is a bug, a crash, a failing test or a regression: load `references/bugfix.md` now,
   and reproduce the failure before reading code for a fix. Writing or changing a test: load
   `references/tests.md` before the first test line.
+- The user hands over a plan or a task file to execute, or review comments to apply: load
+  `references/handed-work.md` §2 or §3 now.
 - Name the files you will write. One outside that set is added to the set and named in the report,
   not a reason to stop.
 - The change moves code between modules or touches more than five source files, and the
@@ -152,6 +154,7 @@ In this order:
 ❌ Stacks a second fix on a failed one → ✅ Undo it, next hypothesis, one change at a time.
 ❌ Writes the test after the fix and sees it pass → ✅ Test first, seen red for the bug's reason.
 ❌ Takes a subagent's "done" as proof → ✅ Read its diff and run the check again.
+❌ Applies every review comment as given → ✅ Each one checked against the code first; a wrong one is not applied and the evidence goes in the notes.
 ❌ Reports success because the code looks right → ✅ Success is the behaviour, observed.
 
 **Never reference an identifier you have not opened.** A package, symbol, config key, column,
