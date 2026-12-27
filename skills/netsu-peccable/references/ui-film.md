@@ -107,7 +107,8 @@ however good the camera.
 
 ## 2. The shot list
 
-Copy `assets/SHOTS.md` into the project and fill it before writing code. Its `Banned:` line names
+Load `references/ui-film-render.md`, then copy `assets/SHOTS.md` into the project and fill it before
+writing code. Its `Banned:` line names
 the defaults this film refuses. Every row fills every column; times in the table are the times in
 the code.
 

@@ -78,3 +78,13 @@ an illustration or a celebration.
 A request answered in the user's vague word gets re-opened. A request answered in these terms names
 what changed and what it cost: "the dropdown is origin-aware now, 180 ms, ease-out" is checkable.
 "Smoother" is not.
+
+## Seeing how real apps move
+
+`github.com/21ar/open-ui` (read 2026-12-22) holds recordings of 500+ apps, indexed by gesture and
+effect in `browse/tags.md`. If the request is still vague after the tables above, give links to
+two close clips. Download one only after the user agrees to the file and its size, into a new
+temporary folder, and read it with `explain-ui.md` §6. Never clone the repository: about 5 GB. It
+has no licence and shows other companies' apps: study the behaviour, never copy media, code or
+branding.
+

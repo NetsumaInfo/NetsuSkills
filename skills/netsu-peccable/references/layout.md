@@ -36,7 +36,7 @@ grep -rnE '\b(ml|mr|pl|pr|left|right)-[0-9]|margin-(left|right)|padding-(left|ri
    affects and mirrors what it changes. A control that needs a label to explain it has a weak
    mapping.
 2. **Scale.** A 4/8 scale: 4, 8, 12, 16, 24, 32, 48, 64 (Tailwind v4 `1 2 3 4 6 8 12 16`). No
-   `p-[13px]`.
+   `p-[13px]`. Padding and gaps inside a component, small icon steps included: `spacing.md`.
 3. **Edges.** Elements share alignment edges; every stray edge is a finding. One indent step per
    level.
 4. **Order.** The thing the user came for comes first; DOM order matches visual order (keyboard
@@ -88,7 +88,8 @@ Declare them in `@theme` (`--spacing-control: 2rem;` gives `h-control`). Touch s
 ## 5. Fix
 
 1. Tokens and shared layout components first; then the instances.
-2. One change per finding; no new structure under the name of spacing.
+2. One change per finding; no new structure under the name of spacing (a wrapper that only holds a
+   `gap` is not one).
 3. Everything outside layout goes in the report for its own file.
 
 ## 6. Report and proof

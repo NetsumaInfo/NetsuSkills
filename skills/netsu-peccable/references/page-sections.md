@@ -6,7 +6,8 @@ against a line here is fine when `## Look` or the fact sheet gives the reason.
 
 Source: taste-skill 2.5.1, `references/sections.md`, `sections-library.md`, `layout-v4.md`,
 `photos.md`, `effects-usage.md` (github.com/Leonxlnx/taste-skill, MIT, read 2026-12-10). Ideas
-reworded; its exact pixel grid is left out, `DESIGN.md` owns spacing.
+reworded; its exact pixel grid is left out, `DESIGN.md` owns spacing. The Event, Portfolio,
+Publication and Club rows are from Hallmark (github.com/Nutlope/hallmark, MIT, 2026-11-11), `references/anatomy.md`.
 
 ## 1. Name the kind first
 
@@ -20,6 +21,10 @@ carry. Write it on the first line of the plan.
 | Physical product | Furniture, bike, hardware, food sold online | Photos of the product whole, in use, in detail |
 | Service | Clinic, law firm, agency, trade | Photos of the work, the people, the rooms |
 | Place | Café, bakery, restaurant, guesthouse, shop, gym — anything with a door to walk through | Photos of the place and what it sells; hours and address |
+| Event | Conference, festival, show | Date, place and tickets |
+| Portfolio | A person's or a studio's work | The work itself and a plain contact |
+| Publication | Newsletter, magazine, podcast, release | The latest issue and the archive |
+| Club | Association, class, team, community | A real session: when, where, the first visit |
 
 A maker who opens a shop door is a place. An agency stays a service.
 
@@ -37,6 +42,10 @@ a checklist of questions, not a template to fill:
 | Physical product | The range within the first three sections; 2–3 benefits, each shown in a photo; specs; proof; FAQ (5 questions at most); close |
 | Service | What you do, with prices "from" when stated; the work (3–6 photos); how it goes; the people; booking with the address |
 | Place | Visit (address, hours, directions) as the second screen, never only in the footer; the offer (menu, prices, rooms); the place; orders or booking; footer with address and hours |
+| Event | Programme with times; speakers or line-up; getting there; tickets and prices; FAQ |
+| Portfolio | 3–6 pieces, each with its context and result; who; contact |
+| Publication | Latest issue; what it covers and how often; archive; subscribe |
+| Club | A session, when and where; the first visit; levels and prices; join |
 
 ## 3. Composition: strong advice
 
@@ -84,6 +93,9 @@ a checklist of questions, not a template to fill:
   or a customer, never another business's room or product shown as the client's.
 - A product with no photos: real stand-in photos of the same kind of thing, listed in the report
   for the client to replace. A drawn box or a mood picture (sky, fog, forest) is not a stand-in.
+- Before a capture of a real product is published: no real name, email, token, file path or debug
+  overlay in it.
+- A stand-in photo comes from a source whose licence was read, with its credit kept.
 - Weight and loading: `references/performance.md` §7.
 
 ## 6. Motion and effects by kind
@@ -96,6 +108,7 @@ in `references/landing-build.md`. On a whole page its budget depends on the kind
 | Software, game, technical hardware | One, in the hero or its own section | 1, or 2 on a page of 8+ sections | None by default; one, with a pause control, only when the user asks for it (`references/motion.md` §8) |
 | Physical product, service | None | 1–2, photo- or type-led | None |
 | Place | None; flat colours, no glass, no gradient | 1–2, photo- or type-led | None |
+| Event, portfolio, publication, club | None | 1–2, photo- or type-led | None |
 
 On a whole page, a **moment** is one purposeful motion a section is built around, in its own section, never inside
 a card. Examples that suit every kind: a photo that fades in once (about

@@ -2,7 +2,7 @@
 
 Story: <one sentence: who does what, and what changes>
 Banned: whole UI at ×1 for more than one shot · a crossfade between two screens · a logo fading in on a flat ground · <add>
-Format: <W×H>, <length> s, 60 fps, shown about <display width> px wide · legibility floor <12 × W / display> px in the frame
+Format: <W×H>, <length> s, 30 fps, shown about <display width> px wide · legibility floor <12 × W / display> px in the frame
 Look: from `DESIGN.md` — <colours, font, icon set>
 Sound: <silent | effects | effects + music from …>
 

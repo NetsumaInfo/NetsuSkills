@@ -51,13 +51,13 @@ React and Tailwind; for Adobe CEP or Tauri, check compatibility first.
 
 ## 3. Write the contract before the code
 
-Load `references/states.md`. Fill this in the reply or at the top of the story, then build it:
+Load `references/states.md` and `references/spacing.md`. Fill this in the reply or at the top of the story, then build it:
 
 ```md
 ### <ComponentName>
 Does: <what the user gets, one sentence>
 Props: <name: type = default>, <…>
-Sizes: <sm 32 px, md 36 px, lg 40 px>
+Sizes: <sm 32 px, md 36 px, lg 40 px>; padding and gaps: <from `spacing.md`>
 States: default, hover, focus-visible, active, disabled (reason shown: <…>), loading, error,
         empty (holds data), success (after an action)
 Keys: <Tab reaches it, Enter/Space activates, Escape closes, arrows move>
@@ -154,7 +154,7 @@ When `DESIGN.md` is silent, use these **fallbacks**, and write the value you pic
 | Control radius | 8 to 10 px at most; panels and cards 12 px at most |
 | Shadow | None on inline surfaces; one level on overlays (menu, popover, dialog, toast) |
 | Border | 1 px, a neutral token |
-| Spacing | 4, 8, 12, 16, 24, 32 |
+| Spacing | `references/spacing.md` |
 | Duration | 120 to 200 ms, on color, opacity and transform |
 
 Styling happens inside the wrapper (§2), on the library's own class or slot API. When that API
@@ -270,7 +270,7 @@ alone (React Doctor `design-no-vague-button-label`).
    §8), with the long French label in it (`stress-test.md`), then `scripts/press.mjs` (`press-feel.md` §6).
 2. Keyboard only: reach, activate, open, close. Write where focus went after each step.
 3. Scan the files you touched. Zero `block` findings. The scan is a regex heuristic that misses
-   run-time strings and can flag code: read each finding in context, never auto-fix from it.
+   run-time strings and can flag code: read each finding in context, never auto-fix from it. Then run the margin check of `spacing.md`.
 
 ```bash
 node <skill dir>/scripts/scan.mjs ui src/components/export-button.tsx

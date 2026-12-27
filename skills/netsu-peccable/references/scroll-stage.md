@@ -26,6 +26,10 @@ copy them, never run their asset downloads, never rebuild one "as it is".
   frame where `p` moved less than 0.00005.
 - Read every rect first, then write every style. Write to `element.style`, never to framework
   state, and never put a CSS `transition` on a property the loop writes: it lags behind the scroll.
+- A layer faded to opacity 0 that holds a link or a button gets `inert` while faded: it stays
+  clickable and focusable otherwise. `inert` hides its text too: keep text that must stay readable
+  outside that layer.
+- A frame comes from the scroll position alone: no stored step, no summed wheel delta.
 - Smooth scrolling (Lenis, `lerp` about 0.09) takes over the wheel: a new dependency, only with
   the user's yes, and off under reduced motion. Reduced motion keeps the mapping (the visitor
   drives it) and stops any drift.
@@ -82,3 +86,5 @@ node <skill dir>/scripts/shoot.mjs http://localhost:5173 shots --scroll 0,25,30,
 blocks when the page did not reach a stop, and warns when two neighbouring stops look identical
 (a stage that does not move). Add stops inside each hold. Open the shots in order; then a second
 run with `--reduced` (reduced motion emulated), and the film's frame weight read in DevTools Network.
+Run the stops backwards into a second folder (`shots-back --scroll 100,50,0`) and compare the files
+of the same name. Then reload mid-stage in the browser tool: same position, same frame.

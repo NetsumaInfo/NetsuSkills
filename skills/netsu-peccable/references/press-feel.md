@@ -109,4 +109,5 @@ Tab-focuses each visible control. `shots/press-sheet.png` puts rest, hover, pres
 by side: open it and look at every row. It blocks on a control with no visible keyboard focus and
 warns on no hover, nothing while held, a pressed scale under 0.95, a target under 24 px and
 `transition: all`. It reads end states with transitions turned off, so timing, touch, iOS, sound
-and haptics stay unchecked: write them as `Not verified` unless seen on a device.
+and haptics stay unchecked: write them as `Not verified` unless seen on a device. Text fields,
+selects and plain links are checked for keyboard focus only.

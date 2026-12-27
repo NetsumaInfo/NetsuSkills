@@ -245,6 +245,8 @@ answers.
 ## 8. Accessibility
 
 - Every gesture has a visible control doing the same thing (§1).
+- A slider or picker previews while held and commits on release at any distance; `pointercancel` or
+  Escape restores the start value, unlike §2. Only the committed value is announced; it has step buttons.
 - Touch targets at least 24 × 24 px (SC 2.5.8, AA); 44 × 44 px for a drag handle.
 - A drag handle is a `button` with `aria-label`, not a styled `div`.
 - Reduced motion keeps the gesture — the finger drives it — and drops the decoration: the spring
@@ -252,7 +254,7 @@ answers.
 - A swipe that deletes is destructive and needs the undo of §1. A swipe that only dismisses
   something already seen — a notification, a toast — is not, and needs none.
 - While a sheet is open: focus trapped inside it, Escape closes it, the page behind does not
-  scroll.
+  scroll. With the keyboard open, a sheet keeps the caret and the typed text while dragged and after it settles.
 
 ## 9. Proof
 

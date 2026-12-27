@@ -17,7 +17,7 @@ empty first screen, a getting-started checklist, hints or a tour. It does not te
 Principles from impeccable (`reference/onboard.md`, read 2026-09-17 and 2026-12-14), the
 `onboarding` skill of coreyhaines31/marketingskills (v2.0.8, read 2026-12-14), Apple HIG
 *Onboarding* (read 2026-12-14) and GOV.UK-style plain language (`references/copy-app.md`); the
-numbers in this file (2 to 4 key actions, 3 to 5 tour steps, 3 to 5 s vignettes, one hint per
+numbers in this file (2 to 4 key actions, 3 to 5 tour steps, one hint per
 screen) are house rules unless a source is named next to them.
 
 ## 1. Name the first result and its key actions
@@ -126,7 +126,7 @@ permission requests, downloads) and say so; the time is then `Not verified`.
   good. Never more than one hint or vignette on a screen, the checklist itself
   not counted.
 - **Progress when there are steps.** "Step 2 of 3", with a way back and a way to skip what can
-  be skipped.
+  be skipped. Continue and skip respond before the entrance animation ends.
 - **Returning users** never see first-use content again; a "What's new" goes in release notes
   (`references/copy-pages.md` §5), not in a modal on launch. "Seen" and "dismissed" are stored per
   account and per onboarding version, per device where there is no account: a new version may
@@ -155,26 +155,18 @@ checklist instead of a tour.
 - When the last item is checked, one line names the result and the next useful action; then the
   list goes away.
 
-## 7. Vignettes: show the gesture
+## 7. Show the gesture
 
-A key action that is a gesture (drag a clip to the timeline, trim an edge, pinch to zoom) gets a
-short animated vignette next to its checklist item, empty state or hint. Two ways to build it:
+A key action that is a gesture (drag a clip to the timeline, trim an edge, pinch to zoom) or a
+control nobody finds gets a visual guide next to its checklist item, empty state or hint: a
+vignette, a ghost cursor, a coach mark or a hint dot. Pick the lightest one that teaches it and
+build it by `references/onboarding-guides.md`, which owns their look, timing, loop limits,
+reduced motion and keyboard rules.
 
-| Way | When | Built with |
-|---|---|---|
-| A rendered loop | The screen around the action changes rarely | `references/ui-film.md` §7 (site cards and loops), at the size the vignette is shown, exported as a muted WebM or MP4 |
-| A live demo in the real UI | The screen changes often, or the action is on a real component already on screen | The real component, with a ghost cursor or a pulse acting on it, from `references/motion.md` |
-
-Rules for both:
-
-- One vignette, one action, the one of its step; 3 to 5 s, looping, muted.
+- One guide, one action, the one of its step.
 - It shows the product's real interface, its real words and its real data or sample, never a
   drawing of another app.
-- The step's text stays next to it: the vignette illustrates the sentence, it never replaces it.
-- A pause control, and none of it plays under `prefers-reduced-motion: reduce`: a still frame of
-  the payoff shows instead.
-- A rendered vignette that no longer matches the screen is a P2: re-render it in the change that
-  alters the screen, or use the live way.
+- The step's text stays next to it: the guide illustrates the sentence, it never replaces it.
 
 ## 8. A tour, only when the user asks
 
@@ -189,6 +181,7 @@ starts by itself.
 - Skippable at every step, a step skippable when no later step depends on it.
 - The last step has « Terminer » and a close control. It replays from the Help menu and never
   starts again by itself.
+- Its spotlight, card, focus and keys: `references/onboarding-guides.md` §7.
 
 ## 9. Paid features
 

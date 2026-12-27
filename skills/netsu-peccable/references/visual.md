@@ -108,6 +108,9 @@ shadcn/ui projects keep their variable names; map instead of adding a second set
 | accent, accent-ink | `--primary`, `--primary-foreground` |
 | danger | `--destructive` |
 
+In shadcn, `--accent` is the hover surface and `--muted` a quiet background: the brand colour goes
+in `--primary`, never in `--accent`.
+
 ## 4. Shape: radius and elevation
 
 - One radius scale, two or three values, recorded in `## Look`. Pills only for chips and toggles.
@@ -173,6 +176,7 @@ CEP 11 ships Chromium 88 and CEP 12 Chromium 99 (Adobe CEP-Resources); support p
 | `oklch()`, `color-mix()`, Tailwind v4 | 111 | no. Use hex and plain CSS or Tailwind v3 |
 | `text-wrap: balance` / `pretty` | 114 / 117 | no. Harmless, simply ignored |
 | `:has()`, container queries | 105 | no |
+| `mask-image` without prefix (edge fades) | 120 | no. Write `-webkit-mask-image` too |
 | `prefers-color-scheme`, `prefers-reduced-motion` | 76, 74 | yes |
 
 Tauri renders with the system webview: check against the oldest one you ship.

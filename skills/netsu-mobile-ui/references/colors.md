@@ -95,6 +95,8 @@ a W3C standard, so it is not the pass line here.
 - Not an inversion. Raised surfaces get lighter as they rise; shadows barely show, so elevation
   comes from tone. Accents lose saturation and gain lightness until they pass. Body text is
   off-white, not `#FFF` on black.
+- Every picture, logo and diagram is looked at on the dark ground. One that fails gets its own
+  file or a light plate, never an `invert` filter.
 - One switching mechanism (`data-theme`), with `color-scheme` on the root so native controls
   follow. System preference plus a manual choice, set before first paint:
 

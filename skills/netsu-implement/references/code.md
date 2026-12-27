@@ -107,6 +107,10 @@ another ecosystem has it. Then take the rows the diff actually hits.
 | A dependency version | The call sites that use it | The install succeeding |
 | Deleted code | The build, plus a grep for surviving callers | The suite still passing |
 | Permissions or auth | The **denied** path, not only the allowed one | Signing in successfully |
+| A key or a token | A search of the **built** output for its name and its value's prefix | Its absence from the source file |
+| Outside text given to a model that can act (a page, a file, a tool result) | That text saying "delete this file": the app still asks before acting | A sentence in the prompt telling the model not to |
+| Sync between devices, a live session | The connection cut in the middle of a write, then back; the same operation received twice; both sides end identical | Two windows on the same machine |
+| Saved data, or an app users already installed | A copy of the last published version's data opened by the new code | A fresh install |
 | Anything behind a flag | Both states of the flag | The default state |
 
 Run the touched modules and their direct callers on the final tree. The extra runs the table asks

@@ -71,7 +71,7 @@ line citing `## Look`. Read each finding in context; the scanner is a regex heur
 |---|---|---|---|
 | Inter for everything, above all a centred hero headline | Krebs 2026-04-20; Sonnet 5 docs 2026-09-16 | `default-font` | What do users read here: dense data, long text, a small panel? Which face serves that? |
 | Space Grotesk, Instrument Serif or Geist as the pairing | Krebs 2026-04-20 | `default-font` | Is this pairing tied to the product, or just the current favourite? |
-| One italic serif word inside a sans headline | Krebs 2026-04-20; Anthropic 2026-09-02; React Doctor (`no-italic-serif-display-heading`) | none | Does one word need emphasis? Would order or weight carry it? |
+| One headline word set apart: italic serif, accent colour or highlighter | Krebs 2026-04-20; Anthropic 2026-09-02; React Doctor (`no-italic-serif-display-heading`); Hallmark 2026-11-11 | none | Does one word need emphasis? Would order or weight carry it? |
 | High-contrast serif display on a warm off-white page | Anthropic 2026-09-02 | none | Is this product read like a publication? |
 | Monospace for small data labels, as a "technical" costume | Anthropic 2026-09-02 | none | Is it code, data or a measurement? Otherwise the UI face with tabular numerals |
 | Weights that step by 100 at every level (400, 500, 600, 700) | open-design 2026-12-17 | none | Which two levels must differ? Make the jump visible, and use fewer weights |

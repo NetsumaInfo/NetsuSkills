@@ -27,6 +27,7 @@ Measure first. A fix without a number before and after is a guess.
 | Things jump while loading | CLS; the Layout shifts track | 0.1 or less |
 | Scrolling or an animation stutters | Frames in the Performance panel | No long frames during the interaction |
 | The app is heavy to start | Bundle report of the build tool | The biggest chunks named, with sizes |
+| It gets slower the longer it stays open | §2 step 11. DOM nodes, listeners and heap (Performance monitor) after one round trip of the screen or action, then after three more and 30 s idle; timers and loops read in the code | Growth is a leak; flat counts do not prove there is none |
 
 Web Vitals are measured at the 75th percentile of real page loads (same source); a local run is
 a lead. A desktop app (Tauri, Electron) has no LCP from users: measure the time from launch to the
@@ -81,6 +82,15 @@ Record the conditions: device, throttling, build (production, never dev).
 10. **Third-party scripts.** Analytics, chat, pixels, embeds: loaded after the page
     (`defer`, after `load`, or on first interaction), never blocking the first render; a video
     embed shows a thumbnail until clicked.
+11. **Loops and leftovers**, one cause together. A timer or listener added on each click is created
+    once. Pause every endless CSS animation while off screen, pseudo-elements
+    included. `animation-play-state` does not stop a `requestAnimationFrame`, canvas or WebGL loop:
+    cancel it in code. On unmount: timers, observers, window listeners, Three.js `dispose()`, tweens,
+    and a late async result is ignored.
+12. **A slow WebGL or canvas scene.** Toggle one thing at a time. Faster at a lower pixel ratio:
+    fill rate. With a basic material: the shader. No change and long scripting: JavaScript or DOM
+    work. A gain from hiding groups or particles shows where to look, not the cause: confirm with the
+    draw-call count and a recording.
 
 Stop at the first cause that explains the number. Report the others with their size.
 
@@ -210,6 +220,8 @@ content grows (`references/motion.md` §4, parent custom properties).
 
 ### 6.6 Evidence
 
+- A hidden tab or browser pane stalls `requestAnimationFrame`: never judge motion or count frames
+  there.
 - Every fix names the cause it addresses. "Added `will-change`, seems smoother" is not a
   diagnosis.
 - Never conclude "it's fine" from a fast machine. The bar is a mid-range phone over remote

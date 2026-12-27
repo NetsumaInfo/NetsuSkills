@@ -61,6 +61,7 @@ Rules that hold on every mark:
   today" is.
 - The axis starts at zero on bars. A truncated bar axis is a false claim, `P0` on `SKILL.md`'s
   scale. A line axis may start higher only when the axis is labelled.
+- One y-axis per chart. Two units are two small charts, one above the other.
 - Colour carries one meaning on the screen. `references/colors.md` chooses the hues; this file only
   requires that one hue never means two things.
 - A finding is a row of §6's table whose verdict is `cut` or `promoted`, carried into `SKILL.md`'s

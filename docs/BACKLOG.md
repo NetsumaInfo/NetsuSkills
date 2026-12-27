@@ -344,8 +344,8 @@ including every skill worth keeping, is switched off. Counted again on 2026-09-1
   `scan ui` rule ids are asserted. Its own linter score is circular; the with/without judge is the
   signal.
 - **More render checks for `shoot.mjs`**, from Hallmark's gates 71-75 and 49a: text closer than
-  8 px to a box edge, a button label that wraps, running text under 12 px, text painted under
-  another element, focus ring under 3:1 found by tabbing. And a redesign "wiring inventory":
+  8 px to a box edge, text painted under another element, a focus ring under 3:1 (`press.mjs`
+  only sees that something changes). And a redesign "wiring inventory":
   every link, field, handler and test hook before, none lost after.
 - `design-system` — tokens, scales, themes
 - `debug` — would replace `systematic-debugging`
@@ -361,10 +361,13 @@ carries the run.
 |---|---|---|
 | `netsu-mobile-ui` | `references/performance.md` followed on a slow screen of NetsuRush Mobile, **on hardware, in a release build**. Take one number per row of §1 that applies: `adb shell am start -S -W`, Macrobenchmark `frameOverrunMs` at P95, or the Xcode Organizer panes | No Android or iOS device is attached to the machine the skill was written on. Not one number in the file has been taken; it is correct against the vendors' pages and unproven against a phone |
 | `netsu-implement` | One real feature, several files, from a request to the report. Then the same request again under `--plan` | The merge run was a one-line fix in this repo's own script: it proves the procedure holds, not that the decision blocks are the right size on a real change |
+| `netsu-code-audit` | `release.md` followed on a real release of a Tauri app, an update from the last published version included; then a second full audit with the final text | Only its script was run; the audit of 2026-12-25 came before the last edits |
 | `netsu-agents-md` | An `AGENTS.md` written from scratch for a repository that has none, then a fresh session with `/context` confirming the file loads | The merge run only checked two files that already existed |
 | `netsu-peccable` | `agent-ui.md` followed on a real agent chat or run screen (NetsuGate or an app using it) | Written from affectUI the same day, not tried |
 | `netsu-peccable` | `press-feel.md` and `scripts/press.mjs` on a real app's controls (a `/_states` route, a Motion `whileTap` button, a roving-tabindex toolbar); fast-tap `data-pressed` and the iOS `touchstart` fix on a phone | Tested on two fixture pages only, 2026-12-17 |
 | `netsu-peccable` | `scroll-stage.md` followed on a real scroll scene (a scrubbed film with holds, on a phone), and `shoot.mjs --scroll` on it | Written from Scrolltide's skill; the script tested on three fixture pages only, 2026-12-17 |
+| `netsu-peccable` | `onboarding-guides.md` followed in a real app: a vignette with the ghost cursor on a real gesture, a coach mark and a spotlight tour, walked with the keyboard and a screen reader; the mobile copy of `onboarding.md` not yet given the same guides | Tested on one fixture page only, 2026-12-18 |
+| `netsu-peccable` | `seo.md` and `scripts/seo.mjs` on a real deployed site (Next.js or Astro build), compared with Search Console and the Rich Results Test | Tested on two fixture sites only, 2026-12-18 |
 | `netsu-peccable` | `landing-build.md` and `click-feedback.md` followed on a real landing page and a real list screen, with `shoot.mjs` before and after | Written from sources the same day; `shoot.mjs` ran on test pages only |
 
 What to watch on the `netsu-implement` run, because it is the part most likely to be wrong: how

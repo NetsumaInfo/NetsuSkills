@@ -248,6 +248,8 @@ answers.
 ## 8. Accessibility
 
 - Every gesture has a visible control doing the same thing (§1).
+- A slider or picker previews while held and commits on release at any distance; `pointercancel` or
+  Escape restores the start value, unlike §2. Only the committed value is announced; it has step buttons.
 - Touch targets at least 24 × 24 px (SC 2.5.8, AA); 44 × 44 px for a drag handle.
 - A drag handle is a `button` with `aria-label`, not a styled `div`.
 - Reduced motion keeps the gesture — the finger drives it — and drops the decoration: the spring

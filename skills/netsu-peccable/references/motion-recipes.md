@@ -270,11 +270,11 @@ From anime.js v4 (github.com/juliangarnier/anime, MIT, commit 271ec67, read 2026
 - **Line drawing**: `pathLength="1"` on the path, then animate `stroke-dashoffset` from 1 to 0
   with `stroke-dasharray: 1 1`. Never grow the dash from 0 instead: a zero-length dash with a round
   cap paints a dot (seen in Chrome, 2026-12-17).
-- **Split text**: the animated pieces get `aria-hidden="true"` beside a visually hidden copy of
-  the sentence, or screen readers spell it.
+- **Split text**: pieces get `aria-hidden="true"` beside a visually hidden copy of the sentence, or
+  screen readers spell it. A sentence with a link moves as one block; around `<em>`, never flatten.
 - **Stagger from a total**: when the count varies, derive the step from the total of `motion.md`
-  §7, within its step range, delays shrinking down the group (§14). On a grid, the delay follows
-  the distance from the clicked cell, so the wave spreads in a circle.
+  §7, within its step range, delays shrinking down the group (§14). On a grid, the delay follows the
+  distance from the clicked cell, so the wave spreads in a circle.
 - **A spring in plain CSS**: its position sampled at 100 steps becomes a `linear(…)` easing, the
   settle time its duration (Motion does this on WAAPI). anime.js's own default is 1000 ms: set it.
 

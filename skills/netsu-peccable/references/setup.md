@@ -49,6 +49,10 @@ colours, spacing, radius, durations) and record in `## Look` what is taken, as "
 measured <date>". Never copy its text, images, logos, icons or font files. A page behind a bot
 check: ask the user for a capture, never get around it.
 
+**A real brand the page is for**: colours and logo come from the user's files or the brand's own
+site, never from memory; a font file only from the user or under a licence that covers this page.
+Otherwise ask.
+
 When documents disagree (`PRODUCT.md`, the design file, the code), the newest decision wins.
 List every conflict in the report instead of picking one silently.
 

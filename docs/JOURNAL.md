@@ -2436,3 +2436,165 @@ rendering of the pinned box (0.03 to 0.05 % of pixels) made frozen frames differ
 right-edge crop and a pixel-share threshold. With `overflow: hidden` on the root, a script still
 scrolls, so "stop not reached" never fired: the overflow check was added (exit 1 on that page).
 **NOT PROVEN**: no real scroll scene, no phone.
+
+## 2026-12-18 — Onboarding guides and SEO
+
+**Sources.** Six Sonnet research agents. Onboarding: 11 published skills (`stageshow`,
+`guided-walkthrough`, `canon-onboarding`, `ui-demo`, rampstack, TipKit and others); the source of
+Driver.js 1.14, Shepherd 16, Intro.js 8.7, React Joyride 3.2, Reactour 3.8, Onborda 1.2, NextStep
+2.3; NN/g 2020 and 2023; Chameleon and Userpilot benchmarks (vendor, flagged); WCAG 2.2.2.
+SEO: six published skills (`claude-seo`, marketingskills `seo-audit` and `ai-seo`, Illyism,
+`fire-your-seo-agency`, `geo-seo-claude`); Google Search Central and its changelog; Lighthouse 13
+`core/audits/seo`; seolint, SEOmator, Unlighthouse.
+
+**Onboarding.** New resource `references/onboarding-guides.md`, loaded by `onboarding.md` §7 and
+§8: the lightest guide first (interface, empty state, coach mark, hint dot, vignette, tour on
+request), the vignette card (3 loops then « Revoir », pause, reduced motion), the ghost cursor
+(curved path, travel easing and timing, lands below-right of the label, press and ring, drag that
+carries the item, plays on an `inert` copy), the coach mark (non-modal, no timer), the hint dot
+(24 px target, 3 pulses), the spotlight tour (scrim, hole, morph, focus) and the library defaults
+to override. `onboarding.md` §7 rewritten to point there: its old "live demo in the real UI"
+contradicted "never on the live interface".
+
+**SEO.** New case `references/seo.md` (order of work: indexable, crawlable, understood, fast,
+worth ranking, AI search; myths Google contradicts) and `scripts/seo.mjs` (raw HTML and rendered
+page, crawl 20 pages 3 deep, soft-404 probe, robots.txt parser, sitemap checks, `--staging`).
+Title and description lengths, keyword counts, `h1` counts and `llms.txt` left out as folklore.
+Description: "redesign" dropped, "or SEO" added (1018 characters).
+
+**Execution.** Ghost cursor: the code block of the reference extracted and run on a fixture page.
+First run found a real bug: the dragged clip landed at the target's lower right, then jumped on
+drop; fixed by aiming at the drop slot. Frames at 0.25, 0.5, 0.8 and 1.1 s viewed; 3 loops then
+« Revoir »; under reduced motion 0 loops and « Lire ». `seo.mjs`: a sound fixture site, exit 0
+and no warning; a broken one, exit 1 with the six planted blockers (soft 404, JSON-LD, noindex,
+canonical to home, robots block, empty title) and 19 warnings; `--staging --max 2` moved noindex
+and robots to info. **NOT PROVEN**: no real app, no real site, no screen reader.
+
+## 2026-12-22 — netsu-peccable: spacing inside components
+
+**Sources.** Atlassian, Carbon, Fluent 2, Material 3, Apple HIG and Ant Design spacing or layout
+pages, read 2026-12-22 (links in `references/spacing.md`). They give scales and grouping
+principles; the value of each row is a house value.
+
+**Change.** New resource `references/spacing.md`, loaded by `components.md` and `layout.md`.
+`components.md` is at its 300-line limit, so its edits are in place.
+
+**Critique pass** (Sonnet, fresh context), 8 issues. Closed: field and action gaps read as gaps
+inside a group; padding rule against the wider gap between groups; a layout pass changing density;
+no value per size; margin check run on untouched files; undefined 2/6/10 and optical step; scope
+of the card and popup gaps. **Open, older than this change:** nested radius (`components.md` §5,
+outer = inner + padding) against the 12 px card cap.
+
+**Execution** (Sonnet): a two-card component with arbitrary spacing, `DESIGN.md` comfortable. All
+paddings and gaps landed on the table; before and after rendered in headless Chrome. Gaps the run
+found, closed: no header → body row, margin check blind to plain HTML, wrapper against "no new
+structure" (that last line was edited after the run). Badge → description has no row of its own.
+**NOT PROVEN**: trigger and non-trigger (description untouched, not rerun), no React project,
+compact density.
+
+## 2026-12-22 — netsu-peccable, netsu-mobile-ui: recordings, value gestures
+
+**Source.** `github.com/21ar/open-ui` at 350e862: recordings of 500+ apps with generated guides.
+No licence, third-party apps: nothing copied. Its 9,000 guides hold 17 distinct "implementation
+checks", most already covered here.
+
+**Change, both skills.** `explain-ui.md` reads a screen recording with `ffmpeg` (§6).
+`gestures.md`: slider and picker commit, cancel and steps. `motion-words.md`: points to the
+library. `onboarding.md`: Continue and skip do not wait for the entrance. The ten other skills got
+nothing: no gap found against this source.
+
+**Critique pass** (Sonnet, fresh context), 6 issues, all closed: a resource borrowing an
+explain-only file; value gestures against release and cancel; the recording route missing from
+tiers and answer; burst longer than its tile; clip download without consent; ambiguous sheet rule.
+
+**Execution.** The §6 commands on a generated clip with a known 1.0 to 1.4 s ease-out: the trace
+reads 1.017 to 1.400. A first run hung on ffmpeg's overwrite prompt: fixed with a fresh folder,
+`-nostdin -y`. A Sonnet run on a real 5.55 s recording found: setup running for a read-only
+question, slow motion invisible in the trace, burst too coarse at 60 fps, no tier or template for
+a recording. All closed; commands rerun in both skills after the fixes, exit 0.
+**NOT PROVEN**: trigger and non-trigger (descriptions untouched), no mobile execution run, the
+value-gesture rules on a device.
+
+## 2026-12-22 — netsu-peccable: ideas from MengTo/Skills, and a full-page capture bug
+
+**Source.** `github.com/MengTo/Skills` at e822e1e (MIT, Copyright (c) 2026 Meng To), 310 skills,
+compared by three Sonnet agents (interface; code and workflow; video and media). Reworded, nothing
+copied. Style recipes, game, 3D and illustration skills left out.
+
+**Fix.** `shoot.mjs --full` never scrolled: lazy images and scroll reveals below the first screen
+were blank, with exit 0. It now walks the page first. Seen on a fixture before and after.
+
+**Change.** New resource `references/ui-film-render.md` (same frame every render, sharpness,
+seams, BT.709, two-pass loudness, voiceover, cover). `performance.md`: growth over time, loops and
+leftovers, slow WebGL, hidden pane. `effects.md`, `scroll-stage.md`, `visual.md`,
+`motion-recipes.md`: one point each or two. `SHOTS.md`: 60 fps contradicted `ui-film.md` (30).
+Setup no longer runs before a speed fix, both interface skills.
+
+**Critique pass** (Sonnet, fresh context), 6 issues, all closed: commands that did not chain,
+resource loaded too late, `inert` also hiding text, split text breaking links, performance checks
+claiming too much, backwards scroll shots overwriting the forward ones.
+
+**Execution.** The resource's commands on generated clips: tags read `bt709`, master at -14.0
+LUFS and 48 kHz. The colour flags alone wrote no tag, hence `setparams`. A Sonnet run on a heavy
+page fixed it; measured in Chrome: frames off screen 167/s → 0, intervals and resize listeners
+after 10 clicks 10 → 1. It found setup running for a speed fix and a leak row that missed
+listeners and pointed nowhere: closed, not rerun.
+**NOT PROVEN**: trigger and non-trigger (descriptions untouched), no run on a real project, the
+film, WebGL and scroll-stage rules in a browser.
+
+## 2026-12-22 — netsu-peccable: render checks, from a second pass on Hallmark
+
+**Source.** `github.com/Nutlope/hallmark` at 04977e1 (MIT, Copyright (c) 2026 Hallmark
+contributors), the same commit read on 2026-12-17. That pass sent the render gates to BACKLOG; this
+one writes them. Two Sonnet agents compared. No code copied.
+
+**Change.** `shoot.mjs`: `hidden` defeated by CSS (blocking); contrast as painted, field edges,
+text under 12 px, wrapped button label, content cut off or lost on a phone (warnings); `--dark`;
+`--full` also looks for faded text below the first screen. `press.mjs`: text fields, selects and
+plain links checked for keyboard focus. Rules: four page kinds, captures without personal data,
+licence of stand-ins, brand colours never from memory, no second y-axis, pictures on a dark ground,
+shadcn `--accent`, one headline word set apart. Left out: dealt themes, page shapes, self-score,
+font bans, a fresh-eyes reviewer per page (token cost).
+
+**Execution.** A trap page: before, 0 blocking and 0 warnings; after, all nine defects reported. A
+page of look-alikes (text over a picture or gradient, carousel, marquee, skip link, closed menu,
+scroll reveal): 0 and 0. On developer.mozilla.org the lost-words check counted a folded menu
+(1354 words): menus and side columns are now skipped.
+
+**Critique pass** (Sonnet, fresh context), code and text, all closed: the contrast pass left
+carousels scrolled; an off-screen link stopped `press.mjs`; false 1.00:1 on layers at opacity 0,
+dark canvas and shadow DOM; the tool's own style tripped a strict CSP; custom rings missed and a
+spinner counted as a focus ring; controls over `--max` dropped in silence; false "words lost" on
+scroll reveals. Rerun on the reviewer's pages and the two above: the trap page still reports all
+nine, the look-alikes, developer.mozilla.org and getbootstrap.com's pricing example report nothing.
+**NOT PROVEN**: no run on a project of ours; sticky headers, open dialogs, very long pages; the new
+rules not followed by an agent on a real page; trigger and non-trigger (descriptions untouched).
+
+## 2026-12-25 — netsu-code-audit: new skill; four rows in netsu-implement
+
+**Source.** `github.com/msitarzewski/agency-agents` (MIT, Copyright (c) 2025 AgentLand Contributors),
+287 agents, read on 2026-12-25: descriptions of all but the marketing ones and trade-specific ones,
+rules of 20, four in full. Mostly personas. Three ideas kept, reworded, nothing copied:
+codebase-archaeologist (drift), ai-generated-code-auditor (security), desktop and mobile release
+engineers (release). Checked at the source the same day: v2.tauri.app (updater, CSP,
+capabilities), docs.convex.dev (internal functions), Play Console help and developer.android.com
+(signing, search summaries only). "Agents rewrite more often than they copy": arXiv:2601.21276,
+MSR 2026, abstract only.
+
+**Shape.** Umbrella, 3 entry points, one script, no replacement of an installed skill. Description
+661 characters, past the aim: it names six siblings. Script 448 lines, no dependency, read-only.
+
+**Critique pass** (Sonnet, fresh context): 12 issues in the text, 8 bugs in the script, each with
+its input. All closed, every input rerun. Two more found on a trap project: a key printed inside a
+quoted line, an open Convex function hidden by the next one.
+
+**Trigger / non-trigger** (Haiku, descriptions only, 12 sentences, French and English): PASS, 12/12.
+
+**Execution** (Sonnet, NetsuRush, security and drift): 1 critical and 7 moderate. The critical one,
+the frame-rate one and the refused `openPath` were re-read or re-run by hand and hold. The script
+had not pointed at the critical one: the pass "Data written by someone else" comes from it. Its
+other remarks (order, budget, null CSP, unscoped permission) are closed too.
+
+**NOT PROVEN**: the texts edited after that run were not followed again by an agent; `release.md`
+was never followed, only its script run on NetsuRush; Android facts on a real project; the four
+`netsu-implement` rows.

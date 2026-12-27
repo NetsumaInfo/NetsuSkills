@@ -125,7 +125,7 @@ permission requests, downloads) and say so; the time is then `Not verified`.
   good. Never more than one hint or vignette on a screen, the checklist itself
   not counted.
 - **Progress when there are steps.** "Step 2 of 3", with a way back and a way to skip what can
-  be skipped.
+  be skipped. Continue and skip respond before the entrance animation ends.
 - **Returning users** never see first-use content again; a "What's new" goes in release notes
   (`references/copy-pages.md` §5), not in a modal on launch. "Seen" and "dismissed" are stored per
   account and per onboarding version, per device where there is no account: a new version may

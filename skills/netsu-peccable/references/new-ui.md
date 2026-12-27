@@ -215,9 +215,10 @@ Keyboard pass, on the running screen:
 - [ ] No keyboard trap.
 - [ ] The browser console of the page is empty: an error there is a finding.
 
-A web page: `node <skill dir>/scripts/shoot.mjs <url or file> <scratch>/shots`. Exit 1 lists the
+A web page: `node <skill dir>/scripts/shoot.mjs <url or file> <scratch>/shots --full`. Exit 1 lists the
 blocking items: console errors, failed requests, horizontal overflow, broken images, text left at
-`opacity: 0`, no background at the first paint. Fix every one, then open the three PNGs and fix
+`opacity: 0`, a `hidden` element still shown, no background at the first paint. Fix every one; fix
+each warning or report why it does not apply; then open the three PNGs and fix
 the **two weakest** things you see, each written as a value, never an adjective ("H1 from 40 px to
 `clamp(40px, 6vw, 72px)`", not "bigger heading"). Shoot again. Two rounds at most; what is still
 weak after them goes in the report.

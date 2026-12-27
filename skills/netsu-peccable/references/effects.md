@@ -59,7 +59,8 @@ one. No code before the answer.
   (`references/motion.md` §1).
 - A fallback for browsers without support, and for CEP panels and older webviews
   (`references/visual.md` §6).
-- Check it in the browser tool while building; an ambitious effect rarely works on the first try.
+- Check it in the browser tool while building, in a visible pane (a hidden one stalls
+  `requestAnimationFrame`); an ambitious effect rarely works on the first try.
 
 ## 4. Checks, all required
 
@@ -75,6 +76,9 @@ one. No code before the answer.
   fails; pixel ratio 1.5 at most; noise, particles and ray marching at half resolution and capped
   at 30 fps, which counts as smooth for them; paused off screen and in a hidden tab. A still ground is drawn once and its context
   released (taste-skill 2.5.1, `references/effects-usage.md`, read 2026-12-10).
+- A canvas takes its size from a `ResizeObserver` and builds nothing at 0×0. After a pause the
+  time step is clamped to 1/30 s. `toDataURL` reads a WebGL canvas blank unless it runs in the
+  task that drew it, or the context has `preserveDrawingBuffer`.
 - Text over an effect sits on its calm part at 4.5:1 or more.
 
 ## 5. Record and report

@@ -6,7 +6,7 @@ argument-hint: "<screen, component, flow or text to work on>"
 
 # NetsuMobileUI
 
-An index for phone and tablet interfaces. Load the one file the request asks for and follow its frame: what it changes, what it never touches, when it stops, what it returns. No file loads unless its case is asked — except `references/setup.md`, first whenever no design file exists.
+An index for phone and tablet interfaces. Load the one file the request asks for and follow its frame: what it changes, what it never touches, when it stops, what it returns. No file loads unless its case is asked — except `references/setup.md`, first whenever no design file exists, though never to explain how something was built or to fix speed.
 
 `references/mobile.md` always loads alongside the case, never instead of it: it is the platform layer under every case (viewport, safe areas, keyboard, tap model, scroll, press, haptics, React Native motion). For Kotlin, `references/compose.md` loads too; add `references/compose-no-material.md` when no `androidx.compose.material*` artifact appears in `gradle/libs.versions.toml` or in any `build.gradle(.kts)`, and where the two differ it wins, over `compose.md` and over every Material mention in this skill, the vendor rule below included. Swift has no platform file: load `mobile.md`, review text by hand, and report `Not verified` for anything only a `.swift` reader could check.
 
@@ -64,13 +64,13 @@ Paths under `scripts/` and `assets/` are relative to this skill's directory; com
   strings: before citing a copy scan, compare its string count with a grep of the project's own
   string resources, and where they differ review by hand and mark the scan `Not verified`.
 - `npx expo install`, `npx react-doctor@latest design --verbose` and `./gradlew` download packages:
-  ask first.
+  ask first. A screen recording is read with `ffmpeg` (`explain-ui.md` §6).
 
 ## Rules that hold in every case
 
 **No vendor component reaches a screen.** A library primitive — Material, shadcn, a platform picker — is wrapped once in the project's own component, styled from `DESIGN.md`, and screens import only that wrapper. In a screen this task writes or touches, a direct library import is a `P1` finding; untouched screens are one finding listing the files, never a refactor.
 
-**Read the design file first.** `DESIGN.md`, `VOICE.md` or a style guide the project names; in `PRODUCT.md`, a voice or look decision counts when it states what was chosen and why. No design file: run `references/setup.md` first. Every question, the package downloads of Requirements included, is asked at the start; unanswerable ones go at the end of the report with a recommended answer, and a declined download makes its check `Not verified`.
+**Read the design file first.** `DESIGN.md`, `VOICE.md` or a style guide the project names; in `PRODUCT.md`, a voice or look decision counts when it states what was chosen and why. No design file: run `references/setup.md` first, when the rule at the top calls for it. Every question, the package downloads of Requirements included, is asked at the start; unanswerable ones go at the end of the report with a recommended answer, and a declined download makes its check `Not verified`.
 
 **Words people say out loud, in every language.** The words of `DESIGN.md` (`### Words we use`), one per concept; any other term for that concept is a finding. **No default look** either: every visual choice comes from `DESIGN.md`, from the project's nearest existing token, or from options the user picked — never chosen silently.
 
