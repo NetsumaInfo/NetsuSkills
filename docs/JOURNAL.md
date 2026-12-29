@@ -2599,3 +2599,26 @@ other remarks (order, budget, null CSP, unscoped permission) are closed too.
 **NOT PROVEN**: the texts edited after that run were not followed again by an agent; `release.md`
 was never followed, only its script run on NetsuRush; Android facts on a real project; the four
 `netsu-implement` rows.
+
+## 2026-12-29 — netsu-peccable, netsu-mobile-ui, netsu-readme, netsu-implement: what a rewrite must keep, and sends to another service
+
+**Source.** A writing and publishing kit for X given by the user, no licence for the whole: ideas
+only. Its humanizer comes from `github.com/blader/humanizer` (MIT, Siqi Chen), 5.0.2 read in full.
+Everything reworded, nothing copied, none of its scripts run, no service contacted.
+
+**Change.** `review-copy.md` §8 and `voice.md` §5: a fix changes the wording, never the claim or
+its strength. `voice.md` §3: three structural tells. `states.md`, "Sent to another service":
+accepted is not published, no blind retry after no answer. `bugfix.md` §6: a retry on a call that
+sends or charges needs the same idempotency key, or a lookup.
+
+**Critique pass** (Sonnet, fresh context): 10 issues, all closed. The main ones: "Retry" offered
+after 60 s in `states.md` and in `words-fr.md` contradicted the new rule; a scheduled send counted
+as "not gone out"; no refused state; "every name and link still there" contradicted `voice.md` §1.
+
+**Execution** (same agent, before those fixes): one README paragraph, two French strings and the
+states of a dialog that schedules a post. Limits, "may" and "planned" kept; Check sent nothing.
+Its guesses about Check and slogans are answered in the text since.
+
+**NOT PROVEN**: the text after the fixes was not followed again; no run on a real screen or
+project; the `bugfix.md` line was read, not followed; trigger and non-trigger (descriptions
+untouched).

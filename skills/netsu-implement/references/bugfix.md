@@ -93,4 +93,6 @@ number of runs that proves a race fixed: `references/code.md` §4.
 
 The investigation found the cause outside the code — the network, the machine, a third party.
 Write what was checked and what each check showed. Then the handling (a timeout, a retry, a clear
-error message) is a decision block in the report, never a silent `catch`.
+error message) is a decision block in the report, never a silent `catch`. A retry on a call that
+sends, charges or creates needs an idempotency key the service honours, the same on every attempt,
+or a lookup that shows the first call did nothing: a timeout does not say the work was not done.

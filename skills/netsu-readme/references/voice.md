@@ -130,6 +130,9 @@ The UK government style guide independently bans most of the same list and suppl
 | **Heading pathologies** | Starting at H3 with no H2; a heading containing only other headings; a section with two sentences under its own heading |
 | **"Conclusion" / "In summary"** | A README has no conclusion. Stop when done |
 | **"Future prospects" / "Challenges" closer** | The rigid formula is the tell, not the topic |
+| **Arguing with no one** | "You might think…", "Don't get me wrong", an objection no reader raised. Cut it. A tradeoff the reader really faces stays |
+| **First sentence repeats the heading** | `## Performance` then "Performance matters." Start on the fact |
+| **Prose about the document** | "The table below compares", "This section covers". Say what the table shows |
 | **Small tables where prose would do** | A four-fact table is one sentence |
 | **Spaced em dash — English only** | Not the em dash itself, and **not how many**. A habitual English writer sets it closed: `word—word`; the spaced form `word — word` is the sub-tell that survived. **Never threshold the rate.** Measured human use runs 0.33 to 17.12 per 1,000 words — a 50× spread — so a document-level count carries no information and will flag good prose written by a person who simply likes the dash. Count only the spaced ones, then read them. **Does not apply outside English**: French, Spanish and Russian typography set dashes spaced by rule. Check the document's language first |
 
@@ -165,7 +168,21 @@ No `grep -P` anywhere above, deliberately. Git Bash on Windows ships a grep buil
 and `-P` there fails silently — it returns nothing and the check looks clean. `LC_ALL=C` plus
 `[^ -~]` (any byte outside printable ASCII) is the portable way to catch an emoji.
 
-## 5. Do not over-fire
+## 5. Compare with the original
+
+For a file that already existed, after the last edit. A style pass changes the wording and keeps
+the claims; put a copy saved before the first edit beside the new text and check:
+
+- every command, flag, version, number, unit, name, link and quoted line that §1
+  does not remove is still there, unchanged; name each one removed in the report;
+- every limit survived: "up to", "only on Windows", "experimental", "not tested on";
+- the strength is the same: "may" is not "will", planned is not shipped, "tried" is not "fixed",
+  "correlates with" is not "causes".
+
+A claim the code contradicts is reported to the user. It is not corrected in silence under the name
+of style. A passage that already reads well keeps its words.
+
+## 6. Do not over-fire
 
 These are **not** evidence of anything, and treating them as such produces false accusations:
 perfect grammar; formal register; transition words on their own; "bland" prose; correct
@@ -190,5 +207,6 @@ the lexical and structural checks above, and read for specificity. Never accuse.
 | Three items in every list because three feels complete | The number of items there actually are |
 | A claim the repo does not support, written confidently | A question to the user |
 | Something the user mentioned in chat, written into the file | Only what a file in the repo supports |
+| A limit lost because the sentence flows better without it | §5, line by line |
 | Hedging in the artefact — "this may need verification" | Verify it, or leave it out and ask |
 | Ending on "Conclusion" or an offer to help | Stop |

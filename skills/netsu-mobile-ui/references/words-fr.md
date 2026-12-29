@@ -179,7 +179,7 @@ Pairs worth a lookup: `effectuer` / `faire`, `débuter` / `commencer`, `ultérie
 | `template*` | "modèle" | check |
 | `digital*` | "numérique". "Empreinte digitale" is fine | check |
 | `instance` `instances` | The name users know: "serveur", "espace" | check |
-| `timeout` `time-out` | Say what did not answer and what to do: "Le serveur ne répond pas. Réessayez." | check |
+| `timeout` `time-out` | Say what did not answer and what to do: "Le serveur ne répond pas. Réessayez." (a send or a payment: `states.md`, "Sent to another service") | check |
 
 ## Patterns
 

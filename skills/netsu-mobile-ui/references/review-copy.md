@@ -202,6 +202,13 @@ this file gives them. Both scales put raw internals and false claims at P0.
 
 - Edit the source of truth: the locale file of the source language, then the other locale files.
   A hardcoded string is edited where it is. Do not move it into i18n unless asked.
+- **The fix changes the wording, never the claim.** Names, figures, units, dates, quotes and
+  exceptions stay exactly as they are. So does the strength: "may" stays "may"; a plan does not
+  become a promise (« prévu pour mars » is not « arrive en mars »), an attempt a result, "linked
+  to" a cause; "up to 3 devices" keeps its "up to". Reread old and new side by side for these
+  before writing. A claim that is false gets its own P0 row, never a quiet correction inside a
+  rewording. A slogan that states nothing checkable may go; the cause of a vague error, read in
+  the code, may be added.
 - Never rename or move a key. Adding the `_one` / `_other` (or ICU) forms a plural fix needs is
   fine. Never touch logic, conditions or props: a fix that needs code (a missing error branch, a
   hardcoded conjunction) goes in the report as a code change for the user.
@@ -256,6 +263,7 @@ named in a note. Then show:
 | Renames `errors.generic` while fixing its text | Changes the value, never the key |
 | Rewrites the German file by guessing | Lists it for a translator |
 | Swaps "Une erreur est survenue" for another vague sentence | Reads the code, names what failed |
+| Drops "up to", "if" or "about" because the sentence reads better | Keeps every limit and every degree of certainty |
 | Makes the terms of service sound friendlier | Proposes the change and asks |
 | "The copy now sounds more human" | Counts before and after, and the pairs |
 | A clean scan reported as a clean review | Step 5 anyway: the scan misses run-time strings and vague sentences with no listed word |

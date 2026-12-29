@@ -82,7 +82,8 @@ distracts; use it for 2 to 10 s, and a percent-done bar past 10 s.
   next to the field). A toast when the result is off screen or remote. A toast with Undo when
   the action was destructive and can be reversed.
 - **Optimistic**: show the result at once; if the server refuses, put the old value back where it
-  was, with the reason next to it. Never for a payment, or for a deletion without Undo.
+  was, with the reason next to it. Never for a payment, a deletion without Undo, or anything sent
+  to another service (its own section below).
 - **Say**: the thing and where it went.
 
 | Case | FR | EN |
@@ -186,6 +187,33 @@ camera, notifications, an extension permission).
   warning.
 - **A11y**: `role="progressbar"` with `aria-valuetext="2 rushs sur 5"`. Announce milestones and
   the end in `role="status"`, not every percent.
+
+## Sent to another service
+
+A post, an email, a payment, a store submission: the service accepts the request long before the
+thing is done, and sometimes never answers.
+
+- **Before**: the account it leaves from, where it goes, and for a scheduled send the full date,
+  hour and time zone. Once it has left it cannot be taken back, so it gets a confirmation dialog.
+- **Show** the state the service reports, each with its own word. An accepted request or a job
+  number is "queued", never "published".
+
+| State | FR | EN |
+|---|---|---|
+| Accepted, not done | Programmé pour le 4 mars à 9 h (Paris) | Scheduled for March 4, 9:00 AM (Paris) |
+| Running there | Envoi en cours chez {service} | {service} is sending it |
+| Done | Publié. [Voir la publication] | Published. [View post] |
+| Refused | {service} a refusé l'envoi : {raison}. Rien n'est parti. [Modifier] | {service} rejected it: {reason}. Nothing was sent. [Edit] |
+| No answer | {service} n'a pas répondu. La demande est peut-être passée. [Vérifier] | {service} didn't answer. The request may have gone through. [Check] |
+
+- **Check** sends nothing. It looks in what the service has queued and done: found, show that
+  state; absent, say so and offer to send again; the lookup fails too, open the service.
+- **Never**: after no answer, a retry, automatic or offered, before that lookup shows that the
+  service neither did nor queued it: a second send is a duplicate everyone sees. A link built
+  from an ID instead of the one the service returned.
+- **Several pieces** (a thread, a batch): which went and which did not, as in Partial success.
+- **A11y**: a change of state is announced in `role="status"`; a refusal or no answer in
+  `role="alert"`.
 
 ## Other failures
 
