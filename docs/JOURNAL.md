@@ -2622,3 +2622,28 @@ Its guesses about Check and slogans are answered in the text since.
 **NOT PROVEN**: the text after the fixes was not followed again; no run on a real screen or
 project; the `bugfix.md` line was read, not followed; trigger and non-trigger (descriptions
 untouched).
+
+## 2026-12-29 — netsu-peccable: UI films, from ui-motion 3.0.0
+
+**Source.** `github.com/norwelltw/ui-motion` 3.0.0 (MIT, @norwell_tw), read 2026-12-29; versions 1 and
+2 were already in. Everything reworded, `film-check.mjs` written from scratch, none of its scripts run.
+
+**Change.** Three resources of `ui-film.md`: `ui-film-story.md` (one idea acted out, three stills, the
+thread, opening, end, tempo by account), `ui-film-phone.md`, `ui-film-review.md` (a reader with no
+context). `ui-film-render.md` gains the sound rules. The circle that grows from a click is out.
+`scripts/film-check.mjs` finds odd frames, blinks, a cut end, bare and still stretches. A paragraph
+that stood twice in `SKILL.md` is once. `ui-film.md` is 296 lines, over the 200 aimed at: one
+procedure with its checks, its detail already in six resources.
+
+**Critique pass** (Sonnet, fresh context): 17 issues, 16 closed. The main ones: sheets that stopped
+at 6.4 s, a rotated video refused, fast cuts and fades to black blocked by the script. Left: the two
+resources with numbered steps, since each is pulled in by one step of `ui-film.md`.
+
+**Execution** (Sonnet, the skill alone): a 12 s launch film of a real project, three renders.
+The film **failed §9**: 15 % still, two seconds over half still, and a line over a whole window seen
+small for 3.5 s. It reported 14 unclear places; those that were faults of the text are fixed (where a
+film line and the thread may stand, which text beats which for tempo, stills shares now printed by the script).
+`film-check.mjs` gives the expected answer on fourteen made clips, and the agent's own still numbers on that film.
+
+**NOT PROVEN**: no film was made with the text after the fixes; the phone resource and the sound rules
+were not followed; trigger and non-trigger (description untouched).

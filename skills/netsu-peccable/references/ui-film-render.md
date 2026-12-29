@@ -1,4 +1,4 @@
-# UI film: render, encode, seams
+# UI film: render, encode, seams, sound
 
 A resource. `ui-film.md` §2 loads it before the shot list. Ideas from MengTo/Skills
 (github.com/MengTo/Skills, MIT, e822e1e, read 2026-12-22), reworded; the commands were run here
@@ -34,21 +34,46 @@ ffmpeg -nostdin -y -framerate 30 -i frames/%05d.png -vf "scale=out_color_matrix=
 ffprobe -v error -select_streams v:0 -show_entries stream=color_space,color_primaries,color_transfer -of compact out.mp4
 ```
 
+## Sound
+
+From ui-motion 3.0.0 (MIT), reworded. Three lines in `SHOTS.md` before the first effect:
+
+1. **What is it made of?** Take the sound of what is seen: two or three matters for the whole film
+   (paper, wood, a click). One of each sounds like a sample pack.
+2. **Where are we?** A real place has an air under its shots; no place, the music holds the ground.
+3. **What is the loudest moment?** One, with 0.2-0.4 s of near silence before it. The others at half.
+
+- A film over about 15 s that tells something gets a music bed; a short one gets effects only. Music
+  comes from the user or a licensed source, never generated in code.
+- One sound per cause, its cause on screen: no whoosh on a cut that does not move, no pop on a fade. At
+  most 4 struck sounds in any second, one every 0.8 s on average.
+- A struck sound's attack lands 0-45 ms after its picture, never before; a whoosh is loudest in the
+  middle of its move and lasts as long as it.
+- A sound sits where its cause is on screen, left or right. Things that arrive in a series take notes
+  that climb, in the key of the music.
+- A phone's speaker plays almost nothing under 250 Hz: a big hit needs a body above it.
+- Under a voice: effects halved, the bed about 11 dB below it. Without one: the bed dips about 4 dB
+  under an effect, 7 under the big hit.
+
+These are measured, not heard: say so in the report.
+
 ## Master the sound
 
-Two passes, to the target of `ui-film.md` §8. The first prints the measures; the second takes
+Two passes, to the target of `ui-film.md` §8 (`<target>`: -14 with music or a voice, -16 with effects
+only). The first prints the measures; the second takes
 them. `-ar 48000` is needed: `loudnorm` works at 192 kHz and would keep it. `master.mp4` is then the
 delivered file: run `ui-film.md` §8 and §9 on it.
 
 ```bash
-ffmpeg -nostdin -i out.mp4 -af loudnorm=I=-14:TP=-2:LRA=11:print_format=json -f null -
-ffmpeg -nostdin -y -i out.mp4 -af "loudnorm=I=-14:TP=-2:LRA=11:measured_I=<input_i>:measured_TP=<input_tp>:measured_LRA=<input_lra>:measured_thresh=<input_thresh>:offset=<target_offset>:linear=true" -ar 48000 -c:v copy -c:a aac -b:a 192k -movflags +faststart master.mp4
+ffmpeg -nostdin -i out.mp4 -af loudnorm=I=<target>:TP=-2:LRA=11:print_format=json -f null -
+ffmpeg -nostdin -y -i out.mp4 -af "loudnorm=I=<target>:TP=-2:LRA=11:measured_I=<input_i>:measured_TP=<input_tp>:measured_LRA=<input_lra>:measured_thresh=<input_thresh>:offset=<target_offset>:linear=true" -ar 48000 -c:v copy -c:a aac -b:a 192k -movflags +faststart master.mp4
 ```
 
 ## With a voiceover
 
-The voice is the clock: record or generate it first, then time each scene to its words. A caption
-word lights up to 2 frames early, never late. Music and effects drop under the words.
+The voice is the clock: record or generate it first, then time each scene to its words. The picture of
+a thing leads its word by 0.1-0.2 s; a caption word lights up to 2 frames early, never late. Write 140-160
+words a minute: 15 s hold about 35.
 
 ## A 9:16 cover or title
 

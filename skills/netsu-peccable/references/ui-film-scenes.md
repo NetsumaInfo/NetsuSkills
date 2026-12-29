@@ -3,8 +3,8 @@
 Resource for `references/ui-film.md`, loaded at its §1 when a film opens on a world instead of a
 window: a generated still (a *plate*) the camera moves over, with light and lines drawn on it and
 type set in a space left for it. Done well it reads as a designer's shot; done by default it reads
-as the same neon city every AI film shows. Ideas from @norwell_tw's ui-motion skill, version 2.0
-(read 2026-12-13), reworded; its plate script is not shipped.
+as the same neon city every AI film shows. Ideas from @norwell_tw's ui-motion skill (MIT since 3.0.0,
+read 2026-12-29), reworded; its plate script is not shipped.
 
 ## 1. The look comes from the account
 

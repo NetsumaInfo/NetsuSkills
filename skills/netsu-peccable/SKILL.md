@@ -48,7 +48,7 @@ An index. Load the one file the request asks for and follow its frame: what it c
 A request mixing cases starts with the case whose result the others depend on: a new screen at `new-ui.md`, then `copy-app.md` for its text; an existing screen and its text together at `review-ui.md`, which holds the single report. A phone or tablet app — React Native, Expo, Compose, SwiftUI or UIKit — is `netsu-mobile-ui`, except a film of it, which is `ui-film.md` here. A web page, a PWA, an extension and an Electron or Tauri app stay here, including when seen on a phone (`adapt.md`), and so does Swift on macOS. If no case fits, ask. Resources below are loaded by the case files, never alone:
 
 - `references/words-<lang>.md` (`fr`, `en`, `es`, `de`, `ja`, `zh`), else `references/words-any.md`: lexicon and typography, one file per language you write. `references/states.md`: what each state shows and says. `references/ai-look.md`: the dated list of generic AI visual choices. `references/voice-registers.md`: voice candidates and device budgets for copy. `references/page-sections.md`: a whole page by kind of business. `references/starters.md`: font pairings and palette shapes for directions. `references/icon-placement.md`: which elements get an icon, on which side. `references/conventions.md`: the market's word or glyph for a new name. `references/landing-build.md`: guards, media hero and effect cost for a marketing page. `references/click-feedback.md`: what an action changes after the press. `references/agent-ui.md`: AI chat, tool calls, approvals and agent runs. `references/layout-shift.md`: content that moves when the user did not move it. `references/press-feel.md`: how every control's press is built and timed. `references/scroll-stage.md`: a pinned scene the scroll drives, loaded by `effects.md`. `references/onboarding-guides.md`: vignettes, ghost cursor, coach marks, hint dots, spotlight tours, loaded by `onboarding.md`. `references/spacing.md`: padding and gaps inside a component, loaded by `components.md` and `layout.md`.
-- `references/motion-recipes.md` (per-component recipes) and `references/motion-words.md` (a vague motion request), both loaded by `motion.md`; `references/ui-film-directing.md` (a film over 6 s) and `references/ui-film-scenes.md` (an illustrated scene) and `references/ui-film-render.md` (determinism, sharpness, seams, encode, sound, voiceover, cover), loaded by `ui-film.md`.
+- `references/motion-recipes.md` (per-component recipes) and `references/motion-words.md` (a vague motion request), both loaded by `motion.md`; `references/ui-film-story.md` (the idea, the thread, the opening, the end, the tempo), `references/ui-film-directing.md` (a film over 6 s), `references/ui-film-scenes.md` (an illustrated scene), `references/ui-film-phone.md` (a phone or a real system screen), `references/ui-film-render.md` (determinism, sharpness, seams, encode, sound, voiceover, cover) and `references/ui-film-review.md` (a fresh reader judges the film), all loaded by `ui-film.md`.
 
 ## Requirements
 
@@ -62,6 +62,8 @@ full path from the project root. Commands are POSIX shell (Git Bash on Windows).
   installed; it downloads no browser. Missing, it exits 2: ask before `npm i -D playwright-core`.
   `scripts/press.mjs` (hover, press, focus sheet of every control) and `scripts/seo.mjs` (crawl
   and SEO checks) need the same.
+- `scripts/film-check.mjs` (a rendered film's odd frames, blinks, cut end, bare stretches) needs
+  Node 18 or later, `ffmpeg` and `ffprobe`.
 - `npx react-doctor@latest design --verbose` and `npx playwright` download packages: ask first. A screen recording is read with `ffmpeg` (`explain-ui.md` §6).
 
 ## Rules that hold in every case
@@ -94,5 +96,3 @@ The scale and the cap apply to any case that reports findings; a case that build
 | A phone or tablet app worked on here | `netsu-mobile-ui`, said out loud, nothing built |
 | "Done, looks right" with no render | A capture before and after, or `Not verified` |
 | Fifteen findings because the cap is fifteen | As many as are real |
-
-**No vendor component reaches a screen.** A library primitive — shadcn, Base UI, Material, MUI — is wrapped once in the project's own component, styled from `DESIGN.md`, and screens import only that wrapper. In a screen this task writes or touches, a direct library import is a `P1` finding; untouched screens are one finding listing the files, never a refactor.

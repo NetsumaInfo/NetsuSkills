@@ -25,53 +25,45 @@ film. Its own rules are below.
 | Stops when | The render passes every line of §9 and the payoff frame is clean |
 | Returns | `SHOTS.md`, the render, the §9 measures, the payoff frame and the contact sheet |
 
-Ideas from @norwell_tw's ui-motion skill (version 1 read 2026-12-12, version 2.0 read 2026-12-13;
-numbers measured there frame by frame on agency launch films and hand-tuned site cards), reworded. A reference video the user gives wins
-over these numbers, once measured the same way (§9).
+Ideas from @norwell_tw's ui-motion skill (versions 1 to 3.0.0, the last under MIT, read 2026-12-29;
+numbers measured there frame by frame on agency films), reworded. A reference video the user gives
+wins over these numbers, once measured the same way (§9).
 
-## 1. Size and story, before any code
+## 1. Size and story, before the timeline
 
-1. **Display width.** Site card about 380 px wide, a post on a phone about 390 px, a desktop film
-   about 1280 px. Not stated: 1280 for a 16:9 film, 390 for a 1:1 or 9:16 post, 380 for a card.
+Load `references/ui-film-story.md` first: the idea, the object that threads the film, the opening, the
+end, the account's look and tempo. Then:
+
+1. **Display width.** Site card about 380 px wide, a post on a phone about 390 px, a film
+   on a page or a desktop about 1280 px. Not stated: 1280 for a 16:9 film, 390 for a 1:1 or 9:16 post, 380 for a card.
 2. **Legibility floor.** A word the viewer must read measures at least
    `12 × frame width / display width` px in the rendered frame (font size × camera scale), so it
    shows at 12 px or more where it is watched (1080 card shown at 380 px → 34 px; 1920 film on a
    phone → 59 px). Reach it with camera
    scale, never by shrinking the layout. The payoff screen too: frame the one new slot, not the
    whole week.
-3. **Three story labels per shot, at most**, reach the floor, plus the screen's own title.
-   Everything else is real short text in muted ink: a calendar keeps its day numbers, a table its
+3. **Three story labels per shot, at most**, carry the story: they reach the floor in full ink, with
+   the screen's own title. Everything else is real short text in muted ink, whatever its size: a calendar keeps its day numbers, a table its
    column heads, a form its labels and placeholders. Grey bars stand only for paragraphs, never
    for a field or a list about to fill.
 4. **One action and its payoff per shot**: "picks 10:30 → slot confirmed", not "shows the app".
 5. **The action fills the frame.** The region acted on plus its context spans at least half the
    frame width at every moment. A panel that only waits (skeleton, empty box) stays on screen
    0.5 s at most, and never on frame 0.
-6. **Budget time backwards from the payoff** (the last visible consequence). The final state
+6. **Budget time backwards from the payoff** (the last visible consequence, never the end card). The final state
    stays readable at least 2 s after it; in a film with an end card, the end card is that final
-   state, and a payoff lifted to centre stage holds 0.9-1.2 s before it (`ui-film-directing.md`). In a 6 s film the payoff lands by about 3.8 s: the title
-   gets 1.3 s at most, the form 1.5 s. Cut a beat rather than shorten the payoff.
+   state, and a payoff lifted to centre stage holds 0.9-1.2 s before it (`ui-film-directing.md`). In a
+   6 s film the payoff lands by about 3.8 s: the opening story takes 2 s at most, the action 1.8 s. Cut
+   a beat rather than shorten the payoff.
 
 **The look comes from `DESIGN.md`** and the product's own screens: their colours, font and icons.
-The film never brings its own palette. A film for an account (a brand's site, Instagram, TikTok,
-LinkedIn) also matches that account's recent posts: dark, printed, poster or playful.
+The film never brings its own palette. Its on-screen words follow `VOICE.md` or `DESIGN.md` and
+`references/words-<lang>.md`. Tempo comes from one source, the first that exists: a reference
+the user gave, a film tempo written in `DESIGN.md` (its interface durations are not one), the account's own measured videos, the account table of
+`ui-film-story.md`, then the values of §3 to §6.
 
-**A real system or app screen** (iOS Messages, an incoming call, Control Center, a lock screen, a
-known app) is never drawn from memory. Collect the maker's own images first (newsroom, user
-guide, official video frames) into a folder outside the project, note sizes and glyphs as
-numbers, then compare each built screen with its reference side by side (§9) until no difference
-is left. Status bar and island or notch on every phone screen; system glyphs, never emoji.
-
-**A drawn iPhone** (from Apple's images): screen 776 × 1656 px, so 1 pt = 1.975 px; draw it at that
-size and scale the set, never the reverse. Body 820 × 1700 px, radius 150; screen at (22, 22),
-radius 128; status bar 54 pt, time 17 pt semibold; island at rest 126 × 37 pt, 11 pt from the top;
-home bar 220 × 8 px, 16 px from the bottom. The Dynamic Island opens in iOS order: compact content
-leaves, the black shape grows alone (spring about 0.55 s), expanded content arrives only when the
-shape is nearly open; closing runs the other way; never on the lock screen. A sheet that opens from
-a small element (mini-player → player) starts with that element's exact shape and colour, then
-grows. A finger tap: the finger travels, presses, a ripple leaves. Font: the system stack; never
-bundle SF, never redraw an SF Symbol or an app icon: export the real ones on a Mac and keep them in
-the film's folder, unpublished.
+**A phone, a system screen or a known app**: load `references/ui-film-phone.md` before drawing it.
+Never from memory.
 
 **An illustrated scene** (a world instead of a window: a generated still the camera moves over):
 load `references/ui-film-scenes.md` before making one.
@@ -143,7 +135,12 @@ const toScreen = ([fx, fy], c) => [CX + c.x + c.scale * (fx - CX), CY + c.y + c.
 | Pull back for the payoff | ×1.0-0.97, 0.3-0.6 s `power2.inOut` |
 | Scroll as transition | the page moves up 40-50 % of the frame in 0.45-1 s `expo.out`; at most 1.2 × H in one scroll, farther: cut on its fastest frame |
 
-**Words and the frame edge.** At every camera keyframe, every word sits wholly inside the frame
+**A line and the interface.** A film line lives outside the camera, in a zone planned empty for the whole
+time it is there, moves included: no window, cursor or thread object enters it. The interface fills
+the rest of the frame, at reading size: a line over a whole window seen small is a slide. Two sets in
+one film: one camera wrapper each.
+
+**Words and the frame edge.** At every camera keyframe and halfway through every move, every word sits wholly inside the frame
 with a margin of 4 % of the short side (43 px at 1080), or wholly out, or dimmed under 0.35
 opacity. Check the leftmost and rightmost word of each shot with `toScreen()`. A word too near the
 edge: push **more** until its neighbours leave whole, or dim them. The window's dots, address bar
@@ -224,14 +221,11 @@ screens: for 0.3 s the viewer sees both and reads neither.
 
 ## 8. Sound (films only)
 
-Only when §0 says sound is on: a film over about 15 s that tells something gets a music bed and one effect per visible cause
-(click, notification readable, scene change, number landing); a short film for sound-on gets the
-effects. At most 4 struck sounds in any second. Each attack lands one frame after its picture,
-never before. Music comes from the user or a licensed source, never generated in code. Master the
-final render to −14 LUFS with a true peak at or under −1 dBTP, and check it:
+Only when §0 says sound is on: load `references/ui-film-render.md`, "Sound", before cueing. Then
+master to −14 LUFS (−16 with effects only), true peak at or under −1 dBTP, and check it:
 
 ```bash
-ffmpeg -i out.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E "^ +(I|Peak):"   # I: -17 to -13 LUFS, Peak <= -1 dBFS
+ffmpeg -i out.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E "^ +(I|Peak):"   # within 2 LU of the target, Peak <= -1 dBFS
 ```
 
 ## 9. Render and measure
@@ -242,21 +236,22 @@ a gain few viewers see. 60 only when the user asks, or to copy a 60 fps referenc
 At 30 fps a crash zoom is 3 frames: keep its blur, it carries the speed. Then, on every render:
 
 ```bash
+node <skill>/scripts/film-check.mjs out.mp4                                             # one odd frame, blinks, cut end, bare stretches
 ffmpeg -i out.mp4 -vf "freezedetect=n=0.003:d=0.3" -an -f null - 2>&1 | grep freeze_   # stills of 0.3 s or more
-ffmpeg -i out.mp4 -vf "fps=10,scale=240:-1,tile=8x8" -frames:v 1 sheet.jpg              # 10 frames/s strip
-ffmpeg -i out.mp4 -vf "fps=2,scale=360:-1,tile=5x4" -frames:v 1 phone.jpg               # phone floor
+ffmpeg -y -i out.mp4 -vf "fps=10,scale=240:-1,tile=8x8" sheet-%d.jpg                    # 10 frames/s, 6.4 s a sheet
+ffmpeg -y -i out.mp4 -vf "fps=2,scale=360:-1,tile=5x4" phone-%d.jpg                     # phone floor, 10 s a sheet
 ffmpeg -ss <payoff + 0.5> -i out.mp4 -frames:v 1 payoff.png                             # payoff, full size
 ffmpeg -i out.mp4 -vf "select='gt(scene,0.3)',showinfo" -an -f null - 2>&1 | grep pts_time   # hard cuts
 ```
 
 For a loop, compare the first and last frames: `ffmpeg -i out.mp4 -frames:v 1 first.png`,
 `ffmpeg -sseof -0.05 -i out.mp4 -frames:v 1 -update 1 last.png`, then
-`ffmpeg -i first.png -i last.png -lavfi ssim -f null - 2>&1 | grep -o "All:[0-9.]*"` (≥ 0.98). For a real system
-screen: `ffmpeg -i frame.png -i ref.png -filter_complex "[0]scale=-1:760[a];[1]scale=-1:760[b];[a][b]hstack" cmp.png`.
+`ffmpeg -i first.png -i last.png -lavfi ssim -f null - 2>&1 | grep -o "All:[0-9.]*"` (≥ 0.98).
 
 | Check | Pass |
 |---|---|
-| Still stretches (`freezedetect`) | none over 0.3 s, except one deliberate hold before the payoff of 0.5 s at most; still frames 10 % of the film at most, and no single second over 30 % still |
+| Still stretches (`freezedetect`) | none over 0.3 s, except the holds `SHOTS.md` names, 1 s at most each: one before the payoff, one on the end card; still frames 10 % of the film at most, and no single second over 30 % still (`film-check.mjs` prints both) |
+| `film-check.mjs` | no blocking line; each `look:` line opened at its time. A blink or a hold that is the idea is passed with `--blinks`, `--holds` |
 | Empty frames (sheet) | no frame of bare ground between two scenes, unless it carries a transition or is the one blackout before the payoff |
 | Text in its box (§1b) | on the sheet and the payoff frame: no word out of its box, cut by a container, on two lines in a button or pill, or over another word |
 | Contact sheet | no 1 s stretch where nothing moves; every cut lands on motion; no washed-out or empty frame |
@@ -266,11 +261,11 @@ screen: `ffmpeg -i frame.png -i ref.png -filter_complex "[0]scale=-1:760[a];[1]s
 | Hard cuts | each one lands on motion and has a carrier (`ui-film-directing.md`) |
 | Loop seam (cards) | SSIM ≥ 0.98 |
 | 9:16 film | no word held in the top 200 px or bottom 250 px, where the platform draws its own interface |
-| Sound | §8 loudness; each effect heard |
+| Sound | §8 loudness; each effect starts 0-45 ms after its picture. Reported as measured, not heard |
 
-**Fresh eyes (films).** Give the phone sheet alone to a subagent that has no context and ask what
-the product does, what was clicked and what changed. Any of the three wrong or missing: the story is
-not on screen yet; fix the beat it missed.
+**Fresh eyes (films).** Once every line passes, or on the last render you can afford, load `references/ui-film-review.md`: a reader with no
+context judges the film, and what looks like a bug to them is fixed. A site card gets the short
+form: the phone sheet alone, and three questions: what does it do, what was clicked, what changed.
 
 **Look cheaply**: run the numeric checks first; look only once they pass, at one 2×2 grid of
 frames 800 px wide (`tile=2x2`), not at separate full-size images. Loops of render → check → fix can
@@ -294,6 +289,8 @@ snapshot does not prove the render: look at frames pulled from the delivered fil
 | A payoff screen shown whole | The one thing that changed, at legibility scale |
 | Judged from five snapshots | `freezedetect`, a 10 fps sheet and the payoff frame, on every render |
 | A phone screen drawn from memory, emoji reactions, no status bar | The maker's own images, then side by side until no difference |
+| A circle that grows from the click until it fills the frame | The clicked element's own box stretches, or a cut on the beat (`ui-film-directing.md`) |
+| An icon beside each benefit | The benefit happens on screen |
 | Figures typed by hand that disagree | One data set, every figure derived |
 | Pushing less so words keep their margin | Push more until the neighbours leave whole, or dim them |
 | Indigo, Inter and a glow because the film has no brief | The project's `DESIGN.md` and its real screens |
