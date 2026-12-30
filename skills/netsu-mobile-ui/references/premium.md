@@ -33,7 +33,7 @@ exists — fewer when it does not. A pass over every screen produces a list nobo
 | 1 | After every action, the user knows what just happened | A button does its work with no change on screen | `references/states.md` |
 | 2 | Anything with a cost is undoable, or confirmed first | A send, a delete or a payment with neither. A cost is money spent, data lost, or a message that reaches someone else | `references/states.md` |
 | 3 | The next action is on the screen | The user finishes a step and the screen does not say what follows | `references/onboarding.md` |
-| 4 | State changes move, and the hand feels them | A panel, sheet or page appears with no transition; a commit, a detent or a refusal with no haptic | `references/motion.md`, `references/mobile.md` §17 |
+| 4 | State changes move, and the hand feels them | A panel, sheet or page appears with no transition; a commit, a detent or a refusal with no haptic | `references/motion.md`, `references/mobile.md` §2 |
 | 5 | One icon family, one stroke weight | Two libraries, or mixed line and filled weights in one group | `references/details.md` |
 | 6 | The same thing looks and is called the same everywhere | Two spacings, two button sizes or two words for one concept across screens | `references/extract.md` |
 | 7 | Empty and zero states carry the product's character | The empty state is a generic phrase ("No data", "Nothing here yet") or has no next action | `references/states.md`, `references/copy-app.md` |
@@ -60,7 +60,7 @@ design file is silent; a request to "animate the app" returns the stock set.
 Haptics are the second half of this check, and the one almost always missing. The strength follows
 how often the moment happens: the lightest type where the user taps repeatedly, a stronger one for
 a change of place or a commitment, and nothing at all during continuous movement.
-`references/mobile.md` §17 holds the call for each moment. A haptic is never the only feedback —
+`references/mobile-native.md` §17 holds the call for each moment. A haptic is never the only feedback —
 many users have them off and most Android hardware is coarse — and the verdict on one is
 `Not verified` until it was felt on hardware.
 

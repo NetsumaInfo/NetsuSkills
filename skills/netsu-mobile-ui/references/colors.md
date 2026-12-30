@@ -121,7 +121,7 @@ a W3C standard, so it is not the pass line here.
   translucent surfaces solid with `backdrop-filter: none`. `forced-colors` keeps the system
   colours; the focus outline rule is in `references/components.md` §5.
 - Browser chrome: `theme-color` per colour scheme matches the colour at the very top of the
-  page, not the brand colour; the tags are in `references/mobile.md`.
+  page, not the brand colour; the tags are in `references/mobile-web.md` §10.
 - React Native: `useColorScheme()`. Compose: `isSystemInDarkTheme()`. SwiftUI:
   `@Environment(\.colorScheme)`. Each one re-reads on the system change; none of them is a stored
   setting, so an in-app theme switch is a separate value that overrides it.

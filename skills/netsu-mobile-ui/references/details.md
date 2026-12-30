@@ -80,7 +80,7 @@ Each item that fails is one finding, with every place it occurs.
 ```
 
 Proof: the same capture before and after at one size; the `ui` scan with zero `block` on the
-touched files. For motion changes, the timing snippet of `references/motion.md` §10.
+touched files. For motion changes, the timing snippet of `references/motion.md` §11.
 
 ## Anti-patterns
 

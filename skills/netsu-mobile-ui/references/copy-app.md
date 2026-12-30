@@ -7,6 +7,15 @@ with proof.
 Paths to `scripts/scan.mjs` are relative to this skill's folder. French examples use *vous*. If
 `## Voice` says *tu*, convert every verb, and never mix the two in one product.
 
+## Cases
+
+Check each row against the request and the screen. A row that applies: read its file now, before writing.
+
+| If… | Read |
+|---|---|
+| The string sits in a locale file, holds a count, a number, a date or a size, or is translated; or the app's text lives in Kotlin | `references/copy-app-i18n.md` |
+| The text is an email the product sends | `references/copy-app-email.md` |
+
 ## 1. Load the voice
 
 1. Read `## Voice`, `### Words we use` and `### Examples` in `DESIGN.md` (or `VOICE.md`). No design
@@ -62,7 +71,7 @@ node <skill dir>/scripts/scan.mjs copy src --list
 | Setting | Label: what happens when it is on, never a negative ("Hide…", "Disable…"). Description: the consequence | Ouvrir le dernier projet au démarrage / Sinon, l'app s'ouvre sur la liste des projets. | Open last project on startup / Otherwise the app opens on the project list. |
 | Tooltip | What the label cannot hold: the target, the shortcut, the limit. Never the label again | Scinder à la tête de lecture (S) | Split at playhead (S) |
 | Push notification | What happened, then what to do. Two lines at most. No teaser | Export terminé : Montage_v3.mp4 / Ouvrez le dossier Export pour le récupérer. | Export finished: Edit_v3.mp4 / Open the Export folder to get it. |
-| Transactional email | Template below | | |
+| Transactional email | Its parts are in the file of Cases | | |
 
 Sources for the table: button form from the Québec government design system, *Libellés des
 boutons* (updated 2026-01-15); verb first, sentence case and no period on titles from the
@@ -116,80 +125,17 @@ these; the word-level lists stay in `references/words-<lang>.md`.
 Test: a sentence that would not change what the user does next is deleted. Implementation detail
 (tokens, keychains, folders, model names) goes behind a « Détails » disclosure, or nowhere.
 
-### Transactional email
-
-| Part | Rule | FR | EN |
-|---|---|---|---|
-| Sender | The product's name | Nom de l'app | App name |
-| Subject | What happened, with the object | Votre export « Montage_v3 » est prêt | Your export "Edit_v3" is ready |
-| Preheader | The next fact, not a repeat of the subject | Lien valable jusqu'au 30 septembre | Link works until September 30 |
-| First line | The information itself | Montage_v3.mp4 (2,1 Go) est prêt à télécharger. | Edit_v3.mp4 (2.1 GB) is ready to download. |
-| Action | One button, verb + object | Télécharger le fichier | Download file |
-| Fallback | The same link, written out | https://… | https://… |
-| Why | Why this person gets it, and how to stop | Vous recevez cet e-mail parce que vous avez lancé cet export. Gérer les e-mails | You're getting this because you started this export. Manage emails |
-
-Send a plain-text part that reads the same as the HTML one. No greeting line before the
-information, no "We're excited to…", no second call to action.
-
 ## 4. i18n
 
-**Whole sentences, never fragments.** Translators reorder words; concatenation freezes the
-English order.
-
-```js
-// Before
-t("deleted") + " " + count + " " + t("clips")
-// After
-t("clips.deleted", { count })
-```
-
-**Plurals through the library.** ICU MessageFormat (FormatJS, react-intl, Lingui) or i18next's
-`_one` / `_other` keys. French puts 0 in `one` and English puts it in `other`, so write the zero
-case yourself when it deserves its own sentence (`=0` in ICU, `_zero` in i18next).
-
-```json
-{
-  "clips.deleted": "{count, plural, =0 {Aucun rush supprimé} one {# rush supprimé} other {# rushs supprimés}}"
-}
-```
-
-Browser extensions: `chrome.i18n.getMessage` has substitutions and no plural rules. Store one
-message per form and pick it with `new Intl.PluralRules(locale).select(count)`.
-
-**Numbers, sizes, dates and relative times through `Intl`**, with the UI locale, never by hand:
-
-```js
-new Intl.NumberFormat("fr-FR", { style: "unit", unit: "gigabyte", maximumFractionDigits: 1 }).format(2.1) // "2,1 Go"
-new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(date)                                     // "30 septembre 2026"
-new Intl.RelativeTimeFormat("fr", { numeric: "auto" }).format(-5, "minute")                             // "il y a 5 minutes"
-```
-
-**Keep machine translation off what must not change.** Product names, file names, shortcuts,
-code and user content carry `translate="no"`; page translators such as Google Translate respect it
-(MDN, *translate*, read 2026-09-17).
-
-In a multilingual app, pass the current language (`i18n.language`), never a fixed `"fr-FR"`: a
-fixed locale shows French dates in every language.
-
-French output contains non-breaking spaces (`2,1 Go`, `12 345,5`): never compare it to a
-string typed with an ordinary space in a test.
+**Whole sentences, never fragments**: concatenation freezes the English order. **Plurals, numbers,
+sizes, dates and relative times through the library or `Intl`**, with the UI language, never by hand.
+The how is in the file of Cases.
 
 **Leave room for French.** Localization vendors put French at 15 to 35% longer than English for
 running text, and labels under 10 characters can double or more (LocaleProof, *Text expansion by
 language*, July 2026, which gives 15 to 20% for French and +100 to 200% for short strings). No
 fixed width on buttons, tabs or column headers. Look at the screen in French before calling it
 done.
-
-**Agreement.** « 1 rush supprimé » but « 1 vidéo supprimée »: an object whose gender varies
-needs an ICU `select` or its own key, never a shared participle.
-
-**Translating existing strings.** Load `references/words-<lang>.md` for the target language (or
-`references/words-any.md`). Translate from the source language, never from another translation.
-Write what a native user of that product would read, not a word-for-word copy: the target
-language's address form, button grammar and punctuation. Keep keys, plural branches and
-placeholders, whose names are never translated (`{count}`, not `{contar}`). Add the plural forms
-the target language needs (`Intl.PluralRules(<lang>)`). List the strings a native speaker should
-check before release.
 
 ## 5. Proof
 
@@ -198,26 +144,7 @@ node <skill dir>/scripts/scan.mjs copy <touched files> --address vous
 ```
 
 Locale files carry their language in their path. For strings inline in components, add
-`--lang <code>`, one run per UI language. `--address` applies to French only.
-
-Kotlin and Compose: pass the source folders (`composeApp/src`, plus any shared module that holds
-notification text) and `--source <code>`. A string class without a language suffix
-(`open class SettingsStrings`) is the source; `object SettingsStringsEn : SettingsStrings()` is
-English, keyed by member (`SettingsStrings.reset`), by `when` branch or by map key. A class that
-does not override a member shows the source text: `locale-missing` names those. `Lang.Fr ->`
-branches and `values-fr/strings.xml` are read too. Compare the count the scan reports against a
-grep of those files before citing it at all (`SKILL.md`, Requirements).
-
-Text written as calls is read when the helper names its parameters for languages:
-`fun show(key: String, fr: String, en: String)`, `fun tr(lang: Lang, fr: String, en: String)`,
-`class Name(val fr: String, val en: String)`. Each call is one entry and its languages are
-compared; a map named for a language gives that language's text. To keep text translatable later,
-write it that way: one helper, one parameter per language.
-
-A file whose text is content rather than interface (a liturgy, a book's titles, proper names)
-carries the comment `// scan: content`: typography, placeholders and missing translations are
-still checked, the product lexicon, title case and the address form are not. Write the French
-non-breaking space as an escape in the Kotlin string.
+`--lang <code>`, one run per UI language. `--address` applies to French only. Strings in Kotlin: `copy-app-i18n.md`, before citing the scan.
 
 1. Zero `block` findings. Read each `check` finding in context: the scan is a regex heuristic,
    it misses strings built at run time and can flag code. Never auto-fix from its output.
@@ -232,6 +159,9 @@ non-breaking space as an escape in the Kotlin string.
 
 4. If the app can run, screenshot the changed screen in each language, at the narrowest width
    the product supports. If it cannot run, say which strings were not seen rendered.
+
+**Last check.** End the report with `Cases that applied: <rows>; files read: <names>`, or `none`. A row
+of Cases that applied with its file unread: read it, check the work against it, then finish.
 
 ## Anti-patterns
 
@@ -252,7 +182,5 @@ non-breaking space as an escape in the Kotlin string.
 | « Les projets restent là où tu les enregistres. » | Nothing: a sentence that changes no action is cut |
 | A phase called « Lumen » where every leader says « Étalonnage » | The market's word, from `references/conventions.md` |
 | "clip", "media" and "asset" for the same object | The one word in `### Words we use` |
-| `t("deleted") + n + t("files")` | One key with an ICU plural |
-| `n + " Go"`, `date.toLocaleString()` with no locale | `Intl` with the UI locale |
 | Push: "You won't believe what's new" with an emoji | "Export finished: Edit_v3.mp4" |
 | English first, French added in a later change | Source language first, every locale in the same change |

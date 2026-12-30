@@ -80,7 +80,7 @@ whose fix moves the number. A cause you saw in the code but never measured is re
    thread, so it is "not interrupted by frame drops on the JavaScript thread" — and it defaults to
    **`false`** "for legacy reasons", carrying only non-layout properties, `transform` and `opacity`
    (React Native animations). It is the cheapest fix on this list.
-   `mobile.md` §15 owns off-the-JS-thread work; `compose.md` §1–§2 owns Compose motion.
+   `mobile-native.md` §15 owns off-the-JS-thread work; `compose.md` §1–§2 owns Compose motion.
 6. **Work on the wrong thread.** JSON parsing, a database read, image decoding or a crypto call on
    the main thread (Android, iOS) or the JS thread (React Native). A press answers first, then
    works.
@@ -119,7 +119,7 @@ or a code read — the latter are `Not verified`, naming the device run that is 
 
 | Symptom | Fix |
 |---|---|
-| Animation stutters in React Native | `useNativeDriver: true`, or a Reanimated worklet (`mobile.md` §15) |
+| Animation stutters in React Native | `useNativeDriver: true`, or a Reanimated worklet (`mobile-native.md` §15) |
 | An animation on width, height or position cannot use the native driver | Animate `transform` and `opacity` instead, or move it to the native side |
 | Scrolling a list stutters as it grows | Stable keys and `contentType` (`compose.md` §8); `getItemLayout` in React Native |
 | The list stutters only on the first pass over new rows | The image decode, not the list: thumbnail size and off-thread decoding |

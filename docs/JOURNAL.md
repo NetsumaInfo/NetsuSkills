@@ -2702,3 +2702,16 @@ same set of cases, before → after:
 
 **NOT PROVEN**: the narrower triggers and the fixes were not read again by a fresh reader; plans only,
 nothing was built; trigger and non-trigger (the words of the description did not change).
+
+## 2026-12-30 — netsu-mobile-ui: sub-children
+
+Same work, mapping and critique pass as `netsu-peccable` above. `mobile.md`, read on every pass, goes
+from 16.4 KB to 3.5 KB: a screen in a web view reads `mobile-web.md`, React Native and Expo read
+`mobile-native.md`, Kotlin and Swift neither. It now states what every screen owes: safe areas, keyboard, zoom,
+release to commit, targets, reduced motion, haptics. New too: `components-forms`, `-overlays`, `-structure`,
+`states-jobs`, `-access`, `copy-app-i18n`, `-email`, `gestures-sheet`, `motion-fix`. Press commits on
+`onPress`. The `description` is quoted, as above. The same rules came back in `components.md`,
+`states.md` and `motion.md`.
+
+**NOT PROVEN**: no fresh reader followed this skill, no run on a device; trigger and non-trigger (the words
+of the description did not change).

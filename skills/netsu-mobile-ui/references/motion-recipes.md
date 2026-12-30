@@ -1,6 +1,6 @@
 # Motion recipes: per-component starting points
 
-Load when the request is about one of the components below. Gate, durations, easing, properties
+Sub-child of `references/motion.md`, read when the change animates one of the components below. Gate, durations, easing, properties
 and reduced motion live in `references/motion.md`; tokens are those of `motion.md` §2. Anything a
 finger drives (drag-to-dismiss, hold-to-confirm, swipe) is in `references/gestures.md`. Start from
 the recipe, then adapt: never rebuild from nothing.

@@ -31,9 +31,9 @@ read 2026-09-17).
 |---|---|
 | Small phone → large phone | A primary action that leaves the thumb's reach, text that wrapped at one width and not the other, a sheet whose detent was tuned to one height |
 | Phone → tablet or landscape | Stretched single columns, a bottom sheet where a side panel fits, a tab bar on a 1024 dp width, a dialog pinned to the bottom edge |
-| Android → iOS | The back gesture and the system back button, the navigation pattern users expect, platform pickers and switches, the safe-area insets (`references/mobile.md` §4) |
-| iOS → Android | Coarser haptics and many devices with them off, a slower slowest device, `values-xx/strings.xml` for text, the keyboard's `interactive-widget` behaviour (`references/mobile.md` §2, §5) |
-| Any → a web view inside the app | Viewport, `dvh`, input zoom under 16 px and overscroll (`references/mobile.md` §2 to §8). A full browser page is `netsu-peccable` |
+| Android → iOS | The back gesture and the system back button, the navigation pattern users expect, platform pickers and switches, the safe-area insets (`references/mobile-web.md` §4) |
+| iOS → Android | Coarser haptics and many devices with them off, a slower slowest device, `values-xx/strings.xml` for text, the keyboard's `interactive-widget` behaviour (`references/mobile-web.md` §2, §5) |
+| Any → a web view inside the app | Viewport, `dvh`, input zoom under 16 px and overscroll (`references/mobile-web.md` §2 to §8). A full browser page is `netsu-peccable` |
 
 ## 3. Adapt
 
@@ -50,7 +50,7 @@ read 2026-09-17).
   the main task.
 - **Navigation**: the pattern users expect on that platform (`references/new-ui.md` §5); the
   destinations stay the same.
-- **Input**: the right keyboard for each field (`references/mobile.md` §5), and the keyboard never
+- **Input**: the right keyboard for each field (`references/mobile-web.md` §5), and the keyboard never
   covering the field being typed into at any size.
 - **Text**: the same strings in every context. A shorter label for a small screen is a new
   string, written through `references/copy-app.md` in every language.
