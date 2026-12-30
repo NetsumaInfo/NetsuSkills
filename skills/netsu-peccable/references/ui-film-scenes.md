@@ -1,6 +1,6 @@
 # UI film: illustrated scenes
 
-Resource for `references/ui-film.md`, loaded at its §1 when a film opens on a world instead of a
+Sub-child of `references/ui-film.md`, read at its §1 when a film opens on a world instead of a
 window: a generated still (a *plate*) the camera moves over, with light and lines drawn on it and
 type set in a space left for it. Done well it reads as a designer's shot; done by default it reads
 as the same neon city every AI film shows. Ideas from @norwell_tw's ui-motion skill (MIT since 3.0.0,

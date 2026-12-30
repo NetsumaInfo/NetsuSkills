@@ -3,10 +3,21 @@
 Add, fix or remove movement in an interface. Read the `Motion:` line of `## Look` first
 (`minimal` or `standard`, with its durations). It wins over the defaults below.
 
-Five files carry the rest: `references/click-feedback.md` for what an action changes, `references/motion-recipes.md` for the per-component implementations,
-`references/gestures.md` for anything a finger drives, `netsu-mobile-ui` for phones and
-`references/motion-words.md` when the request names motion vaguely ("make it pop",
-"smoother", "more alive"). Load one only when the request is about it.
+Phones are `netsu-mobile-ui`.
+
+## Cases
+
+Check each row against the request and the screen. A row that applies: read its file now, before writing or judging.
+
+| If… | Read |
+|---|---|
+| The request names motion vaguely ("make it pop", "smoother", "more alive", "like Apple") | `references/motion-words.md` |
+| The task fixes, calms, reviews or removes an animation that already exists | `references/motion-fix.md` |
+| The change animates a button press, a popover, dropdown, menu, select, tooltip, modal, drawer, toast, accordion, tab indicator, icon swap or counter; or `motion` is in `package.json` (its defaults overshoot and run long) | `references/motion-recipes.md` |
+| Two or more elements move in one change, a list arrives, a container resizes between views, or one view replaces another | `references/motion-group.md` |
+| It has a scroll reveal, a clipped reveal, a comparison slider, a crossfade that shows two states, an SVG line that draws itself or animated text pieces | `references/motion-reveal.md` |
+| An action changes an object, a count or moving rows after the press | `references/click-feedback.md` |
+| A finger or pointer drives the motion: drag, swipe, hold | `references/gestures.md` |
 
 ## 1. Does it earn its place
 
@@ -36,18 +47,6 @@ every mount or refresh. A mouse-tracking effect belongs on a landing page, not o
 `## Look` says `minimal`: feedback and state change only.
 
 Every animated change leaves a static cue when it ends: a colour, an icon or a label.
-
-**Reducing instead of deleting**, when the purpose holds but the tier is too frequent:
-
-| Today | Reduced to |
-|---|---|
-| Hover with scale, lift or shadow growth | Colour or opacity only, 150 ms at most, `ease` |
-| Slide or scale entrance on a frequent surface | Opacity only, 150 ms |
-| Over 300 ms on product UI | 200 to 250 ms, same curve |
-| Stagger over 300 ms in total | 30 ms a step, or fade the group as one |
-| Infinite loop on a persistent element | Run once, keep the static end state |
-
-If reducing leaves too little to carry the purpose, delete it.
 
 A moment of delight or an ambitious effect is a request of its own: `references/delight.md`,
 `references/effects.md`. A landing page may have one entrance on the first view, 100 to 500 ms.
@@ -154,7 +153,7 @@ Extend the project's tokens; never add a parallel set. Tailwind v4: `duration-(-
   `--radix-popover-content-transform-origin`). **Modals are exempt** — nothing anchors them, so
   they stay centred.
 - Press build and timing: `press-feel.md`. After the press: `click-feedback.md`. Icon swaps,
-  counters, tab indicators, other recipes: `motion-recipes.md` (all in `references/`).
+  counters, tab indicators, other recipes: the rows of Cases.
 
 ## 6. Reduced motion
 
@@ -240,13 +239,8 @@ dependency for one fade.
 
 ## 10. Order of fixes
 
-Prefer the earliest that solves it: delete it → reduce it → fix the easing → fix the origin and
-the entrance scale → make it interruptible → move it off the main thread → asymmetric timing (slow
-where the user decides, snappy where the system answers) → polish (blur mask, stagger,
-`@starting-style`) → accessibility and cohesion.
-
-Cohesion is last and it is real: a playful product may be slower and softer, a dashboard stays
-crisp, and five near-identical hand-typed curves in one codebase is a consolidation finding.
+An existing animation: delete it, then reduce it, before any other fix. The rest of the order is in
+the file of Cases.
 
 ## 11. Proof
 
@@ -258,7 +252,8 @@ Pick the checks that show the change you made. A duration fix needs the scan and
 - Reduced motion emulated (Rendering, "Emulate CSS media feature prefers-reduced-motion"): the
   same interaction fades, nothing travels.
 - Timing as it runs, pasted in the console right after the interaction. A CSS transition carries
-  its easing in `getTiming()`, a CSS animation in its keyframes (checked in Chromium, 2026-09-17):
+  its easing in `getTiming()`, a CSS animation in its keyframes (checked in Chromium, 2026-09-17).
+  Durations and easings must match the `## Look` values:
 
 ```js
 document.getAnimations().map((a) => ({ what: a.transitionProperty ?? a.animationName, ms: a.effect.getTiming().duration, easing: a.effect.getTiming().easing, keyframes: a.effect.getKeyframes().map((k) => k.easing).join(",") }))
@@ -274,6 +269,9 @@ document.getAnimations().map((a) => ({ what: a.transitionProperty ?? a.animation
   a device and did not get one is reported `Not verified`.
 - Feel that code cannot settle — a crossfade, a spring's bounce, opacity against height in an
   entering list — is named as such: play it at 2 to 5× duration, then look again the next day.
+
+**Last check.** End the report with `Cases that applied: <rows>; files read: <names>`, or `none`. A row
+of Cases that applied with its file unread: read it, check the work against it, then finish.
 
 ## Anti-patterns
 

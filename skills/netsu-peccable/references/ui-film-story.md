@@ -1,6 +1,6 @@
 # UI film: the idea and what carries it
 
-Resource for `references/ui-film.md`, loaded at its §1 for every film, before the shot list; a site
+Sub-child of `references/ui-film.md`, read at its §1 for every film, before the shot list; a site
 card needs only the first bullet of "One idea", its last two, and "Look like the account". Ideas from
 @norwell_tw's ui-motion 3.0.0 (MIT, read 2026-12-29), reworded; its figures were measured by its author on 353 agency films,
 starting values and not laws.

@@ -5,11 +5,7 @@ animated card for a website, a looping product visual. Built in HTML and rendere
 (HyperFrames, Remotion, Motion Canvas or any HTML-to-video tool). Load this when the user asks for one, or says
 such an animation looks flat, static, small, generic or AI-made. The tool's own API is in its own
 agent skills (`npx skills add remotion-dev/skills`, `npx skills add heygen-com/hyperframes`,
-checked 2026-12-16); this file covers the direction. A short loop made in one page (a logo
-animation, a square social clip) can be encoded to MP4 in the browser with Mediabunny
-(`Vanilagy/mediabunny`, MPL-2.0: using it is free, changes to its own files must be published;
-read 2026-12-17), or to a GIF with gifenc (`mattdesl/gifenc`, MIT), then measured with §9 like
-any render.
+checked 2026-12-16); this file covers the direction.
 
 This is a film of the interface, not the interface: `references/motion.md` rules for product
 screens (frequency tiers, no idle motion, data that never moves for style) do not apply inside the
@@ -31,7 +27,7 @@ wins over these numbers, once measured the same way (§9).
 
 ## 1. Size and story, before the timeline
 
-Load `references/ui-film-story.md` first: the idea, the object that threads the film, the opening, the
+Before anything else, for every film or card, load `references/ui-film-story.md`: the idea, the object that threads the film, the opening, the
 end, the account's look and tempo. Then:
 
 1. **Display width.** Site card about 380 px wide, a post on a phone about 390 px, a film
@@ -64,6 +60,8 @@ the user gave, a film tempo written in `DESIGN.md` (its interface durations are 
 
 **A phone, a system screen or a known app**: load `references/ui-film-phone.md` before drawing it.
 Never from memory.
+
+**A card for a site, or any loop**: read `references/ui-film-loop.md` before the shot list.
 
 **An illustrated scene** (a world instead of a window: a generated still the camera moves over):
 load `references/ui-film-scenes.md` before making one.
@@ -209,15 +207,7 @@ screens: for 0.3 s the viewer sees both and reads neither.
 
 ## 7. Site cards and loops
 
-- **Composition**: a ground from the project's palette; the browser window large and cropped,
-  bleeding off one or two edges, so only the acting region is in frame. Window dots and the
-  product's real domain centred in the bar. The ground stays visible on at least two edges in
-  every shot, at least 6 % of the frame at the tightest push: lay the content out compactly
-  (within about 85 % of the frame) instead of pushing harder.
-- **One story per card**: 4-6 s, one action, one payoff.
-- **Loop**: the last frame equals the first. Hide the reset inside a motion: the camera returns
-  to the opening framing while changed parts fade back over 0.3-0.4 s. Never a cut to the start.
-- A site card plays muted: no sound.
+The composition, the loop and its seam check are in `ui-film-loop.md` (§1).
 
 ## 8. Sound (films only)
 
@@ -244,10 +234,6 @@ ffmpeg -ss <payoff + 0.5> -i out.mp4 -frames:v 1 payoff.png                     
 ffmpeg -i out.mp4 -vf "select='gt(scene,0.3)',showinfo" -an -f null - 2>&1 | grep pts_time   # hard cuts
 ```
 
-For a loop, compare the first and last frames: `ffmpeg -i out.mp4 -frames:v 1 first.png`,
-`ffmpeg -sseof -0.05 -i out.mp4 -frames:v 1 -update 1 last.png`, then
-`ffmpeg -i first.png -i last.png -lavfi ssim -f null - 2>&1 | grep -o "All:[0-9.]*"` (≥ 0.98).
-
 | Check | Pass |
 |---|---|
 | Still stretches (`freezedetect`) | none over 0.3 s, except the holds `SHOTS.md` names, 1 s at most each: one before the payoff, one on the end card; still frames 10 % of the film at most, and no single second over 30 % still (`film-check.mjs` prints both) |
@@ -258,8 +244,8 @@ For a loop, compare the first and last frames: `ffmpeg -i out.mp4 -frames:v 1 fi
 | Phone sheet at 360 px | the 1-3 story labels readable in every cell where the camera is not mid-move |
 | Payoff frame | the notification, the cursor (40 px clear in a 1080 frame) and the frame edge cover no word; same check on each screen's first frame |
 | Words at the frame edge | none cut or inside the 4 % margin at any keyframe (§3) |
+| Loop seam, when it loops | SSIM of `ui-film-loop.md` §3 at 0.98 or more |
 | Hard cuts | each one lands on motion and has a carrier (`ui-film-directing.md`) |
-| Loop seam (cards) | SSIM ≥ 0.98 |
 | 9:16 film | no word held in the top 200 px or bottom 250 px, where the platform draws its own interface |
 | Sound | §8 loudness; each effect starts 0-45 ms after its picture. Reported as measured, not heard |
 
@@ -273,6 +259,11 @@ run in a subagent that returns only the failing rows and the grid path.
 
 Any failure: change the layout or the camera, render again, measure again. A preview or a
 snapshot does not prove the render: look at frames pulled from the delivered file.
+
+**Last check.** End the report with `Cases that applied: <…>; files read: <names>`: a film (story,
+review), over 6 s (directing), a card or a loop (loop), a phone or a system screen (phone), an
+illustrated scene (scenes), every render (render). One that applied unread: read it, check the film
+against it, then finish.
 
 ## Anti-patterns
 

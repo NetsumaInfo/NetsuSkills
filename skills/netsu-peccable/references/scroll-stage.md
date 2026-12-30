@@ -38,7 +38,7 @@ skill shared as a zip with no licence (read 2026-12-27), reworded: never copy it
   the user's yes, and off under reduced motion. Reduced motion keeps the mapping (the visitor
   drives it) and stops any motion the scroll does not drive.
 - Where only opacity and transform move and no faded layer holds a link or a button, CSS
-  `animation-timeline: view()` does it without a loop (`motion-recipes.md` §11).
+  `animation-timeline: view()` does it without a loop (`motion-reveal.md` §1).
 
 ## 3. A film scrubbed by the scroll
 
@@ -84,7 +84,7 @@ Scrub a sequence of frames on a `<canvas>`, never `video.currentTime`: seeking a
 
 ## 5. A path that draws itself
 
-- One path per leg, each drawn in its own window of `p` (line drawing: `motion-recipes.md` §16).
+- One path per leg, each drawn in its own window of `p` (line drawing: `motion-reveal.md` §4).
 - A marker riding the path sits at `getPointAtLength(getTotalLength() * k)`, `k` the leg's eased
   progress; a number beside it uses the same `k`, so they never disagree.
 - The caption changes only when the step changes, in an `aria-live="polite"` region; a running

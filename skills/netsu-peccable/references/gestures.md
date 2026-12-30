@@ -7,6 +7,14 @@ gesture in a React Native, Expo, Compose, SwiftUI or UIKit app has different API
 feel budget, and belongs to `netsu-mobile-ui` — stop and say so rather than translating the code
 below.
 
+## Cases
+
+Check each row against the request and the screen. A row that applies: read its file now, before writing or judging.
+
+| If… | Read |
+|---|---|
+| The element stops at snap points (a sheet with detents, a carousel), or can be dragged past an edge it returns from | `references/gestures-sheet.md` |
+
 ## 1. Does the gesture earn its place
 
 A gesture is a second way to do something, never the only way. Every swipe, drag and hold has a
@@ -133,9 +141,6 @@ Measured thresholds, read from source 2026-11-01:
 Reverse or commit is decided by the **sign of the velocity**, not by where the element sits. A
 sheet dragged up but released downwards closes.
 
-A sheet with snap points ignores velocity for skipping: a fast flick must not pass a point the
-user aimed at (`vaul` disables velocity swiping when snap points are set).
-
 ## 4. Settle with a spring, and hand the velocity over
 
 Release is the one place in this skill where a spring earns its place: it starts from the value and
@@ -183,33 +188,10 @@ el.animate([{ transform: `translateX(${current}px)` }, { transform: `translateX(
 - Reading the live value from a CSS transform means `new DOMMatrix(getComputedStyle(el).transform)`
   and its `.m41` (X) or `.m42` (Y). Read it on press, before removing the transition.
 
-**Momentum projection**, for snap points: snap to the point nearest where the throw would *end*,
-not where the finger left.
-
-```js
-// decelerationRate 0.998 reads like native scrolling, 0.99 snappier
-const project = (v /* px/s */, rate = 0.998) => (v / 1000) * rate / (1 - rate);
-const target = nearestSnapPoint(currentPosition + project(releaseVelocity));
-```
-
 ## 5. Resistance past the edge
 
-Past a natural boundary the element keeps moving, less and less. A hard stop reads as a bug; real
-things slow before they stop. Never `return` on the over-drag — an element frozen mid-gesture is
-the exact failure this prevents.
-
-Both functions below take the **overshoot as a positive magnitude**, not the raw position: at an
-input of 0 the Vaul formula returns about −16, so it is applied past the edge and clamped, never
-across the whole drag.
-
-```js
-// vaul/src/helpers.ts:90, read 2026-11-01. Applied as Math.min(dampen(overshoot) * -1, 0)
-const dampen = (v) => 8 * (Math.log(v + 1) - 2);
-
-// iOS-style rubber band, when the boundary has a known size
-const rubberband = (overshoot, dimension, c = 0.55) =>
-  (overshoot * dimension * c) / (dimension + c * Math.abs(overshoot));
-```
+Past a natural boundary the element keeps moving, less and less. A hard stop reads as a bug. Never
+`return` on the over-drag. The formulas are in the file of Cases.
 
 ## 6. Exit the way it entered
 
@@ -273,6 +255,9 @@ answers.
 
 Anything checked only in emulation is reported `Not verified`, naming the device check it needs.
 
+**Last check.** End the report with `Cases that applied: <rows>; files read: <names>`, or `none`. A row
+of Cases that applied with its file unread: read it, check the work against it, then finish.
+
 ## Anti-patterns
 
 | ❌ Default behaviour | ✅ What we want |
@@ -284,8 +269,6 @@ Anything checked only in emulation is reported `Not verified`, naming the device
 | `--swipe-amount` on the parent | `transform` on the element |
 | Release animates from the target value | Animate from the live on-screen value |
 | Release ignores the finger's velocity | Hand the velocity to the spring |
-| Snap to the nearest point to the release | Snap to the projected endpoint |
-| Hard stop at the boundary | Damping, movement that never reaches zero |
 | Input locked until the settle finishes | Interruptible at every frame |
 | Swipe is the only way to dismiss | A visible button does the same thing |
 | Destructive swipe with no undo | 5 s undo, or a confirm |

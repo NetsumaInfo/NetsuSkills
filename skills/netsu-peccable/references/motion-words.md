@@ -1,20 +1,20 @@
 # Motion words
 
-What the user asked for, in the terms the other motion files use. Load it when a request names
-motion vaguely ("make it pop", "smoother", "more alive", "like Apple") or when a report has to name
-what it changed. Not a glossary to recite: each entry ends in a decision or a file.
+Sub-child of `references/motion.md`, read when a request names
+motion vaguely ("make it pop", "smoother", "more alive", "like Apple"). Its terms also name a change in
+a report. What the user asked for, in the terms the other motion files use. Not a glossary to recite: each entry ends in a decision or a file.
 
 ## Say this instead
 
 | They said | They mean | Go to |
 |---|---|---|
 | "Make it pop" | An entrance with scale, or a press that answers | `motion.md` §5, `motion-recipes.md` |
-| "Smoother" | Interruptible, or composited — two different fixes | `motion.md` §9, `performance.md` §6 |
+| "Smoother" | Interruptible, or composited — two different fixes | `motion.md` §9, `performance-frames.md` |
 | "Snappier" | Shorter duration, stronger ease-out | `motion.md` §2, §3 |
 | "More alive" | A spring, and only after a gesture | `gestures.md` §4 |
 | "Fluid", "buttery" | The release carries the finger's velocity | `gestures.md` §4 |
 | "Like Apple" | Origin-aware, interruptible, continuous, no decoration | `motion.md` §1, §5 |
-| "Janky", "laggy" | Dropped frames: diagnose before touching anything | `performance.md` §6 |
+| "Janky", "laggy" | Dropped frames: diagnose before touching anything | `performance-frames.md` |
 | "Too much" | The frequency tier is wrong | `motion.md` §1 |
 
 ## The terms that settle a decision
@@ -87,4 +87,3 @@ two close clips. Download one only after the user agrees to the file and its siz
 temporary folder, and read it with `explain-ui.md` §6. Never clone the repository: about 5 GB. It
 has no licence and shows other companies' apps: study the behaviour, never copy media, code or
 branding.
-

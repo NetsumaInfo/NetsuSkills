@@ -1,6 +1,6 @@
 # Motion recipes: per-component starting points
 
-Load when the request is about one of the components below. Gate, durations, easing, properties
+Sub-child of `references/motion.md`, read when the change animates one of the components below. Gate, durations, easing, properties
 and reduced motion live in `references/motion.md`; tokens are those of `motion.md` §2. Anything a
 finger drives (drag-to-dismiss, hold-to-confirm, swipe) is in `references/gestures.md`. Start from
 the recipe, then adapt: never rebuild from nothing.
@@ -158,7 +158,7 @@ Colour transitions timed one by one across a tab list never land. Clip instead.
 ```
 
 - Both icons stay mounted; one is visible. If the overlap reads as two objects, add
-  `filter: blur(2px)` to the hidden state (§13).
+  `filter: blur(2px)` to the hidden state, never 20 px or more (`motion-reveal.md` §3).
 - Copy-to-check settles back after 1.5 to 2 s with the same swap, and the label changes with it.
 
 ## 10. Numbers and counters
@@ -176,85 +176,7 @@ Colour transitions timed one by one across a tab list never land. Clip instead.
 
 - A stepper pressed many times a second: swap the text, nothing else.
 
-## 11. Scroll reveal (marketing only)
-
-Content is in the markup and visible with no script. The effect is CSS-only and an enhancement.
-
-```css
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
-    @keyframes reveal { from { opacity: 0; transform: translateY(1.5rem); } }
-  }
-}
-```
-
-- No `opacity: 0` in the base rule, no observer, no `.visible` class: a fast scroller, a printed
-  page and JS-off all see the content.
-- One hero entrance and one or two moments, never every section, never on the product's own
-  screens (`motion.md` §1).
-- `animation-timeline` is Baseline 2026 (October 2026, MDN, read 2026-12-16); the `@supports`
-  gate stays for older engines and webviews, which show everything at rest.
-
-## 12. Clip-path toolkit
-
-`clip-path: inset(top right bottom left)` animates on the compositor and needs no wrapper.
-
-- **Reveal.** Hide with `inset(0 0 100% 0)`, show with `inset(0)`. The edge with the inset is the
-  edge the content grows from. Images and text blocks.
-- **Comparison slider.** Two images stacked; the top one is clipped at the handle:
-
-```css
-.compare .after { clip-path: inset(0 0 0 var(--split)); }  /* --split set on this element */
-```
-
-  The handle is a `button` or `input[type=range]`, operable by keyboard. No transition while it is
-  dragged (`gestures.md` §2).
-- **Seamless tab colour.** §8. **Hold fill.** `gestures.md` §7.
-- `--ease-in-out` for a reveal that crosses the element, `--ease-out` for one that answers a press.
-
-## 13. Masking a crossfade with blur
-
-Last resort, when two overlapping states read as two objects and no tuning of duration or easing
-fixes it.
-
-```css
-.swap { transition: filter var(--dur-state) var(--ease-out), opacity var(--dur-state) var(--ease-out); }
-.swap[data-transitioning] { filter: blur(2px); opacity: 0.7; }
-```
-
-- Under 20 px, in practice 2 to 4 px. Heavy blur is expensive, worst in Safari.
-- A feel call code cannot settle: play it at 2 to 5× duration before calling it fixed.
-
-## 14. Choreography: several things moving at once
-
-From Emil Kowalski, github.com/emilkowalski/skills (MIT), 2f93ed7, read 2026-12-17, `choreograph`. Durations and stagger limits stay in `references/motion.md` §2 and §7.
-
-- **Cast first**: one lead (moves first and furthest), support (less), decoration (fades only),
-  static (everything else). Two leads is a hierarchy problem motion cannot fix. Most groups shrink
-  here: a panel slides in and its items are simply there.
-- **One entrance per container**: never the panel's entrance and a stagger of its children.
-- **Together by default.** Sequence only when order carries meaning (reading order, cause then
-  effect) or when both at once would look broken (two dense views in a box changing width and
-  height); then the second starts just before the first ends.
-- **Never a uniform stagger**: delays that shrink down the group, the lead travelling furthest.
-- **A leaving element leaves the layout at once** (Motion `mode="popLayout"`, or
-  `position: absolute`), so its siblings close the gap while it fades. Swapping two views in one
-  container is a crossfade the same way, never `mode="wait"`.
-- **One timing family per component**: a drawer that opens in 500 ms does not resize in 200 ms.
-- **Duration follows the distance**: `clamp(0.15s, Δheight / 500, 0.27s)` for a container
-  resizing between views.
-- **Direction**: forward enters from the right, back from the left; with Motion, pass the
-  direction as `custom` to `AnimatePresence` and to the child, or the exit uses the old one.
-- **Exits** run all at once, shorter, and leave the way they came. Never reverse-stagger.
-- **Linked values**: a backdrop's opacity derived from the drag progress of its sheet
-  (`useTransform`), never a second animation.
-
-## 15. Library defaults to override
+## 11. Library defaults to override
 
 Motion (MIT, motion-dom commit 95c12c6, 2026-12-15) ships defaults that break `motion.md`:
 
@@ -264,17 +186,10 @@ Motion (MIT, motion-dom commit 95c12c6, 2026-12-15) ships defaults that break `m
 | `layout` with no `transition`: 450 ms | Over the 300 ms product cap | `transition={{ layout: { duration: 0.22 } }}` |
 | `MotionConfig` `reducedMotion: "never"` | Nothing reduced | `<MotionConfig reducedMotion="user">` at the root |
 
-## 16. SVG strokes, split text, staggers
+## 12. A spring in plain CSS
 
 From anime.js v4 (github.com/juliangarnier/anime, MIT, commit 271ec67, read 2026-12-17).
-- **Line drawing**: `pathLength="1"` on the path, then animate `stroke-dashoffset` from 1 to 0
-  with `stroke-dasharray: 1 1`. Never grow the dash from 0 instead: a zero-length dash with a round
-  cap paints a dot (seen in Chrome, 2026-12-17).
-- **Split text**: pieces get `aria-hidden="true"` beside a visually hidden copy of the sentence, or
-  screen readers spell it. A sentence with a link moves as one block; around `<em>`, never flatten.
-- **Stagger from a total**: when the count varies, derive the step from the total of `motion.md`
-  §7, within its step range, delays shrinking down the group (§14). On a grid, the delay follows the
-  distance from the clicked cell, so the wave spreads in a circle.
+
 - **A spring in plain CSS**: its position sampled at 100 steps becomes a `linear(…)` easing, the
   settle time its duration (Motion does this on WAAPI). anime.js's own default is 1000 ms: set it.
 
@@ -295,6 +210,3 @@ From anime.js v4 (github.com/juliangarnier/anime, MIT, commit 271ec67, read 2026
 | Icon swap that resizes the button | Fixed-size box, both icons mounted |
 | Counter that counts up on every mount | Text swap; animate only a user-driven change |
 | Digits that shift the layout | `tabular-nums` |
-| Section at `opacity: 0` until an observer fires | Content visible at rest, CSS scroll timeline as enhancement |
-| Scroll reveal on product screens | Marketing only, never on a daily surface |
-| `blur(12px)` on a crossfade | 2 to 4 px, under 20 |

@@ -20,6 +20,16 @@ Principles from impeccable (`reference/onboard.md`, read 2026-09-17 and 2026-12-
 numbers in this file (2 to 4 key actions, 3 to 5 tour steps, one hint per
 screen) are house rules unless a source is named next to them.
 
+## Cases
+
+Check each row against the request and the screen. A row that applies: read its file now, before writing or judging.
+
+| If… | Read |
+|---|---|
+| A key action is a gesture or a control nobody finds, so the path needs a vignette, a coach mark or a hint dot (§7) | `references/onboarding-guides.md` |
+| That vignette is played live in the interface, with a fake pointer that acts | `references/onboarding-cursor.md` |
+| The user asks for a tour (§8). Its card is a coach mark: read `onboarding-guides.md` too | `references/onboarding-tour.md` |
+
 ## 1. Name the first result and its key actions
 
 One sentence: what a new user does first that shows the product working ("the first rushes
@@ -160,8 +170,8 @@ checklist instead of a tour.
 A key action that is a gesture (drag a clip to the timeline, trim an edge, pinch to zoom) or a
 control nobody finds gets a visual guide next to its checklist item, empty state or hint: a
 vignette, a ghost cursor, a coach mark or a hint dot. Pick the lightest one that teaches it and
-build it by `references/onboarding-guides.md`, which owns their look, timing, loop limits,
-reduced motion and keyboard rules.
+build it by the files of Cases, which own their look, timing, loop limits,
+reduced motion and keyboard rules. A fake pointer acts on an inert copy, never on the live interface.
 
 - One guide, one action, the one of its step.
 - It shows the product's real interface, its real words and its real data or sample, never a
@@ -170,18 +180,8 @@ reduced motion and keyboard rules.
 
 ## 8. A tour, only when the user asks
 
-A tour starts from a button the user presses (« Visite guidée » in the Help menu, or a link in
-the checklist), never on its own at launch: evidence first, then a tour (marketingskills, *Tooltips and guided
-tours*). An offer to start one shown at launch (« Visiter » / « Plus tard ») counts as a tour that
-starts by itself.
-
-- 3 to 5 steps, each one a key action of §1 the user performs; the step advances when the product
-  detects the action, not on « Suivant ».
-- The product stays usable behind it: no full-screen overlay that blocks clicks.
-- Skippable at every step, a step skippable when no later step depends on it.
-- The last step has « Terminer » and a close control. It replays from the Help menu and never
-  starts again by itself.
-- Its spotlight, card, focus and keys: `references/onboarding-guides.md` §7.
+A tour starts from a button the user presses, never on its own at launch. An offer to start one shown
+at launch counts as a tour that starts by itself. How it runs is in the file of Cases.
 
 ## 9. Paid features
 
@@ -234,6 +234,9 @@ Proof: the path walked once from a fresh state (a new profile, cleared storage),
 capture of each screen and of each vignette's payoff frame, and for every question asked, the
 later screen that uses the answer; or "code-only" and the branches read.
 
+**Last check.** End the report with `Cases that applied: <rows>; files read: <names>`, or `none`. A row
+of Cases that applied with its file unread: read it, check the work against it, then finish.
+
 ## Anti-patterns
 
 | ❌ Default behaviour | ✅ What we want |
@@ -242,8 +245,6 @@ later screen that uses the answer; or "code-only" and the branches read.
 | "Installed: whisper.cpp" next to "No transcription model" | « Transcription : téléchargement, 40 % » |
 | A carousel of features before the first screen | Questions the product uses, or nothing |
 | A tour that opens at launch and shows panels | A checklist of key actions, checked when done |
-| A tour step that says "This is the timeline" [Next] | "Drag the clip onto the timeline", advancing when it is dropped |
-| A last tour step with only « Précédent » | « Terminer », and a replay in the Help menu |
 | A vignette of a drawn, generic app | The real screen, one action, 3 to 5 s, paused under reduced motion |
 | A Pro upsell modal at first launch | A badge, and the offer on click, after the first result |
 | Analytics added to measure the funnel | The events proposed in the report, added once the user agrees |

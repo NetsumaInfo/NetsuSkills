@@ -2647,3 +2647,58 @@ film line and the thread may stand, which text beats which for tempo, stills sha
 
 **NOT PROVEN**: no film was made with the text after the fixes; the phone resource and the sound rules
 were not followed; trigger and non-trigger (description untouched).
+
+## 2026-12-30 — netsu-peccable: sub-children
+
+**Source.** Netsuma: useful rules were squeezed or cut to fit the size limits. A child may now have
+its own children (rule 1). Version 0.24.4 is set here; the commits of the same day keep it.
+
+**Change.** Fifteen new files, one case each, read on a trigger of the `Cases` table of its child:
+`components-forms`, `-overlays`, `-structure`; `states-jobs`, `-access`; `copy-app-i18n`, `-email`;
+`gestures-sheet`; `motion-fix`, `-group`, `-reveal`; `onboarding-cursor`, `-tour`; `ui-film-loop`;
+`performance-frames`. `motion-recipes`, `motion-words`, `onboarding-guides` and the `ui-film-*` files
+are now declared sub-children. `SKILL.md` says when a cited file is a load. Its `description` is quoted: a
+`: ` in it was invalid YAML, and `npx skills add` skipped this skill without a word.
+
+**Left whole.** `stress-test.md` (its values serve every pass), `words-*` (a language is read whole),
+`motion.md`, `ui-film.md`, `components.md`, `gestures.md`, `onboarding.md`, `states.md` past the 200 aimed at: what is
+left is what every pass needs.
+
+**Rules found again** in the history of these files, cut at the 300-line limit: the 320 and 480 px fixture
+width and the icon row (one library, one stroke width) of components; the ladder of restyling, from the
+library's defaults to headless; menu group labels in sentence case; `legend` in a `fieldset`; why the
+native `<select>`; the rows "card inside a card" and "modal for a task that could stay inline"; an empty
+state that never flashes while loading, keeps the footprint and shows its next action; durations that
+match `## Look`. Not put back: exits with an accelerating curve and hovers under 100 ms, replaced since by
+measured rules; what another file already says.
+
+**Mapping, by script** (this skill, `netsu-mobile-ui` and `netsu-type-design` together): 5,071 sentences
+and table rows before. 4,927 are found word for word, 83 with only a file name or section number changed, 61
+reworded: headings, "load X" lines replaced by `Cases`, and the fixes below. Read one by one, none lost.
+
+**Critique pass** (Sonnet, fresh context, the three skills): 32 issues. Closed, those a split file made worse, and plain errors:
+"only when the frame names it" when most files have no frame; px per ms given to a formula in px per s;
+snap points said two ways; a drawer shortened by the reduce table; the inert copy of a ghost cursor said
+only in the sub-child; two formulas of another file, now in place; press committed on `onPressOut`;
+dropped frames sent to the wrong section; "trace" that read as copying outlines; Kotlin and web views.
+Left, older than this change: an Undo of 5 s against a toast that stays; a drag past the threshold
+released backwards; tab indicators against "tab switches never animate"; a container's height that
+animates; `background-color` in two cost tiers; the setup exception for one word, said only in `SKILL.md`; the order of steps 1 to 4 for Arabic; long code blocks inline.
+
+**Execution** (two Sonnet readers with no idea of the trial, one on the old text, one on the new, six
+requests). Both reach the blocking rules: no blind retry to LinkedIn, focus on Cancel, input kept, a
+control beside each gesture, content visible with no script, contrast computed. The reader of the new
+text opened `states-access.md` and `motion-words.md` for nothing: both triggers are narrower since. Bytes, for the
+same set of cases, before → after:
+
+| Request | Files | Bytes |
+|---|---|---|
+| Confirm a deletion | 8 → 9 | 106,177 → 97,240 |
+| A table that stutters | 2 → 3 | 27,265 → 27,965 |
+| A side panel with a form and a toast | 8 → 10 | 106,177 → 98,793 |
+| Reveals, staggered offers, a sheet with two stops | 4 → 7 | 58,742 → 60,651 |
+| Dark mode contrast (no sub-child) | 3 → 3 | 30,065 → 29,719 |
+| A Retry button on a late post (trap) | 8 → 10 | 106,177 → 100,926 |
+
+**NOT PROVEN**: the narrower triggers and the fixes were not read again by a fresh reader; plans only,
+nothing was built; trigger and non-trigger (the words of the description did not change).

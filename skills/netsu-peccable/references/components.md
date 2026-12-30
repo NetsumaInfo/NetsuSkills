@@ -3,6 +3,16 @@
 Build a component, repair one, or change how one looks. The order is fixed: contract, semantics,
 style, text, proof. Script paths are relative to this skill's directory.
 
+## Cases
+
+Check each row against the request and the screen. A row that applies: read its file now, before writing or judging.
+
+| If… | Read |
+|---|---|
+| The change has a text field, a form, a select or a combobox | `references/components-forms.md` |
+| It has a dialog, a confirmation, a toast, a menu, a dropdown or a tooltip | `references/components-overlays.md` |
+| It has a table, a list, a card, tabs, a sidebar or a navigation bar | `references/components-structure.md` |
+
 ## 1. Read the design file
 
 Read `## Components` and `## Look` in `DESIGN.md`. No design file: run `references/setup.md`
@@ -72,6 +82,7 @@ Out of scope: <what it does not do>
 | Many | 1,000 rows, 50 options | Virtualized or paginated, the total shown, search above ~10 options |
 | Large numbers | `1234567.89` through `Intl.NumberFormat` | `tabular-nums`, no clipping, locale separators |
 | Unbreakable | A 60-character path, `Donaudampfschifffahrtsgesellschaft` | Wraps or truncates with the full value reachable; `min-w-0` on the flex child |
+| Width | The component in 320 px and 480 px boxes on the states page | Nothing overflows its box |
 | Scripts | An emoji, an Arabic name in a French sentence, Vietnamese or Thai marks | No clipped marks; user text in `<bdi>` or `dir="auto"` |
 
 ## 4. Semantics and keyboard
@@ -154,12 +165,15 @@ When `DESIGN.md` is silent, use these **fallbacks**, and write the value you pic
 | Control radius | 8 to 10 px at most; panels and cards 12 px at most |
 | Shadow | None on inline surfaces; one level on overlays (menu, popover, dialog, toast) |
 | Border | 1 px, a neutral token |
+| Icons | 16 to 20 px, one library, one stroke width |
 | Spacing | `references/spacing.md` |
 | Duration | 120 to 200 ms, on color, opacity and transform |
 
 Styling happens inside the wrapper (§2), on the library's own class or slot API. When that API
-cannot reach the change and more than a few `!important` would be needed, go headless instead:
-your own markup on the library's positioning, stacking and gesture handling.
+cannot reach the change, climb only as far as needed: the library's defaults, then an inline
+`style`, then classes on its parts, whose cascade needs `!important`. More than a few
+`!important`: go headless instead, your own markup on the library's positioning, stacking and
+gesture handling, wrapped in your own abstraction.
 
 ## 6. Text
 
@@ -168,6 +182,18 @@ A button is a verb and an object ("Exporter la timeline"), never "OK", "Valider"
 alone (React Doctor `design-no-vague-button-label`).
 
 ## 7. Per-component checklists
+
+The button is here; the others are in the files of Cases. These hold for every component, whether or
+not its file was read:
+
+- A field has a visible label. Its error is linked by `aria-describedby`, with `aria-invalid="true"`.
+  Never clear input on error, never block paste.
+- A destructive confirm names the action and the object, and focus starts on Cancel. Closing with
+  unsaved changes asks first, or keeps the draft. Switching tabs keeps what the user typed.
+- A toast never takes focus. An action or an error in one does not vanish on a timer.
+- A tooltip is never the only place for an action or a required fact.
+- Selected, current and error states show by more than color. Row actions are reachable by keyboard.
+- Content that does not fit scrolls visibly or wraps, never a silent clip.
 
 ### Button
 - One primary per region. Destructive has its own variant, never the primary color.
@@ -178,96 +204,12 @@ alone (React Doctor `design-no-vague-button-label`).
 - A focused button that turns `disabled` loses focus to `body` (HTML focus fixup rule). When
   keyboard focus must stay through the wait, use `aria-disabled` and ignore the click.
 
-### Text field and form
-- A visible `<label htmlFor>`. The placeholder is an example, never the label.
-- Validate on blur. Once a field shows an error, re-validate on change so it clears as it is fixed.
-- On submit: focus the first invalid field. Several errors: a summary at the top linking to each.
-- The error sits under its field, linked by `aria-describedby`, with `aria-invalid="true"`.
-- Right `type`, `inputMode` and `autoComplete`. Never block paste. Never clear input on error.
-  iOS Safari zooms into a focused input under 16 px: mobile inputs use 16 px text.
-  A growing textarea: `field-sizing: content`, `min-height`, `max-height` (Baseline June 2026).
-- Required or optional in words; radios and checkboxes in a `fieldset`; a show button on password;
-  read-only stays focusable and copyable, unlike disabled.
-
-### Select and combobox
-- 2 to 7 options: radio or toggle group. More: select. Search: combobox. Native `<select>` unless custom rendering is needed; `appearance: base-select` only as an enhancement (Limited, MDN 2026-08-13).
-- Combobox focus stays in the input, `aria-activedescendant` on the active option. No match shows
-  a message, not an empty popover. The chosen value stays readable when truncated.
-
-### Dialog and confirm
-- A modal only when the task needs protected focus. Otherwise inline, a popover or a sheet.
-- Native `<dialog>` with `showModal()` makes the page behind it inert, but Tab can still leave for
-  the browser's toolbar (Chrome, 2026-09-16): wrap focus yourself, as the library dialogs do.
-- A title linked by `aria-labelledby`, hidden visually if needed (shadcn: `DialogTitle`, `sr-only`).
-- Destructive confirm: the title names action and object ("Supprimer 3 rushs ?"), the button
-  repeats the verb ("Supprimer"), and focus starts on Cancel. Template in `references/states.md`.
-- Reversible action: an Undo toast instead of a confirm.
-- Closing with unsaved changes asks first, or keeps the draft.
-
-### Toast
-- For the outcome of the user's own action. An error that needs a fix stays inline, near its source.
-- Never takes focus; `aria-live="polite"`. An action or an error does not vanish on a timer; the
-  action also exists elsewhere. No toast for what the screen shows, none over the primary action
-  or mobile nav.
-- One region, mounted once at the document root — never per page or conditional (a second one
-  duplicates every toast) — and outside any dialog or portal, since an ancestor with `transform`,
-  `filter` or `overflow` makes a stacking context that clips or buries it.
-- Fire from the handler or callback, never an effect (StrictMode's dev double-invoke gives two);
-  from a server action, return the result and let the client fire it.
-- Update in place through a stable id (loading becomes success or error on that id), never stack.
-  A promise-bound toast needs a promise that settles. Handle both close signals, dismiss and
-  timeout; an action button closes the toast unless its handler prevents it.
-- Show about three, queue the rest. Edge offset 32 px desktop, 16 px under 600 px, plus safe-area
-  insets. Name the region and give it a shortcut that focuses it. Semantic colours are often
-  opt-in: check success and error are not grey, and wire the theme to the app's theme provider.
-
-### Table and list
-- Real `<table>` for tabular data. Numbers right-aligned in `tabular-nums`, text left-aligned.
-- Skeleton rows keep the final column widths, so nothing jumps when data arrives.
-- 1,000 rows: virtualize or paginate, and show the total. Long tables keep a sticky header.
-- Row actions reachable by keyboard. Empty, filtered-empty and error are three different states
-  (`references/states.md`), the empty one with the content's footprint.
-- Mobile: priority columns or stacked rows, or a visible horizontal scroll. Never a silent clip.
-
-### Card
-- Only for a standalone, repeated item (a project, a file). Not the default wrapper for a section.
-- No card inside a card; separate with spacing or a divider (React Doctor `no-nested-card-surface`).
-- No shell with a title and nothing else (`no-empty-card-shell`), no grid of identical
-  icon-title-text cards (`no-uniform-feature-card-grid`).
-- One elevation: a border or a shadow. A 1 px border under a wide soft shadow is the ghost card.
-- Whole card clickable: one real link stretched with `after:absolute after:inset-0`; inner
-  buttons sit above it with `relative z-10`.
-
-### Tabs
-- Tabs switch views of one object. Moving between pages is navigation: links.
-- `tablist` / `tab` / `tabpanel` with `aria-selected`. Selected shows by more than color.
-- Labels of one or two words; long French labels scroll, never truncate silently.
-- Switching tabs keeps what the user typed in a panel.
-
-### Menu and dropdown
-- A menu holds actions. Picking a value is a select; a list of pages is navigation.
-- Trigger carries `aria-haspopup` and `aria-expanded`. Typeahead jumps to an item.
-- Destructive item last, after a separator, in the danger token.
-- Portal-rendered, and flips at the viewport edge.
-
-### Sidebar and navigation
-- The current page has `aria-current="page"` and a marker beyond color.
-- Collapsed to icons: each item keeps its accessible name and gets a tooltip.
-- Mobile: a drawer, or a bottom bar of 5 items at most, each with a label.
-- Hover never changes its width; the content does not reflow. Provide a skip link to `<main>`.
-
-### Tooltip
-- Extra information only. Never the only place for an action or a required fact.
-- Opens on hover and on focus, closes on Escape, stays open while hovered (WCAG 2.2 SC 1.4.13,
-  read 2026-09-16). Touch has no hover: put the fact in the UI instead.
-- Never repeats the visible label. Never sits on a disabled button (no events). Delays: `press-feel.md` §5.
-
 ## 8. Proof
 
 1. Render every state from the contract on one page: a fixture page, a story, or a temporary route
    such as `/_states/<component>`, deleted afterwards unless the user keeps it. Capture it at
    375 px and at desktop width — emulate the width, never resize the window (`references/new-ui.md`
-   §8), with the long French label in it (`stress-test.md`), then `scripts/press.mjs` (`press-feel.md` §6).
+   §8), with the long French label in it (full method: `stress-test.md`), then `scripts/press.mjs` (`press-feel.md` §6).
 2. Keyboard only: reach, activate, open, close. Write where focus went after each step.
 3. Scan the files you touched. Zero `block` findings. The scan is a regex heuristic that misses
    run-time strings and can flag code: read each finding in context, never auto-fix from it. Then run the margin check of `spacing.md`.
@@ -279,6 +221,9 @@ npx react-doctor@latest design --verbose   # optional; downloads the package, as
 ```
 
 When `AGENTS.md` forbids running the app, skip steps 1 and 2 and list the states not observed.
+
+**Last check.** End the report with `Cases that applied: <rows>; files read: <names>`, or `none`. A row
+of Cases that applied with its file unread: read it, check the work against it, then finish.
 
 ## Anti-patterns
 
@@ -295,6 +240,5 @@ When `AGENTS.md` forbids running the app, skip steps 1 and 2 and list the states
 | A wrapper that re-exports the library component unchanged | Tokens, words and variant names of the project, inside it |
 | shadcn files left as generated | Restyled from `DESIGN.md` before anything uses them |
 | Hand-built toast, `<div>` dropdown with manual focus, number animated by re-rendering text, 1,000-row `.map`, three-deep className ternaries | `sonner`, `base-ui`, `NumberFlow`, `Virtuoso`, `clsx`/`cva`, after the precedence rule |
-| A toast region per page, or fired from an effect | One at the root; fire from the handler |
 | `!important` on a dozen library classes | Go headless behind your own abstraction |
 | "Done, looks good" with no render | Screenshots of each state, or a list of what was not observed |

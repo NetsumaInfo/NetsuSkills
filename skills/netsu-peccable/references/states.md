@@ -7,6 +7,25 @@ French examples use *vous*; follow `## Voice`. Nouns come from `### Words we use
 Every component that holds data or runs an action gets each state that can happen to it. A state
 the design forgot ships as a blank area or a frozen button.
 
+## Cases
+
+Check each row against the request and the screen. A row that applies: read its file now, before writing or judging.
+
+| If… | Read |
+|---|---|
+| An action runs over 10 s, acts on several items at once, or is finished by another service (a post, an email, a payment, a store submission) | `references/states-jobs.md` |
+| The app works offline, syncs or shows cached data ("updated 5 min ago"), a session can expire or an account, a role, the OS or the browser can refuse the action, or someone else can edit the same thing | `references/states-access.md` |
+
+These hold in every state, whether or not the files above were read:
+
+- What the user typed survives an error, a dropped network and an expired session.
+- An edit conflict shows both versions; the user picks. Never overwrite silently.
+- Never "complete" when a part failed. Cached data is never presented as live.
+- Sent to another service: an accepted request is "queued", never "published". After no answer, never
+  a retry, automatic or offered, before a lookup shows that the service neither did nor queued it.
+- A refused access says who or what refuses, and the way out, in text.
+- A running job is not lost when the window closes without a warning.
+
 ## Empty
 
 Show the reason and the next action, in the place the content would be. Each kind has its own
@@ -20,6 +39,9 @@ message:
 | No permission | Seule l'équipe Montage voit ce dossier. [Demander l'accès] | Only the Editing team can see this folder. [Request access] |
 | Failed to load | Impossible de charger les rushs. Vérifiez la connexion, puis réessayez. [Réessayer] | Couldn't load clips. Check your connection, then try again. [Try again] |
 
+- **Show**: the next action as a button, or when data will appear if the user can do nothing. Loading
+  shows first: an empty state never flashes while data loads. Same footprint as the content, no
+  illustration pushing the action below the fold.
 - **Never**: one generic message for all five; the first-use screen while a filter is on;
   « Rien à voir ici ! »; an illustration with no action; an empty table with only its headers.
 - **A11y**: the message is real text, not text inside an image. After a search, announce the
@@ -37,7 +59,7 @@ distracts; use it for 2 to 10 s, and a percent-done bar past 10 s.
 | Under 0.1 s | Nothing |
 | 0.1 to 1 s | Nothing for the first 300 ms, then the loading state. Once shown, keep it at least 500 ms so it does not flicker. Both numbers are project defaults, not measured limits |
 | 1 to 10 s | Content: a skeleton with the final layout's size, fading in over 300 ms; its sheen sweeps every 1.6 s with a rest, none under reduced motion. Action: a spinner inside the button, which keeps its width and its label; under reduced motion it turns 3× slower, never stops (affectUI (github.com/flohoeller/affectui, MIT, commit 8c4be48, read 2026-12-17)) |
-| Over 10 s | A progress bar with a percentage or a step, a way to cancel, and the rest of the app usable. See Long operation |
+| Over 10 s | A progress bar with a percentage or a step, a way to cancel, and the rest of the app usable: `states-jobs.md` |
 | No progress for 60 s | Stop waiting: say it, with Retry and Cancel (sent to another service: Check, not Retry). A spinner never turns forever (open-design, `craft/state-coverage.md`, read 2026-12-17) |
 
 | Where | FR | EN |
@@ -85,7 +107,7 @@ distracts; use it for 2 to 10 s, and a percent-done bar past 10 s.
   the action was destructive and can be reversed.
 - **Optimistic**: show the result at once; if the server refuses, put the old value back where it
   was, with the reason next to it. Never for a payment, a deletion without Undo, or anything sent
-  to another service (its own section below).
+  to another service (`states-jobs.md`).
 - **Say**: the thing and where it went.
 - **Only after the real result**: never "Sent" or "Saved" from a form that sends nothing. A form
   with no endpoint yet keeps its button and shows no success state (Hallmark, gate 70, read
@@ -122,114 +144,6 @@ distracts; use it for 2 to 10 s, and a percent-done bar past 10 s.
   when the control truly does not apply. `aria-disabled="true"` keeps it focusable and
   announced as unavailable; the handler must then block the action itself. Link the reason with
   `aria-describedby`.
-
-## Offline
-
-- **Show**: a persistent banner, not a toast. What still works, what is waiting, and a retry
-  that happens by itself when the network comes back.
-- **Detect**: `navigator.onLine === false` means offline; `true` does not prove the server is
-  reachable. Confirm with a failed request, and word a server outage differently.
-
-| Case | FR | EN |
-|---|---|---|
-| Device offline | Hors ligne. Vos modifications restent sur cet appareil et partiront au retour du réseau. | You're offline. Changes stay on this device and sync when you're back online. |
-| Server unreachable | Le serveur ne répond pas. Nouvel essai dans 30 s. [Réessayer] | Can't reach the server. Retrying in 30 s. [Try again] |
-| Back online | Connexion rétablie. 3 modifications synchronisées. | Back online. 3 changes synced. |
-
-- **Never**: a blank page; one error per failed request; lost typing; "No internet
-  connection" when the server is the problem.
-- **A11y**: announce the banner change in `role="status"`; text next to any icon.
-
-## Partial success
-
-- **Show**: how many worked out of how many, what failed, and a way to see or retry the rest.
-  It stays until dismissed.
-- **Say**: « 12 rushs exportés sur 14. 2 fichiers introuvables. [Voir] » /
-  "Exported 12 of 14 clips. 2 files not found. [View]". The detail view lists the failed items
-  with their reason and offers « Réessayer les 2 » / "Retry 2".
-- **Never**: "Export complete" when 2 failed; "Export failed" when 12 worked; 14 lines in a
-  toast.
-- **A11y**: `role="alert"`, because part of it needs action.
-
-## Stale data
-
-- **Show**: the age of the data next to it, and a refresh action. Say so when data is served
-  from cache.
-- **Say**: « Mis à jour il y a 5 min. [Actualiser] » / "Updated 5 min ago. [Refresh]". Build
-  the age with `Intl.RelativeTimeFormat` and keep the exact time in `<time datetime>`.
-- **Never**: cached data presented as live; "Last sync: 2026-09-16T08:32:11Z".
-- **A11y**: announce "Updated" once after a refresh, in `role="status"`. Never tick the
-  relative time inside a live region.
-
-## Permission denied
-
-Two kinds: the account lacks a role, or the operating system or browser refused access (files,
-camera, notifications, an extension permission).
-
-| Kind | FR | EN |
-|---|---|---|
-| Account role | Seuls les administrateurs peuvent supprimer ce projet. Demandez à {owner}. | Only admins can delete this project. Ask {owner}. |
-| System, asked at the moment of use | Autorisez l'accès aux fichiers pour importer depuis la carte SD. [Autoriser] | Allow file access to import from the SD card. [Allow] |
-| System, refused | L'accès aux fichiers est bloqué. Activez-le dans les réglages du système. [Ouvrir les réglages] | File access is blocked. Turn it on in system settings. [Open settings] |
-
-- **Ask** at the moment the feature needs it, with one line of why, never all at first launch.
-  A Chrome extension requests optional permissions with `chrome.permissions.request` inside a
-  user gesture.
-- **Never**: « Accès refusé », "403 Forbidden" alone; a feature that disappears without a word.
-- **A11y**: the reason in text, not only a lock icon.
-
-## Long or background operation
-
-- **Show**: a step or a percentage, the time left only when it is measured, a cancel action,
-  and the rest of the app usable. When the user moves on, keep a small indicator (status bar,
-  tray, badge) and notify at the end if the window may be in the background.
-- **Say**: « Encodage de 2 rushs sur 5. Vous pouvez continuer à travailler. » / "Encoding 2 of 5
-  clips. You can keep working." At the end: « Export terminé : Montage_v3.mp4 » / "Export
-  finished: Edit_v3.mp4".
-- **Cancel**: confirm only if work is lost: « Arrêter l'export ? Les 2 rushs déjà encodés sont
-  conservés. » [Arrêter l'export] [Continuer].
-- **Never**: a modal that locks the app for minutes; a job lost when the window closes without a
-  warning.
-- **A11y**: `role="progressbar"` with `aria-valuetext="2 rushs sur 5"`. Announce milestones and
-  the end in `role="status"`, not every percent.
-
-## Sent to another service
-
-A post, an email, a payment, a store submission: the service accepts the request long before the
-thing is done, and sometimes never answers.
-
-- **Before**: the account it leaves from, where it goes, and for a scheduled send the full date,
-  hour and time zone. Once it has left it cannot be taken back, so it gets a confirmation dialog.
-- **Show** the state the service reports, each with its own word. An accepted request or a job
-  number is "queued", never "published".
-
-| State | FR | EN |
-|---|---|---|
-| Accepted, not done | Programmé pour le 4 mars à 9 h (Paris) | Scheduled for March 4, 9:00 AM (Paris) |
-| Running there | Envoi en cours chez {service} | {service} is sending it |
-| Done | Publié. [Voir la publication] | Published. [View post] |
-| Refused | {service} a refusé l'envoi : {raison}. Rien n'est parti. [Modifier] | {service} rejected it: {reason}. Nothing was sent. [Edit] |
-| No answer | {service} n'a pas répondu. La demande est peut-être passée. [Vérifier] | {service} didn't answer. The request may have gone through. [Check] |
-
-- **Check** sends nothing. It looks in what the service has queued and done: found, show that
-  state; absent, say so and offer to send again; the lookup fails too, open the service.
-- **Never**: after no answer, a retry, automatic or offered, before that lookup shows that the
-  service neither did nor queued it: a second send is a duplicate everyone sees. A link built
-  from an ID instead of the one the service returned.
-- **Several pieces** (a thread, a batch): which went and which did not, as in Partial success.
-- **A11y**: a change of state is announced in `role="status"`; a refusal or no answer in
-  `role="alert"`.
-
-## Other failures
-
-| Case | Show | EN |
-|---|---|---|
-| Session expired | Sign in again in place; everything typed is kept | Your session ended. Sign in to keep going; your changes are kept. |
-| Not found | What is missing, and a link back to the list | This project doesn't exist or was deleted. [Back to projects] |
-| Rate limited | The real wait, from `Retry-After`, and an automatic retry | Too many requests. Trying again in 20 s. |
-| Edit conflict | Both versions; the user picks. Never overwrite silently | Someone changed this project while you were editing. [See both versions] |
-
-French follows the same shape and `## Voice`: « Ce projet n'existe pas ou a été supprimé. »
 
 ## First use and hints
 
@@ -277,6 +191,9 @@ scrolls keeps its title and action row in place, with `overscroll-behavior: cont
 | The user must fix something to continue | Inline, never only a toast |
 | A lasting condition (offline, read-only, trial ended) | Banner |
 
+**Last check.** The file that loaded this one ends its report with `Cases that applied: <rows>; files read: <names>`, or `none`. A row
+of Cases that applied with its file unread: read it, check the work against it, then finish.
+
 ## Anti-patterns
 
 | ❌ Default behaviour | ✅ What we want |
@@ -289,4 +206,3 @@ scrolls keeps its title and action row in place, with `overscroll-behavior: cont
 | A success toast for a change already on screen | The change itself |
 | "Are you sure?" before every deletion | Delete at once, offer Undo |
 | A stack trace or `TypeError: ...` in the error state | What failed and what to do; the code in a details line |
-| "Export complete" when 2 of 14 failed | "Exported 12 of 14 clips. 2 files not found." |

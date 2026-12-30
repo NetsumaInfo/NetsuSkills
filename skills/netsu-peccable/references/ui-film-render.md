@@ -1,6 +1,6 @@
 # UI film: render, encode, seams, sound
 
-A resource. `ui-film.md` §2 loads it before the shot list. Ideas from MengTo/Skills
+Sub-child of `references/ui-film.md`, read at its §2 before the shot list. Ideas from MengTo/Skills
 (github.com/MengTo/Skills, MIT, e822e1e, read 2026-12-22), reworded; the commands were run here
 with ffmpeg 7.1.
 

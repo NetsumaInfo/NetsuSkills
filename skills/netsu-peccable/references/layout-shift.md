@@ -1,6 +1,6 @@
 # Layout shift: find it, fix the cause, prove it gone
 
-A resource. `references/performance.md` §1.3, `references/motion.md` §11 and
+A resource. `references/performance.md` §2.3, `references/motion.md` §11 and
 `references/states.md` (Loading) load it when content moves that the user did not move: a page
 that assembles in jumps, a button that shifts under the finger, a list that jumps on refetch.
 

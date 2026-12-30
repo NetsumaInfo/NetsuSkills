@@ -1,6 +1,6 @@
 # UI film: directing a film over 6 s
 
-Resource for `references/ui-film.md`, loaded at its §2 when the film runs over 6 s or has several
+Sub-child of `references/ui-film.md`, read at its §2 when the film runs over 6 s or has several
 scenes. Detail only; the procedure, the checks and the report stay in `ui-film.md`.
 
 A film at one scale reads as a screen recording with eases. Direction means the camera picks one

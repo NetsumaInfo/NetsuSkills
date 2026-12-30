@@ -1,6 +1,6 @@
 # UI film: phones and real system screens
 
-Resource for `references/ui-film.md`, loaded at its §1 when a film shows a phone, a system screen or
+Sub-child of `references/ui-film.md`, read at its §1 when a film shows a phone, a system screen or
 a known app. Phone sizes measured on Apple's images by @norwell_tw's ui-motion (MIT, 3.0.0, read
 2026-12-29), reworded.
 

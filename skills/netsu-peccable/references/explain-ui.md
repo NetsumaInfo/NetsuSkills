@@ -31,7 +31,7 @@ depends on it.
 | Route | Gives | Blind to |
 |---|---|---|
 | The project's code | Authored values, variants, tokens | Which rule wins at run time |
-| The browser tool on the page | Computed values, paint order, pseudo-elements, running animations (`document.getAnimations()`, `references/motion.md` §10) | Widths and states not visited |
+| The browser tool on the page | Computed values, paint order, pseudo-elements, running animations (`document.getAnimations()`, `references/motion.md` §11) | Widths and states not visited |
 | Fetched HTML and CSS | Every declared rule and variable | What scripts add |
 | A screenshot | Exact colours and their contrast | Everything else: sizes are ratios, the technique is a guess |
 | A screen recording (§6) | Order, start and settle times, what stays still | Authored values, the easing curve, the technique |

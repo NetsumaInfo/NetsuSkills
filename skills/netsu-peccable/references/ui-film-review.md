@@ -1,6 +1,6 @@
 # UI film: the eyes that did not make it
 
-Resource for `references/ui-film.md`, loaded at its §9 once the measures pass, for films. Method of
+Sub-child of `references/ui-film.md`, read at its §9 when the deliverable is a film, once the measures pass. Method of
 @norwell_tw's ui-motion 3.0.0 (MIT, read 2026-12-29), reworded. Measures find what is broken; they
 never say that a film is confused or that its end is dull.
 
