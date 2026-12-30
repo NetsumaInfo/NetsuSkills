@@ -38,6 +38,7 @@ One entry per merged skill. Evidence that the three tests in rule 11 passed.
 | 2026-12-16 | `netsu-peccable` | unchanged (no description edited) | unchanged | `shoot.mjs` run on 3 test pages: a broken one (5 blocking items per view, exit 1), a clean one (exit 0), one with `overflow-x: clip` and an inert menu (exit 0 after the fix); **NOT PROVEN**: the two new resources not followed on a real page | new script `shoot.mjs` (ported from MotionSites' `shoot.py`, MIT), resources `landing-build.md` and `click-feedback.md`, fix loop in `new-ui.md` §7, platform lines (field-sizing, base-select, animation-timeline, speculation rules, WCAG 2.2 = ISO), a library table in `effects.md`. Critique: see below |
 | 2026-12-17 | `netsu-refactor` | 4/4 (900-line file, import cycle, what first, no new cycle) | 5/5 (CSV button, wrong total, diagram, prettier component, PR bug review) | `analyze.mjs` on this repo: `before` 27 findings exit 1, `after --new-only` comparable with no new finding exit 0, `task` returns the task JSON; `--language py` kept by `after` after the fix. **NOT PROVEN**: no full refactor run on a real finding | first commit of the skill; two critique passes, see below |
 | 2026-12-27 | `netsu-peccable` | unchanged | unchanged | the §3 rules built from the text in a 240-frame test page, Chrome, desktop, phone and reduced motion: 16 decoded frames at most, same picture down and up | `scroll-stage.md`: decoded window, follow, words on the film, from a shared zip with no licence, reworded; critique pass by a fresh agent, 8 issues, fixed; **not** run on a real project page |
+| 2026-12-30 | `netsu-peccable` | unchanged (no description edited) | unchanged | one blind run on a piano tuner's screen, report only: expected, drawn and free rows, the drawn one kept five of six axes | one direction of a new interface starts from a draw (`scripts/draw.mjs`); method from mankidev/antialgorithm (MIT), nothing copied. **NOT PROVEN**: no screen built from a drawn row. See below |
 
 ---
 
@@ -2724,3 +2725,19 @@ and the table that names the file of each script: `languages-european`, `-semiti
 Mapping and critique pass: see `netsu-peccable` above.
 
 **NOT PROVEN**: no font was drawn from the new files; trigger and non-trigger (description untouched).
+
+## 2026-12-30 — netsu-peccable: one direction starts from a draw
+
+`new-ui.md` §4: the expected direction is named in a line, and one row of the table, only one, starts from
+`scripts/draw.mjs` (source, structure, ground, type, density, strong point), then is tied to a real thing
+of the product or dropped. Left out of the source: its writing rules, its SVG scripts, a layout rethought for a daily tool.
+
+**Critique** (fresh agent): three issues on this text, all fixed: the real thing cancelled the drawn axes; the
+axis names were not given; drawing `source` alone was not possible (`--only`).
+
+**Execution** (Sonnet, a piano tuner's app, no `DESIGN.md`): three rows that differ in ground, type and structure.
+The draw gave wall signs, refused, then the log of the most careful one, kept. Fixed after it: the strong flat
+colour and the main action shared one hue; the look of the real thing was invented instead of asked.
+Left, older than this change: `setup.md` and §4 each claim the only question; whether the expected row counts among the 3 or 4.
+
+**NOT PROVEN**: the corrected text was not read again by a fresh reader; no screen was built; no comparison with the table made without a draw.

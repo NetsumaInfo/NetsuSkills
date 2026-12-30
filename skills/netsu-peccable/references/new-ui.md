@@ -93,6 +93,22 @@ another product.
 | A. Grading room | `#1E1F22` | `#E3A33B`, export and selection | Barlow; tabular numerals for timecode | compact | 3 px, 6 px | the edit page of a grading suite | Editors judge colour beside a calibrated monitor; a neutral dark keeps that judgement honest |
 | B. Shot log | `#F3F5F2` | `#1F6F5C`, primary action and selection | Source Sans 3; Source Serif 4 for take notes only | comfortable | 4 px, 8 px | a printed continuity sheet | Assistants log takes on set, on a laptop, often outdoors |
 
+**One row, and only one, starts from a draw**, so that the table is not three neighbours of your
+first idea:
+
+1. Write in one line the direction anyone would propose for this product. It may stay as a row,
+   named as the expected one; its plain opposite (dark for light, empty for dense) is not a row.
+2. `node <skill dir>/scripts/draw.mjs`, with `--keep "axis=value"` for each axis `## Product`
+   states in words (axes: `source`, `structure`, `ground`, `type`, `density`, `strong`). No Node: pick nothing yourself, propose the table without this row and say so.
+3. Name the real thing its `source` gives in this product ("the paper they sign": the delivery
+   note). The draw keeps deciding structure, ground, class of face, density and strong point; the
+   thing gives their values: hex, face, ruling, layout. No such thing in this trade as `## Product`
+   describes it: `draw.mjs --only source`, once; still none: drop the row. Ask the user what the
+   thing looks like when `## Product` does not say, in the same message as the table.
+   A strong flat colour is a ground: the main action on it takes another colour (`colors.md`).
+4. The draw gives a start, never a reason: "Why" cites `## Product`. An axis that makes a frequent
+   task slower is replaced. A daily tool keeps the patterns of §5; only its look is drawn.
+
 Before sending, check every row:
 
 - Rows differ on at least two axes: light or dark, accent hue family, type classification
@@ -253,6 +269,7 @@ The app cannot run: say so, and list what was not observed ("dark theme and 375 
 | Picks a palette and fonts silently, then builds | 3 or 4 directions in the table, one question, then build |
 | "Make it clean" as the direction | A row with hex values, faces, density, radius, a reference and a reason |
 | Directions that differ only in accent hue | Rows that differ on at least two axes |
+| The drawn row sent as it came out | Tied to a real thing of the product, or dropped |
 | Lorem ipsum, "John Doe", "10,000+ teams" | Fixture values, or a visible `[Real ... needed]` placeholder |
 | Layout first, strings pasted in at the end | Key strings written in step 3, widths set by French |
 | Cards for records users compare | A table |

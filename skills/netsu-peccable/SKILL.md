@@ -62,6 +62,8 @@ full path from the project root. Commands are POSIX shell (Git Bash on Windows).
   installed; it downloads no browser. Missing, it exits 2: ask before `npm i -D playwright-core`.
   `scripts/press.mjs` (hover, press, focus sheet of every control) and `scripts/seo.mjs` (crawl
   and SEO checks) need the same.
+- `scripts/draw.mjs` (a drawn start for one direction of a new interface) needs Node 18 or later;
+  it writes nothing.
 - `scripts/film-check.mjs` (a rendered film's odd frames, blinks, cut end, bare stretches) needs
   Node 18 or later, `ffmpeg` and `ffprobe`.
 - `npx react-doctor@latest design --verbose` and `npx playwright` download packages: ask first. A screen recording is read with `ffmpeg` (`explain-ui.md` §6).
