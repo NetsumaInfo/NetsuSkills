@@ -60,8 +60,8 @@ two copies of the same sentence means one of them goes stale.
 | [`netsu-readme`](skills/netsu-readme) | umbrella, 5 children | repository and profile READMEs |
 | [`netsu-implement`](skills/netsu-implement) | atomic, 3 references | a request to decided, verified code |
 | [`netsu-agents-md`](skills/netsu-agents-md) | atomic, 1 script | writing an `AGENTS.md` or `CLAUDE.md` |
-| [`netsu-peccable`](skills/netsu-peccable) | umbrella, 57 children, 4 scripts | browser and desktop-app interfaces, and product text |
-| [`netsu-mobile-ui`](skills/netsu-mobile-ui) | umbrella, 45 children | phone and tablet interfaces, and their text |
+| [`netsu-peccable`](skills/netsu-peccable) | umbrella, 53 children, 24 sub-children, 5 scripts | browser and desktop-app interfaces, and product text |
+| [`netsu-mobile-ui`](skills/netsu-mobile-ui) | umbrella, 45 children, 13 sub-children, 1 script | phone and tablet interfaces, and their text |
 | [`netsu-refactor`](skills/netsu-refactor) | command-oriented, 1 script | a measured refactor that keeps behaviour, with Archify |
 | [`netsu-code-audit`](skills/netsu-code-audit) | umbrella, 3 children, 1 script | code that contradicts itself, security, ready to publish |
 | [`netsu-memory-audit`](skills/netsu-memory-audit) | umbrella, 4 children, 1 script | stale lines in memory and docs |
@@ -69,7 +69,7 @@ two copies of the same sentence means one of them goes stale.
 | [`netsu-taskbar-preview`](skills/netsu-taskbar-preview) | command-oriented, 1 script | an icon in the real Windows taskbar |
 | [`netsu-icon-draw`](skills/netsu-icon-draw) | atomic, 1 reference | drawing interface icons |
 | [`netsu-icon-motion`](skills/netsu-icon-motion) | atomic, 3 references | animating interface icons |
-| [`netsu-type-design`](skills/netsu-type-design) | atomic, 3 references | drawing a font |
+| [`netsu-type-design`](skills/netsu-type-design) | atomic, 3 references, 4 sub-children | drawing a font |
 
 What gets built next, and what it replaces: [`docs/BACKLOG.md`](docs/BACKLOG.md).
 
@@ -118,6 +118,7 @@ CLAUDE.md             pointer to AGENTS.md
 CONTRIBUTING.md       the bar a PR has to clear
 .claude-plugin/       plugin and marketplace manifests
 skills/               one folder per skill, SKILL.md required
+scripts/              check-skills.mjs: links, orphans, levels, triggers, sizes
 docs/
   SKILL-RULES.md      the authoring rules, in full
   RESEARCH.md         every source behind them, dated
@@ -128,9 +129,9 @@ docs/
 
 ## Maturity
 
-Version 0.9.7, first commit September 2026, no CI. The contract and the skills both still change
-shape between versions; pin a copy if that matters to you. Naming here is prefixed `netsu-` as a
-local convention — nothing in the rules asks that of a skill you write.
+First commit September 2026, no CI. The contract and the skills both still change shape between
+versions; pin a copy if that matters to you. Naming here is prefixed `netsu-` as a local convention —
+nothing in the rules asks that of a skill you write.
 
 ## Contributing
 

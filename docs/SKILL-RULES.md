@@ -47,14 +47,15 @@ skills/design/
 └── references/
     ├── critique.md       # child: review an existing interface
     ├── tokens.md         # child: build a design system
-    └── motion.md         # child: animation and micro-interactions
+    ├── motion.md         # child: animation and micro-interactions
+    └── motion-reveal.md  # sub-child of motion.md: one case, scroll reveals
 ```
 
 Rules specific to this shape:
 
 - The parent `SKILL.md` stays at **100 lines or fewer**. It routes; it does not teach.
 - Every child is named in the parent with one line saying **when** to load it. A child that is
-  never referenced does not exist.
+  never referenced does not exist. A sub-child is named by its child instead (below).
 - Children come in two kinds, and the parent has to say which. An **entry point** is a case the
   user can arrive at directly — it goes in the routing table. A **resource** is shared detail
   that a procedure pulls in mid-run — it is named outside the table, with the step that loads it,
@@ -74,6 +75,25 @@ Rules specific to this shape:
 Why this shape matters: a skill cannot call another skill, and cannot force one to load. A
 "router" skill that dispatches to other installed skills does not work. The umbrella is the
 working version of that idea — one name to remember per theme, and the agent picks the child.
+
+### Sub-children (third level)
+
+A child, of an umbrella or of an atomic skill, may have its own children: parent → child →
+sub-child, never deeper. A sub-child holds **one case** of its child.
+
+- **Name**: `references/<child>-<case>.md`, in the same flat folder. Its head says
+  ``Sub-child of `references/<child>.md`, read when <trigger>``.
+- **The child routes to it** with an observable trigger, in a `Cases` table (`| If… | Read |`) near
+  its top or in the step that needs it: "If the screen has a drag, read X before writing code".
+  Never "see also". Other files may cite a sub-child; only its child loads it.
+- **The child keeps what every pass needs.** What nearly every pass needs is not split off. When one
+  file cannot hold it, the second file is read at a named step, on every pass.
+- **A blocking rule never moves down**: safety, data loss, accessibility, or a rule that changes the
+  result on every pass. The child states it; a sub-child may detail it.
+- **A sub-child is understood alone** and loads no other file. It holds detail, steps and
+  anti-patterns of its case only, and inherits the output contract.
+- **The child ends with a control**: the report carries `Cases that applied: <rows>; files read:
+  <names>`, or `none`.
 
 ### Command-oriented
 
@@ -140,9 +160,12 @@ and nothing else.
 | Atomic `SKILL.md` | 200 lines | 500 |
 | Umbrella parent | 60 lines | 100 |
 | Child in `references/` | 200 lines | 300 |
+| Sub-child in `references/` | 120 lines | 300 |
 
 Past "Never exceed": FAIL, the skill does not merge. Past "Aim for": allowed, and the
-`JOURNAL.md` entry says why. Hitting either is a signal to split or cut, not a licence to fill.
+`JOURNAL.md` entry says why. Hitting either is a signal to split
+(rule 1, sub-children) or to cut what rule 0's test rejects, not a licence to fill. A rule that
+passes that test is never shortened or removed to fit a limit: move its case to a sub-child.
 
 ### What counts as pollution
 
@@ -195,6 +218,8 @@ It alone decides whether the skill fires. So:
   against the installed set, not from memory. When nothing overlaps, the `JOURNAL.md` entry says
   which skills it was checked against.
 - Length: rule 2's table.
+- **Quoted** when it holds `: ` or ` #`: unquoted, that is invalid YAML, and `npx skills add` skips the
+  skill without a word.
 - It must pass this test: read alone, out of context, can you decide yes/no?
 - **A flag or keyword belongs here only if it can carry a request on its own.** If the skill takes
   flags, most of them modify a request that already fires on its own words — listing those buys a
@@ -222,6 +247,7 @@ switched off.
 Limits are in rule 2. The layout that makes them reachable:
 
 - Heavy detail → `references/*.md`, loaded only when the case needs it.
+- One case of a child → `references/<child>-<case>.md` (rule 1, sub-children).
 - Code → `scripts/` past **10 lines**; below that it may stay inline, except anything
   destructive, which always goes through `scripts/` whatever its length (rule 14).
 - Files to copy → `assets/`.
@@ -495,7 +521,10 @@ box names the rule it comes from.
 - [ ] Description within rule 2's "Never exceed"; past "Aim for" justified in `JOURNAL.md`
 - [ ] `disable-model-invocation` not set (rule 5)
 - [ ] `SKILL.md` within rule 2's "Never exceed"; past "Aim for" justified in `JOURNAL.md`
-- [ ] Each child in `references/` within rule 2's "Never exceed" (rule 2)
+- [ ] Each child and sub-child in `references/` within rule 2's "Never exceed" (rule 2)
+- [ ] No rule that passes rule 0's test was cut to fit a limit (rule 2)
+- [ ] `node scripts/check-skills.mjs` prints `PASS`: links, orphans, levels, triggers, sizes,
+      descriptions
 - [ ] No heading titled Background, Motivation, History or Why (rule 2)
 - [ ] No two instructions in one file contradict each other (rule 17)
 - [ ] One order of precedence, stated once; at most the one repetition rule 17 allows
@@ -503,6 +532,10 @@ box names the rule it comes from.
 - [ ] Critique pass run before the tests, its issues closed, pasted in `JOURNAL.md` (rule 18)
 - [ ] Umbrella only: every child referenced from the parent with a "when to load it" line, and
       marked entry point or resource (rule 1)
+- [ ] Sub-children only: each holds one case, its child cites it with an observable trigger, and it
+      loads no other file (rule 1)
+- [ ] Sub-children only: every blocking rule is stated in the child, and the child ends with the
+      `Cases that applied` control (rule 1)
 - [ ] Umbrella only: output contract — severity, ranking, cap, format — held in the parent (rule 1)
 - [ ] Takes an operation, a flag or a target: `argument-hint` set (rule 1)
 - [ ] Imperative voice: none of the phrases banned in rule 7 appears

@@ -44,7 +44,8 @@ Everything in this repo is written in **English**.
 
 ## Before you open a PR
 
-Run the critique pass of rule 18, then the tests of rule 11, in that order. Record them in
+Run `node scripts/check-skills.mjs` (it must print `PASS`), the critique pass of rule 18, then the
+tests of rule 11, in that order. Record them in
 [`docs/JOURNAL.md`](docs/JOURNAL.md), each marked `PASS` or `NOT PROVEN`, and link that entry
 from your PR body:
 
