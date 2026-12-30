@@ -178,6 +178,6 @@ strokes were set to 84/72, under the sheet's 86/76; raised in the s family step.
 
 - `references/construction.md` — steps 2, 3, 6, 8 and 9: from adjectives to numbers, verified
   shape recipes, optical corrections, spacing values, pairs to kern.
-- `references/languages.md` — step 7: drawing marks, letters of each language and script
-  (Arabic joining forms included), pangrams for proof.
+- `references/languages.md` — step 7: drawing marks and Latin letters, pangrams for proof. Its
+  table of other scripts names the file to read for each (Arabic joining forms, Indic, Khmer…).
 - `references/cjk.md` — step 7 for `ja`, `zh-Hans`, `zh-Hant`, `ko`: drawn from their strokes with `draw_kanji`.

@@ -2715,3 +2715,12 @@ release to commit, targets, reduced motion, haptics. New too: `components-forms`
 
 **NOT PROVEN**: no fresh reader followed this skill, no run on a device; trigger and non-trigger (the words
 of the description did not change).
+
+## 2026-12-30 — netsu-type-design: one file per group of scripts
+
+`languages.md` was at 303 lines, over the limit, and 27 KB for a French font. It keeps marks, Latin
+and the table that names the file of each script: `languages-european`, `-semitic`, `-indic`,
+`-asian`, each with its own pangrams. Read for a Latin font: 6.4 KB; Arabic 10.9 KB; Hindi 17.6 KB.
+Mapping and critique pass: see `netsu-peccable` above.
+
+**NOT PROVEN**: no font was drawn from the new files; trigger and non-trigger (description untouched).
