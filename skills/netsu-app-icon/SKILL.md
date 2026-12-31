@@ -62,7 +62,10 @@ every platform and 16 pixels, and let the user choose before polishing.
       cut. Look at the row anyway; the same idea is too close at any score.
    5. Name what the blurred cell looks like at a glance, other than your idea: a target, an
       eye, an apple, a button. If anyone would say that first, change the shape.
-   6. The app checks and the measures of the mark: fix each, or keep one on purpose and say
+   6. Turn it in your head: mirrored, on its side, upside down. A body part, another letter, a hazard or
+      religious sign: change the shape. A letterform: someone who does not know the name still reads that
+      letter at first glance, or it is not one.
+   7. The app checks and the measures of the mark: fix each, or keep one on purpose and say
       why. A point past the safe circle is named; move it, or shorten the part.
    Fix in one `edit_icon`, prove again. Twice at most; a third failure means the concept, not
    the drawing: say so and replace it.
@@ -90,6 +93,9 @@ When the icon is built on a character, or the user asks to improve an existing i
 is given: skip steps 2 and 3, but still build three variants that differ in layout (step 4)
 and stop at step 6.
 
+- An existing icon, before drawing: list what people recognise in it, strongest first (colour, silhouette,
+  one detail). The first one or two stay in every variant; name what goes and why. The three run
+  from a light refresh to a new drawing, each shown beside the old icon at the same sizes.
 - The character is the mark, not a sticker on it: its head alone fills the safe circle
   (width or height at least 55% of the view box). The second symbol (play, card, note) sits
   behind or around it, partly hidden, and may be cut by the safe circle where nothing is lost.
@@ -152,6 +158,7 @@ at 16 px the arcs still blur together, the fan shape reads — said to the user 
 | A gradient, a glow or a shadow to save a weak form | A form that works flat and in two tones |
 | Judging the icon alone on white | `proof`: platforms, dark, small, and its neighbours |
 | Copying a library logo because it scored well | Library logos are studied, never traced |
+| An old icon replaced by a better one nobody recognises | Its strongest trait kept, the old one shown beside it |
 | "Unique" with no library to check against | `Not verified: distinction`, and the command that fetches it |
 
 ## References

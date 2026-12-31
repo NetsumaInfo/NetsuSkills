@@ -2790,3 +2790,7 @@ keyboard. Trigger and non-trigger: description unchanged.
 The shared text of the entry above, plus the press of Expo: the transition sits on the animated `Pressable`, its curve is
 `cubicBezier()`, the CSS string throws (Emil Kowalski's crash fix). **NOT PROVEN**: no Expo build, no phone.
 
+## 2026-12-31 — netsu-app-icon 0.24.8: what an old icon keeps
+
+From kaankiziltug/logo-design-skill (MIT, 9e92d67): list what people recognise before redrawing, look at the mark turned and mirrored, a
+changed letter still reads. **NOT PROVEN**: no icon redrawn with it.
