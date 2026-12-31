@@ -74,6 +74,8 @@ through `references/effects.md` §2.
 
 ## 4. Mobile
 
+- Not a stack by default: per section, name what must be seen together at 390 px, then stack, move, crop,
+  shorten or replace. Two directions that differ on a desktop differ on a phone too.
 - Stat grids 4 → 2×2; hero actions stack, full width, at 560 px or less.
 - Display type scales with `clamp()`; the H1 never wraps to one word per line.
 - Tap targets 44 px or more; the signature still shows, in its static or touch form.

@@ -136,6 +136,12 @@ Then write the choice into `## Look`:
 A whole new page with no layout to follow gets two or three structure sketches in the same
 question. A request to plan without building stops here, with the content sheet and the choice.
 
+**The user gave an image to match** (mockup, capture, Figma export): it is the direction. No table; load
+`references/reference-match.md`.
+
+A demo or a configurator opens on values from the product or the brief, never on the first that come to mind: asked
+five times, a model gave red on navy five times (taste-skill 2.6, `subjects.md`, read 2026-12-31).
+
 ## 5. Layout
 
 - One primary action per view. Everything else is visibly secondary.
@@ -236,7 +242,8 @@ blocking items: console errors, failed requests, horizontal overflow, broken ima
 `opacity: 0`, a `hidden` element still shown, no background at the first paint. Fix every one; fix
 each warning or report why it does not apply; then open the three PNGs and fix
 the **two weakest** things you see, each written as a value, never an adjective ("H1 from 40 px to
-`clamp(40px, 6vw, 72px)`", not "bigger heading"). Shoot again. Two rounds at most; what is still
+`clamp(40px, 6vw, 72px)`", not "bigger heading"). Look at the first screen at a quarter of its size too: title,
+sentence and action read as one group, or what separates them moves down. Shoot again. Two rounds at most; what is still
 weak after them goes in the report.
 
 ## 8. Show

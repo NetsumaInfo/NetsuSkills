@@ -17,6 +17,7 @@ Check each row against the request and the screen. A row that applies: read its 
 
 Read `## Components` and `## Look` in `DESIGN.md`. No design file: run `references/setup.md`
 first. A value this file gives as a fallback never overrides one the design file states.
+The user gives an image to match: load `references/reference-match.md`.
 
 ## 2. Find what exists
 
@@ -128,7 +129,7 @@ Keys (WAI-ARIA APG patterns, read 2026-09-16):
 
 - Tokens only: `bg-primary`, `var(--color-accent)`. No hex, no `bg-indigo-500`, no
   `rounded-[20px]` in a component.
-- Radius and shadow from `## Look`. Nested surfaces: outer radius = inner radius + padding.
+- Radius and shadow from `## Look`. Nested surfaces: inner radius = outer − border − padding.
 - A focus ring drawn only with `box-shadow` or `ring-*` disappears in Windows high contrast
   (`forced-colors: active`): keep a transparent outline on focus — Tailwind v4
   `focus-visible:outline-hidden` (its `outline-none` removes the outline for good), v3
@@ -190,6 +191,8 @@ not its file was read:
   Never clear input on error, never block paste.
 - A destructive confirm names the action and the object, and focus starts on Cancel. Closing with
   unsaved changes asks first, or keeps the draft. Switching tabs keeps what the user typed.
+- What the user chose is stored apart from what they are looking at: choose an item, type a note, browse
+  another item, come back; the item and the note are unchanged.
 - A toast never takes focus. An action or an error in one does not vanish on a timer.
 - A tooltip is never the only place for an action or a required fact.
 - Selected, current and error states show by more than color. Row actions are reachable by keyboard.

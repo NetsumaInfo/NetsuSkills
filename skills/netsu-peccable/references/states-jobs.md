@@ -24,7 +24,7 @@ Detail only: the frame, the rules of every pass, the proof and the report stay i
   It stays until dismissed.
 - **Say**: « 12 rushs exportés sur 14. 2 fichiers introuvables. [Voir] » /
   "Exported 12 of 14 clips. 2 files not found. [View]". The detail view lists the failed items
-  with their reason and offers « Réessayer les 2 » / "Retry 2".
+  with their reason and offers « Réessayer les 2 fichiers » / "Retry 2 files": a number alone names nothing.
 - **Never**: "Export complete" when 2 failed; "Export failed" when 12 worked; 14 lines in a
   toast.
 - **A11y**: `role="alert"`, because part of it needs action.

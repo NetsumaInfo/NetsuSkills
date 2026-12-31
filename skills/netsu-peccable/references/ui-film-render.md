@@ -9,7 +9,9 @@ with ffmpeg 7.1.
 - A frame depends only on the time `t`: no timer, no CSS transition, no playing `<video>`, no
   unseeded `Math.random`.
 - Wait for `document.fonts.ready` and each `img.decode()` before the first capture.
-- Proof: capture one `t` twice, out of order, and compare the two images.
+- A GSAP timeline is set to each frame with `totalTime(t)`, never `seek(t)`: `references/gsap.md` §4, read it before the timeline.
+- Proof: capture one `t` by jumping straight to it, and again after playing every frame from 0, then
+  compare. Two direct jumps agree even when the film is wrong.
 
 ## Sharp and whole
 

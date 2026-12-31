@@ -41,6 +41,11 @@ npx playwright screenshot --viewport-size "1280,800" --color-scheme light --full
 Otherwise use the browser tool the session has. Never guess what a screen looks like from its
 class names and report it as seen.
 
+A capture that is blank, half loaded, stale or of the wrong region is taken again before anything is judged.
+
+A page that sells or presents: put another company's product in place of the subject. If the title, the layout, the
+crop and the controls can all stay, the composition is generic, and that is the finding.
+
 ## 3. Mechanical pass
 
 Write down the §4 steps 1 and 2 before reading any scan output, so the scan does not decide what
@@ -221,7 +226,8 @@ under "Scan hits dropped". No score, no grade, no "8/10".
 | Layout shift on counter | `<span>{count}</span>` | `<span className="tabular-nums">{count}</span>` |
 
 5. Re-run both scans and give the counts before and after. Screenshot again at the same sizes and
-   schemes as §2.
+   schemes as §2. Judge each finding from the new capture alone: fixed, partly, or not. Something that moved
+   without the named fault going away is "partly".
 6. Before reporting, read the diff for debug output and stray changes.
 
 Other requests on an existing screen have their own file: extracting shared components

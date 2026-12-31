@@ -18,6 +18,11 @@ The plate's style follows `DESIGN.md` and the account's recent posts, never a de
 | premium, dark, product-led | macro product photograph, studio light on dark, aerial night photograph |
 | warm, human, local | painted scene, film photograph with grain, ink with one colour |
 
+A blueprint drawn in SVG, at 1:1 (enesozturk/dimensional-drawing, MIT, 5c45743, read 2026-12-31): outline
+1.6 px, dimension line 0.7, extension line 0.55 starting 3 px off the part and passing 5 px beyond; filled 7 px
+arrows, outside when the span is under 28 px; 11 px text with a 4 px stroke in the ground colour; dashes `4 3`
+for a slot, `16 3 2 3` for an axis; hatching at 45° every 5 px. Every figure on it is measured (`explain-ui.md` §2).
+
 Write one **plate recipe** at the top of `SHOTS.md` and keep it for the whole film: family, camera
 (top-down, isometric three-quarter, macro, aerial), palette as hex from `DESIGN.md` (ground, one
 accent), light (time of day, key and rim), texture. Plates that change family by accident read as a
@@ -69,6 +74,10 @@ full-frame layers for moves under 0.6 s: they slow the render.
   it (flare, ring).
 - **Race or comparison**: two lanes, each moving at its real measured rate; the winner's number
   lands when it arrives. Numbers come from a measurement, never invented.
+- **Anatomy**, for a technical product: the real component close up (×4.4, 2 s), back to ×1.7, its layers
+  lift apart, then the dimensioned drawing settles (about 9 s, then a slow push). Strokes draw first,
+  fills come 0.5 to 1.2 s later. Between far scales, interpolate the logarithm of the scale, or the
+  middle rushes.
 - **Dive through a light**: scale ×3.2 into a bright point with blur, an accent flash covers the
   cut, the next scene starts already moving.
 - **Pull back to the end card**: the brand's plate from ×1.9 to ×1.0 `expo.out`, a shade on the

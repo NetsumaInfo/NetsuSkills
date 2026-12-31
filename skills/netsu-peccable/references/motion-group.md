@@ -29,3 +29,8 @@ From Emil Kowalski, github.com/emilkowalski/skills (MIT), 2f93ed7, read 2026-12-
   §7, within its step range, delays shrinking down the group (above). On a grid, the delay follows the
   distance from the clicked cell, so the wave spreads in a circle.
   (anime.js v4, github.com/juliangarnier/anime, MIT, commit 271ec67, read 2026-12-17)
+
+- One view or image replacing another: capture before, first, middle, last and settled frames, and look
+  for five failures (impeccable 4.13, `motion-reviewer.md`, read 2026-12-31): the entrance plays again on
+  content already there; the crossfade dips (the two opacities add up under 0.95) or doubles; one part ends later than
+  the rest; the element on top changes when the transition ends; a shadow snaps on or off.

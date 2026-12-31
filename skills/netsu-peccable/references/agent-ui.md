@@ -56,5 +56,6 @@ registry and paid items are not needed to follow these rules.
 - [ ] Every label, status, time and cost traced to real state; no demo text left (grep the demo
       strings of any kit used).
 - [ ] Loading, empty, failed call and decided approval each triggered once and captured.
+- [ ] Enter in the composer follows `components-forms.md`: nothing is sent while a word is composed.
 - [ ] No raw JSON, bare spinner or `confirm()` left in the AI part of the UI.
 - [ ] Totals equal the sum of their steps on a run with at least one sub-agent.

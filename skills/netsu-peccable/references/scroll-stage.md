@@ -25,6 +25,9 @@ skill shared as a zip with no licence (read 2026-12-27), reworded: never copy it
 
 ## 2. One loop
 
+The project already uses GSAP: a scrubbed timeline replaces this loop, `references/gsap.md`; the two never
+write the same property.
+
 - One `requestAnimationFrame` loop for every stage. It skips a stage that is off screen, and a
   pass where the drawn `p` moved less than 0.00005 with no newly decoded frame and no resize.
 - Read every rect first, then write every style. Write to `element.style`, never to framework

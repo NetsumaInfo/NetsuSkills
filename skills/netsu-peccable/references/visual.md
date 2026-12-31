@@ -9,6 +9,7 @@ colours and spacing have their own files (§5).
 - `## Look` answers the question: apply it.
 - The user names a value ("use Atkinson Hyperlegible", "accent #2B4C7E"): apply it and write it
   into `## Look`.
+- The user gives an image to match: load `references/reference-match.md`.
 - Nothing decided and the request is open ("make it look better", "pick fonts"): run the
   direction step of `references/new-ui.md` (step 4). Do not pick silently.
 
@@ -114,8 +115,8 @@ in `--primary`, never in `--accent`.
 ## 4. Shape: radius and elevation
 
 - One radius scale, two or three values, recorded in `## Look`. Pills only for chips and toggles.
-- Nested corners: outer radius = inner radius + padding. A 6 px button in a card with 8 px
-  padding sits in a 14 px card. Past about 24 px of padding, or with an uneven inset, each
+- Nested corners: outer radius = inner radius + padding + border. A 6 px button in a card with 8 px
+  padding and a 1 px border sits in a 15 px card. Past about 24 px of padding, or with an uneven inset, each
   radius is chosen on its own.
 - Elevation, one method per level:
 
@@ -195,7 +196,7 @@ Tauri renders with the system webview: check against the oldest one you ship.
 | Swaps `#6366f1` for another hex in 14 components | Changes one token; components use `bg-accent` |
 | Picks Inter, or bans it, by reflex | Uses what `## Look` records, and records the reason |
 | A second set of variables next to shadcn's | The shadcn names, mapped to the roles |
-| `rounded-2xl` on everything, card and button alike | Two or three radii; outer = inner + padding |
+| `rounded-2xl` on everything, card and button alike | Two or three radii; outer = inner + padding + border |
 | A 1 px border plus a 40 px soft shadow on in-flow cards | Border or tone for in-flow, one shadow for overlays |
 | `text-[13px] p-[13px] rounded-[20px]` | The scale steps |
 | Blurred panel over a static background, or glass stacked on glass | Translucency only over moving content; a solid layer under a second one |

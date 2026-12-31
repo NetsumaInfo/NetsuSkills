@@ -231,7 +231,7 @@ the skill, or every edit there fails.
 |---|---|
 | `impeccable` | Near-duplicate description. Its states, accessibility, native, image and "bolder / calmer / simpler" rules were added; its own tooling (live, hooks, doctor, scores) is dropped on purpose |
 | `delight`, `minimalist-ui`, `uncodixfy`, `make-interfaces-feel-better` | Style presets or partial rule sets now covered by `components.md`, `motion.md`, `ai-look.md`; `minimalist-ui` ships a look `ai-look.md` lists as a default |
-| `frontend-design`, `frontend-ui-ux-engineer`, `ui-ux-designer`, `ui-ux-pro-max` | Generic design personas; `ui-ux-pro-max` has no data on disk and allows 3:1 body text in dark mode |
+| `frontend-design`, `frontend-ui-ux-engineer`, `ui-ux-designer`, `ui-ux-pro-max` | Generic design personas; `ui-ux-pro-max`: its installed copy had no data; the full repository (read 2026-12-31) has mostly unsourced tables |
 | `claude-design`, `chrome-extension-ui` | Covered: setup questions, extension popups and store listings |
 | `design-md`, `stitch-design`, `sleek-design-mobile-apps` | Vendor tools whose server or key is not configured here |
 
@@ -347,6 +347,10 @@ including every skill worth keeping, is switched off. Counted again on 2026-09-1
   8 px to a box edge, text painted under another element, a focus ring under 3:1 (`press.mjs`
   only sees that something changes). And a redesign "wiring inventory":
   every link, field, handler and test hook before, none lost after.
+- **From the ten repositories of 2026-12-31, not written yet**: `shoot.mjs --cdp` to capture the real window of a Tauri
+  or Electron app (`WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS`, port on 127.0.0.1; impeccable `audit.md`); button labels
+  centred with `text-box: trim-both cap alphabetic` (browser support to check); research of 4 to 6 real products before a design
+  (Emil Kowalski, `ui-research`); a no-skill baseline in rule 11 (Anthropic `skill-creator`): costs quota, to decide.
 - `design-system` — tokens, scales, themes
 - `debug` — would replace `systematic-debugging`
 - `prd` / `tasks` — check whether existing versions are good enough
@@ -363,6 +367,8 @@ carries the run.
 | `netsu-implement` | One real feature, several files, from a request to the report. Then the same request again under `--plan` | The merge run was a one-line fix in this repo's own script: it proves the procedure holds, not that the decision blocks are the right size on a real change |
 | `netsu-code-audit` | `release.md` followed on a real release of a Tauri app, an update from the last published version included; then a second full audit with the final text | Only its script was run; the audit of 2026-12-25 came before the last edits |
 | `netsu-agents-md` | An `AGENTS.md` written from scratch for a repository that has none, then a fresh session with `/context` confirming the file loads | The merge run only checked two files that already existed |
+| `netsu-peccable`, `netsu-mobile-ui` | `gestures.md` and `gestures-hold.md` with a finger on a real phone | Run in desktop Chrome with a mouse only, 2026-12-31 |
+| `netsu-peccable` | `reference-match.md` on a mockup Netsuma gives; `gsap.md` in a project that uses GSAP | Written the same day, not tried |
 | `netsu-peccable` | `agent-ui.md` followed on a real agent chat or run screen (NetsuGate or an app using it) | Written from affectUI the same day, not tried |
 | `netsu-peccable` | `press-feel.md` and `scripts/press.mjs` on a real app's controls (a `/_states` route, a Motion `whileTap` button, a roving-tabindex toolbar); fast-tap `data-pressed` and the iOS `touchstart` fix on a phone | Tested on two fixture pages only, 2026-12-17 |
 | `netsu-peccable` | `scroll-stage.md` followed on a real scroll scene (a scrubbed film with holds, on a phone), and `shoot.mjs --scroll` on it | Written from Scrolltide's skill; the script tested on three fixture pages only, 2026-12-17 |

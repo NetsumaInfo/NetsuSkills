@@ -18,6 +18,7 @@ Check each row against the request and the screen. A row that applies: read its 
 | It has a scroll reveal, a clipped reveal, a comparison slider, a crossfade that shows two states, an SVG line that draws itself or animated text pieces | `references/motion-reveal.md` |
 | An action changes an object, a count or moving rows after the press | `references/click-feedback.md` |
 | A finger or pointer drives the motion: drag, swipe, hold | `references/gestures.md` |
+| The project animates with GSAP (`gsap` in `package.json`, an import or a script tag) and the change touches a tween, a timeline or ScrollTrigger | `references/gsap.md` |
 
 ## 1. Does it earn its place
 
@@ -227,7 +228,8 @@ dependency for one fade.
 - An interrupted animation restarts from the **live on-screen value**, never from the target.
 - **Never make the user wait for an animation**: no disabled trigger, no `isAnimating` guard, no
   queued click. State changes on the click; the animation shows it. A closing overlay takes
-  `pointer-events: none` at once; a timeout or `animationend` from an earlier run is cancelled.
+  `pointer-events: none` at once, and `visibility: hidden` once closed if it stays mounted, or Tab
+  still reaches its buttons; a timeout or `animationend` from an earlier run is cancelled.
 - Prove it: slow it in the Animations panel, then at full speed close it while opening, toggle it
   five times in a second (it ends in the last state), press Escape halfway (it closes, focus
   returns to the trigger), click behind it while it closes (the click goes through) (Emil Kowalski, github.com/emilkowalski/skills (MIT), 2f93ed7, read 2026-12-17, `interrupt-ui`).

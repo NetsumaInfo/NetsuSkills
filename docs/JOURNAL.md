@@ -2741,3 +2741,47 @@ colour and the main action shared one hue; the look of the real thing was invent
 Left, older than this change: `setup.md` and §4 each claim the only question; whether the expected row counts among the 3 or 4.
 
 **NOT PROVEN**: the corrected text was not read again by a fresh reader; no screen was built; no comparison with the table made without a draw.
+
+## 2026-12-31 — netsu-peccable 0.24.6: gesture bugs, GSAP, matching an image
+
+**Source.** An X post by @maziinspo (2026-12-30) listing ten design skills. Hallmark had not moved since our last
+reading. Five Sonnet agents read the nine others, in shallow clones, against our files.
+
+**Bugs in our own recipes, found through emilkowalski/skills (MIT, 3ee2f06) and fixed.** The code blocks were
+extracted from the markdown, before and after, and run in Chrome with a real mouse:
+
+| Case | Before | After |
+|---|---|---|
+| Move fast, hold still, lift | Dismissed | Returns |
+| Slow drag of 35 px (threshold 45) | Dismissed | Returns |
+| Right 150 px, then a flick home | Leaves by the left | Returns |
+| Second drag after a settle | Element stuck (`fill: "forwards"`) | Follows |
+| Capture lost | Element left where it was | Returns |
+| Flick sent as one move | Ignored | Dismissed |
+| Dismissed on a wide screen | Vanishes at 800 of 1400 px | Leaves the screen |
+| Drawer, toast, tooltip, icon under reduced motion | Still travel | Fade |
+| Closed accordion panel | Tab enters it | Tab skips it |
+
+The 0.11 px/ms came from Sonner, which divides the whole distance by the whole time; we applied it to the
+last samples. Hold to confirm had no timer; the first version of the new code missed a mouse sliding off, seen by the test.
+Motion for React 12.23: 5 of 5.
+
+**Taken, reworded.** impeccable 4.13 (Apache-2.0): `reference-match.md`, five failures of a transition. taste-skill 2.6
+(MIT; field tests by model agents, leads rather than proof): a limit keeps its scope, no invented cause, words cut in two, choice apart
+from viewing, quarter-size look, demo values. gsap-skills (MIT): `gsap.md`; its `refreshPriority` rule is the
+reverse of the library's code, corrected. dimensional-drawing (MIT): measuring a component, blueprint numbers,
+nested radius minus the border. ui-ux-pro-max (MIT): Enter during IME composition. awesome-design-md: the type scale and
+`Not decided` of `DESIGN.md`, its format only, never its brands.
+
+**Left out.** impeccable's world draws, scores and live mode; its hover lift (contradicts `motion.md` §5). taste-skill's word limits.
+"GSAP by default". ui-ux-pro-max's style tables: unsourced. Brand files of awesome-design-md.
+
+**`shoot.mjs`** warns of a word cut in two in a heading, a label or a button. On a trap page: two real ones found, nothing on a
+soft hyphen, Japanese or a normal wrap.
+
+**Critique** (fresh Sonnet): 12 issues, all fixed; a tap on a returning card dismissed it, two old lines contradicted new ones.
+`check-skills` passes, its 18 tests too.
+
+**NOT PROVEN**: no finger on a real phone; `gsap.md` and `reference-match.md` not followed on a real project; IME not typed with a real
+keyboard. Trigger and non-trigger: description unchanged.
+

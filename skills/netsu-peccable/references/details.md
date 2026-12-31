@@ -32,7 +32,7 @@ grep -rhoE 'rounded(-[a-z0-9]+)*(-\[[^]]+\])?|size-[0-9]+|h-[0-9]+ w-[0-9]+|stro
 
 Each item that fails is one finding, with every place it occurs.
 
-1. **Nested corners.** Outer radius = inner radius + padding; past about 24 px of padding, each
+1. **Nested corners.** Inner radius = outer radius − border − padding (16 − 1 − 4 = 11); past about 24 px of padding, each
    radius is chosen on its own. Radii come from the scale in `## Look`
    (`references/visual.md` §4).
 2. **Optical alignment.** An icon beside a label, a play triangle, a chevron: centred by eye, not

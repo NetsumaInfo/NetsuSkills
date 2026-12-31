@@ -61,6 +61,10 @@ Rules that hold on every mark:
   today" is.
 - The axis starts at zero on bars. A truncated bar axis is a false claim, `P0` on `SKILL.md`'s
   scale. A line axis may start higher only when the axis is labelled.
+- 0 out of 3 is 0 %; 0 out of 0 shows no percentage. A change between two rates is in points, not in %.
+  A funnel keeps one scale, its step-to-step rates labelled apart. A filter that hides data says so on screen.
+- A chart has its reading in one sentence and its values in a table the keyboard reaches; series differ
+  by a direct label or a line style, not by hue alone (WCAG 1.1.1, 1.4.1).
 - One y-axis per chart. Two units are two small charts, one above the other.
 - Colour carries one meaning on the screen. `references/colors.md` chooses the hues; this file only
   requires that one hue never means two things.

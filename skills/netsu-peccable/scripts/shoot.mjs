@@ -24,7 +24,7 @@ installed; no browser download.
 when a stop is not reached, a warning when two neighbouring stops look identical (a stuck stage).
 --reduced emulates prefers-reduced-motion: reduce. --dark emulates prefers-color-scheme: dark (shots end in -dark).
 Also blocking: an element with \`hidden\` that CSS still shows. Also warned: text or a field edge under
-the WCAG contrast (only where the backdrop is flat colour), text under 12 px, a wrapped button
+the WCAG contrast (only where the backdrop is flat colour), text under 12 px, a word cut in two in a heading or a button, a wrapped button
 label, content past a screen edge that clipping hides, 40 words or more on desktop gone on mobile.
 --full walks the page first (60 screens at most), so lazy images and scroll reveals are in the shot.`;
 
@@ -115,6 +115,29 @@ const QA = async (full) => {
     range.selectNodeContents(nodes[0]);
     return new Set([...range.getClientRects()].map((r) => Math.round(r.top / 4))).size > 1;
   }).slice(0, 5).map(quote);
+
+  // A word painted on two lines with no hyphen: `overflow-wrap` cut it because the box is too narrow.
+  const splitWords = [];
+  for (const e of texts) {
+    if (splitWords.length === 5) break;
+    // `hyphens: auto` draws hyphens this cannot see.
+    if (!e.closest('h1, h2, h3, h4, label, button, [role="button"], th') || getComputedStyle(e).hyphens === "auto") continue;
+    for (const node of [...e.childNodes].filter((n) => n.nodeType === 3)) {
+      // Scripts written without spaces break anywhere by design; a soft hyphen ends a match.
+      const cut = [...node.textContent.matchAll(/[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}\p{M}\d]{3,}/gu)].find((m) => {
+        // The first and last letters; the last box of each, since a soft hyphen before it adds one.
+        const [first, last] = [m.index, m.index + m[0].length - 1].map((at) => {
+          const range = document.createRange();
+          range.setStart(node, at);
+          range.setEnd(node, at + 1);
+          return [...range.getClientRects()].at(-1);
+        });
+        // Half a line down, not a whole one: tight headings have lines that overlap.
+        return first && last && last.top > first.top + first.height / 2;
+      });
+      if (cut) { splitWords.push(name(e) + " \"" + cut[0].slice(0, 40) + "\""); break; }
+    }
+  }
 
   // Past a screen edge with nothing to scroll: a root that clips hides it for good.
   const root = getComputedStyle(document.documentElement).overflowX, body = getComputedStyle(document.body).overflowX;
@@ -241,6 +264,7 @@ const QA = async (full) => {
     faintFields,
     smallText: small,
     wrappedButtons: wrapped,
+    splitWords,
     cutOff,
     // Menus and side columns fold away on a phone by design: only the page's own words count.
     words: [...new Set(laidOut.filter((e) => !e.closest('nav, aside, header, footer, [role="navigation"], [role="menu"]')).map(ownText))],
@@ -305,7 +329,7 @@ for (const view of views) {
   if (qa.videos.some((v) => v.error && engine !== "bundled chromium")) b.push(`${view}: a video failed to load`);
   if (qa.hiddenButShown.length) b.push(`${view}: \`hidden\` set but still shown, a display rule wins (${qa.hiddenButShown.join(", ")})`);
   for (const [list, what] of [[qa.lowContrast, "text under the contrast minimum"], [qa.faintFields, "field edge hard to see"],
-    [qa.smallText, "text under 12 px"], [qa.wrappedButtons, "button label on two lines"], [qa.cutOff, "cut off past the screen edge, no way to scroll to it"]]) {
+    [qa.smallText, "text under 12 px"], [qa.wrappedButtons, "button label on two lines"], [qa.splitWords, "a word cut in two"], [qa.cutOff, "cut off past the screen edge, no way to scroll to it"]]) {
     if (list.length) report.warnings.push(`${view}: ${what} (${list.join("; ")})`);
   }
   if (stops.length) {
