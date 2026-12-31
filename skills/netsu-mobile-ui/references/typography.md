@@ -59,9 +59,11 @@ Each line that fails is one finding, with every place it occurs.
 7. **Measure.** 60 to 75 characters for reading text (`max-w-[65ch]`). Tables and dense panels
    may run wider.
 8. **Wrapping.** `text-wrap: balance` on headings, `pretty` on descriptions, neither on long
-   text. Paths, URLs, IDs and German compounds wrap with `overflow-wrap: anywhere` or truncate
+   text. Paths, URLs and IDs wrap with `overflow-wrap: anywhere` or truncate
    with the full value reachable; the flex child holding them gets `min-width: 0`. Badges and
-   short labels get `white-space: nowrap`.
+   short labels get `white-space: nowrap`. A word cut in two in a heading, a label or a button is a
+   defect, at every width and in the longest language: smaller size, more room, or a soft hyphen (`&shy;`)
+   where a long compound may break, never `anywhere`.
 9. **Truncation.** One line: ellipsis; several: `line-clamp`. The full value stays reachable (a
    tooltip, an expand, a detail view).
 10. **Numbers.** Values that change or line up (counters, prices, timecodes, sizes) use

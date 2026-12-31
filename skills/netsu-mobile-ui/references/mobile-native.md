@@ -85,9 +85,16 @@ gets `'worklet';` as its first line and nothing else changes.
 
 ## 16. Press
 
-- Feedback on `onPressIn`, commit on `onPress` (`onPressOut` also fires when the press is cancelled). `scale: 0.97`, 100 to 160 ms, as a CSS
-  transition on the `Pressable`'s view. `setState` on press in/out is fine: twice per press.
-- **`hitSlop`** brings a small icon to 44 pt without growing the visual.
+- Feedback on `onPressIn`, commit on `onPress` (`onPressOut` also fires when the press is cancelled).
+  `scale: 0.97`, 100 to 160 ms, as a CSS transition (Reanimated 4) on the pressable itself:
+  `Animated.createAnimatedComponent(Pressable)`. On an inner view, `flex`, margins and the touch area
+  stop matching what is seen. `setState` on press in/out is fine: twice per press.
+- The curve is `transitionTimingFunction: cubicBezier(0.23, 1, 0.32, 1)`, imported from
+  `react-native-reanimated`. The CSS string `'cubic-bezier(…)'` throws on render; only keywords
+  (`'ease-out'`) work as strings (Emil Kowalski, `animate-expo`, read 2026-12-31).
+- Reduced motion: `opacity: 0.8` instead of the scale.
+- **`hitSlop`** brings a small icon to 44 pt without growing the visual. Under 44 pt only: on a
+  full-size button it takes the taps of its neighbours.
 - **`pressRetentionOffset`** (about 16) so slight drift does not cancel the press.
 - Ripple only in a Material-styled app; a custom design scales on both platforms.
 

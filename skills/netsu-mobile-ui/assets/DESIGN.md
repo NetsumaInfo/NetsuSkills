@@ -61,6 +61,8 @@ This is how the product sounds. New strings copy this register.
 - Looks like: <apps or sites we borrow from>. Does not look like: <looks we refuse>
 - Density: <compact | comfortable>. Theme: <dark | light | both, default: …>
 - Fonts: <UI font>, <second font and its only use>. Loaded from <file or package>.
+- Type scale, `size/line-height weight tracking` or its token: title <…>, section <…>, body <…>,
+  label <…>, caption <…>, numbers <…>.
 - Colors: tokens live in <file, e.g. src/index.css @theme>. Accent <token>, used only for <the
   primary action and the current selection>.
 - Radius: <e.g. 6px controls, 8px panels>. Shadows: <none | one level, for overlays only>.
@@ -68,6 +70,9 @@ This is how the product sounds. New strings copy this register.
 - Icons: <library, stroke width>, <leading or trailing> of the label, <size per text size>. One library only.
 - Motion: <minimal | standard>. Durations <120 to 200 ms>. Reduced motion keeps the feedback and
   drops the movement.
+
+- Not decided: <what nobody has chosen or seen yet: error states, light theme, motion>. Ask before
+  drawing one of these; never fill it in silently.
 
 ## Components
 

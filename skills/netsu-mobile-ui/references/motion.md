@@ -239,6 +239,10 @@ Pick the checks that show the change you made. A duration fix needs the scan and
 - Screenshots of each state: rest, hover, pressed, focus-visible, open. Slow playback to 10% in
   Chrome DevTools (More tools, Animations) to catch the in-between frames, and step coordinated
   properties frame by frame.
+- One view or image replacing another: capture before, first, middle, last and settled frames, and look
+  for five failures (impeccable 4.13, `motion-reviewer.md`, read 2026-12-31): the entrance plays again on
+  content already there; the crossfade dips (the two opacities add up under 0.95) or doubles; one part ends later than
+  the rest; the element on top changes when the transition ends; a shadow snaps on or off.
 - Reduced motion emulated (Rendering, "Emulate CSS media feature prefers-reduced-motion"): the
   same interaction fades, nothing travels.
 - Timing as it runs, pasted in the console right after the interaction. A CSS transition carries

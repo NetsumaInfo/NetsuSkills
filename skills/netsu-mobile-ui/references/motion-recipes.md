@@ -8,6 +8,22 @@ the recipe, then adapt: never rebuild from nothing.
 Every recipe assumes the §1 gate of `motion.md` passed. A modal, a drawer and a toast are
 occasional; a command palette is not, and gets none of this.
 
+## 0. Reduced motion, for every recipe
+
+`motion.md` §6 sets `--enter-scale`, `--press` and `--shift` to rest. The recipes below that travel or
+scale by a fixed value need this too, placed after them:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  .drawer, .toast { transition: opacity var(--dur-state) var(--ease-out); }
+  .drawer[data-starting-style], .drawer[data-ending-style],
+  .toast[data-removed] { opacity: 0; transform: none; }
+  .toast { @starting-style { opacity: 0; transform: none; } }
+  .icon-box > svg[data-hidden] { transform: none; }
+  .digit > span, .tabs-active-copy { transition: none; }
+}
+```
+
 ## 1. Button press
 
 ```css
@@ -45,7 +61,7 @@ Scales out of its trigger, not out of thin air.
   transition: opacity 125ms var(--ease-out), transform 125ms var(--ease-out);
 }
 .tooltip[data-starting-style],
-.tooltip[data-ending-style] { opacity: 0; transform: scale(0.97); }
+.tooltip[data-ending-style] { opacity: 0; transform: scale(var(--enter-scale)); }
 
 .tooltip[data-instant] { transition-duration: 0ms; }  /* a neighbour is already open */
 ```
@@ -88,7 +104,9 @@ Scales out of its trigger, not out of thin air.
 - Vaul ships 500 ms on this curve (`vaul/src/constants.ts`, read 2026-11-01). A side drawer
   uses `translateX(100%)` or `-100%`.
 - Percentages, never pixels: the content decides the height.
-- Add drag and it becomes a gesture: `references/gestures.md` §3 to §5.
+- Add drag and it becomes a gesture: `references/gestures.md` §3 to §5. Base UI's Drawer drags by
+  itself: `[data-swiping] { transition: none; }`, or it trails the finger, and
+  `data-base-ui-swipe-ignore` on the controls inside it.
 
 ## 6. Toast
 
@@ -115,9 +133,9 @@ Scales out of its trigger, not out of thin air.
 .panel {
   overflow: hidden;
   height: var(--radix-accordion-content-height);  /* the library's measured variable, first choice */
-  transition: height var(--dur-state) var(--ease-out), opacity var(--dur-state) var(--ease-out);
+  transition: height var(--dur-state) var(--ease-out), opacity var(--dur-state) var(--ease-out), visibility var(--dur-state);
 }
-.panel[data-state="closed"] { height: 0; opacity: 0; }
+.panel[data-state="closed"] { height: 0; opacity: 0; visibility: hidden; }  /* or Tab still enters it */
 ```
 
 - The one allowed `height` transition (`motion.md` §4). A pixel value measured in JS also works.

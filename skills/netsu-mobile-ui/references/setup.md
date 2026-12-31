@@ -86,7 +86,8 @@ into the file.
 Copy `assets/DESIGN.md` to the project root as `DESIGN.md` and fill it from §1 and §2. For a
 report-only request, fill the copy inside the report instead.
 
-- Replace every `<placeholder>` or delete its line. No "TBD".
+- Replace every `<placeholder>` or delete its line. No "TBD": what is not known goes in `Not decided`,
+  by name, so that the next agent asks instead of inventing it.
 - `### Examples` gets 3 to 5 real strings from the code, rewritten in the chosen voice when they
   need it. Examples steer tone more reliably than adjectives do (Claude prompting best practices,
   platform.claude.com, read 2026-09-16).

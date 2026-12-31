@@ -2785,3 +2785,8 @@ soft hyphen, Japanese or a normal wrap.
 **NOT PROVEN**: no finger on a real phone; `gsap.md` and `reference-match.md` not followed on a real project; IME not typed with a real
 keyboard. Trigger and non-trigger: description unchanged.
 
+## 2026-12-31 — netsu-mobile-ui 0.24.7: the same fixes
+
+The shared text of the entry above, plus the press of Expo: the transition sits on the animated `Pressable`, its curve is
+`cubicBezier()`, the CSS string throws (Emil Kowalski's crash fix). **NOT PROVEN**: no Expo build, no phone.
+

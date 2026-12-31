@@ -14,6 +14,8 @@ Check each row against the request and the screen. A row that applies: read its 
 | If… | Read |
 |---|---|
 | The element stops at snap points (a sheet with detents, a carousel), or can be dragged past an edge it returns from | `references/gestures-sheet.md` |
+| A control fires after being held | `references/gestures-hold.md` |
+| The project drags with Motion for React (`motion` or `framer-motion` in `package.json`) | `references/gestures-motion.md` |
 
 ## 1. Does the gesture earn its place
 
@@ -36,39 +38,47 @@ A destructive swipe ends in an undo that lasts at least 5 s, or it asks.
 ## 2. Follow the finger
 
 The element tracks the input 1:1 for the whole gesture, with no transition on the dragged
-property — every frame of a transition fights the pointer. The transition comes back on release.
+property — every frame of a transition fights the pointer. §4 animates the release.
 
 Pick the axis first and keep it: `clientX`/`translateX` for a row swiped sideways,
-`clientY`/`translateY` for a sheet. The code below is one axis, named `pos`; everything in this
+`clientY`/`translateY` for a sheet. The code below is the X axis; everything in this
 file applies to either.
 
 ```js
-let drag = null;  // null when idle
+let drag = null;      // null when idle
+let settling = null;  // the release animation of §4
+const shift = () => new DOMMatrix(getComputedStyle(el).transform).m41;  // .m42 for Y
 
 el.addEventListener("pointerdown", (e) => {
-  if (drag) return;                         // a second finger never takes over a live drag
+  if (drag || e.button) return;             // a second finger never takes over a live drag
   el.setPointerCapture(e.pointerId);        // the drag survives leaving the element's bounds
-  drag = { from: e.clientX, moved: false, samples: [{ pos: e.clientX, t: e.timeStamp }] };
+  const base = shift();                     // where it is on screen now, even mid-settle
+  el.classList.add("dragging");             // .dragging { transition: none; user-select: none }
+  el.style.transform = `translateX(${base}px)`;
+  settling?.cancel();
+  drag = { id: e.pointerId, base, from: e.clientX, x: e.clientX, t: e.timeStamp, v: 0, moved: false };
 });
 
 el.addEventListener("pointermove", (e) => {
-  if (!drag) return;
-  const d = e.clientX - drag.from;
+  if (e.pointerId !== drag?.id) return;
+  const step = e.clientX - drag.x;
+  if (!step) return;
+  drag.v = step / Math.max(e.timeStamp - drag.t, 8);  // px per ms, SIGNED, this move only
+  drag.x = e.clientX;
+  drag.t = e.timeStamp;
   if (!drag.moved) {
+    const d = drag.x - drag.from;
     if (Math.abs(d) < 10) return;           // still possibly a tap
     drag.moved = true;
-    drag.from = e.clientX;                  // re-anchor, so the element does not jump by 10 px
-    el.classList.add("dragging");           // .dragging { transition: none; user-select: none }
-    return;
+    drag.from += Math.sign(d) * 10;         // no 10 px jump, and a flick sent as one move still counts
   }
-  drag.samples.push({ pos: e.clientX, t: e.timeStamp });
-  if (drag.samples.length > 5) drag.samples.shift();
-  el.style.transform = `translateX(${e.clientX - drag.from}px)`;
+  el.style.transform = `translateX(${drag.base + drag.x - drag.from}px)`;
 });
 ```
 
 `pointercancel` is not optional: the browser fires it when the gesture is taken over (a system
-edge swipe, a context menu). Handle it exactly like a release below the threshold.
+edge swipe, a context menu). It always returns to rest, whatever the distance. So does
+`lostpointercapture`, when the capture goes without a release.
 
 A drag that ends over a control must not also click it: `pointerdown` on that control stops
 propagating, or the click handler ignores an event whose `pointerup` followed a move.
@@ -78,13 +88,12 @@ propagating, or the click handler ignores an event whose `pointerup` followed a 
   (`sonner/src/index.tsx:321`, `vaul/src/index.tsx:276`, read 2026-11-01).
 - **Keep the grab offset.** The element moves by the pointer's delta, not to the pointer's
   position: snapping its centre to the finger on grab breaks the illusion of holding it.
-- **Keep a short history** of the last few `pointermove` positions and timestamps — release needs
-  the velocity, and the last two frames alone are noise.
+- **Keep the last move's speed and time**: release decides with them (§3).
 - **Movement threshold before committing**, about 10 px: below it the gesture may still become a
   tap. Detect the plausible gestures in parallel and cancel the losers once the direction is clear.
   Recognisers that only report a final state (`swipeleft`-style events) throw away the tracking
   this file is about.
-- **Ignore extra pointers.** `if (isDragging) return` at the top of the press handler: switching
+- **Ignore extra pointers.** One drag, one `pointerId`, on press, move and release: switching
   fingers mid-drag otherwise teleports the element to the new one.
 - **`touch-action` declares the axis you own**: `pan-y` on a horizontally swiped row, `pan-x` on a
   vertical sheet handle, `none` only where you really handle every axis — users cannot scroll past
@@ -101,44 +110,50 @@ el.style.transform = `translateY(${d}px)`;  // ✅ this element only
 
 Never distance alone — a flick travels almost nothing and must still dismiss.
 
-Velocity comes from the **last few samples**, not from the whole gesture: a slow drag that ends in
-a flick has a near-zero average and a high final speed, and it is the flick the user felt.
+Velocity is the speed of the **last move**, and zero when that move is more than 50 ms old. A finger
+that stops sends no more moves, so its last one still looks fast. An average, over the whole gesture
+or its last 100 ms, hides a quick change of direction.
 
 ```js
-const first = drag.samples[0];
-const last = drag.samples[drag.samples.length - 1];
-const elapsed = Math.max(last.t - first.t, 1);     // ms, never divide by zero
-const velocity = (last.pos - first.pos) / elapsed; // px per ms, SIGNED
-const distance = last.pos - drag.from;
-
-if (Math.abs(distance) >= THRESHOLD || Math.abs(velocity) > 0.11) {
-  dismiss(Math.sign(velocity) || Math.sign(distance));   // the sign is the direction it leaves
-} else {
-  settleBack();
-}
+const release = (e) => {
+  if (e.pointerId !== drag?.id) return;     // lostpointercapture also follows every pointerup
+  const { base, from, x, t, v, moved } = drag;
+  drag = null;
+  el.classList.remove("dragging");
+  const cancelled = e.type !== "pointerup";
+  const offset = base + (moved ? x - from : 0);
+  const speed = cancelled || e.timeStamp - t > 50 ? 0 : v;
+  const side = Math.sign(offset);           // the side it is already on
+  const flick = speed * side > 0.5;
+  const back = speed * side < -0.2;         // a flick home means "no", even past the threshold
+  if (!cancelled && moved && side && !back && (flick || Math.abs(offset) >= THRESHOLD)) dismiss(side, speed);
+  else settle(0, speed);
+};
+for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) el.addEventListener(type, release);
 ```
 
 `THRESHOLD` is a distance for an element of fixed size (45 px for a toast or a row) and a fraction
 of the travel for one the user resizes (0.25 of a drawer's height). Never a pixel count on
 something whose height depends on its content.
 
-The **sign of the velocity** decides the direction, and it outranks the position: a row dragged
-left but flicked right leaves to the right. With no movement in the last samples, fall back to the
-sign of the distance.
+Something to dismiss leaves only by the side it is on: dragged right then flicked left, it comes
+back, it does not fly out on the left. A sheet that travels between two ends is the other case: the
+**sign of the velocity** picks the end and outranks the position. Dragged up but released
+downwards, it closes.
 
-Measured thresholds, read from source 2026-11-01:
+The 0.5 and 0.2 px/ms are Emil Kowalski's (`gestures`, 500 and 200 px/s, read 2026-12-31). The
+velocities below are averages over the whole swipe, distance divided by total time: with the last
+move they fire on a slow drag, where 1 px in 8 ms is already 0.125. Read from source 2026-11-01,
+the averages checked 2026-12-31:
 
 | What | Value | Where |
 |---|---|---|
-| Toast swipe distance | 45 px | `sonner/src/index.tsx:40` |
-| Toast dismiss velocity | > 0.11 px/ms | `sonner/src/index.tsx:348` |
+| Toast swipe distance | 45 px | `sonner/src/index.tsx` `SWIPE_THRESHOLD` |
+| Toast dismiss velocity, whole swipe | > 0.11 px/ms | `sonner/src/index.tsx` `onPointerUp` |
 | Drawer close distance | 0.25 of the drawer's height | `vaul/src/constants.ts` `CLOSE_THRESHOLD` |
-| Drawer close velocity | > 0.4 px/ms | `vaul/src/constants.ts` `VELOCITY_THRESHOLD` |
+| Drawer close velocity, whole swipe | > 0.4 px/ms | `vaul/src/constants.ts` `VELOCITY_THRESHOLD` |
 | Drawer settle | 500 ms, `cubic-bezier(0.32, 0.72, 0, 1)` | `vaul/src/constants.ts` `TRANSITIONS` |
 | Scroll lock after a scroll | 100 ms | `vaul/src/constants.ts` `SCROLL_LOCK_TIMEOUT` |
-
-Reverse or commit is decided by the **sign of the velocity**, not by where the element sits. A
-sheet dragged up but released downwards closes.
 
 ## 4. Settle with a spring, and hand the velocity over
 
@@ -146,17 +161,8 @@ Release is the one place in this skill where a spring earns its place: it starts
 the velocity the finger had, so a reversed gesture never restarts from zero. Duration-based easing
 cannot do that, and neither can `@keyframes`.
 
-```jsx
-<motion.div
-  drag="y"
-  dragConstraints={{ top: 0, bottom: 0 }}
-  dragElastic={0.2}
-  transition={{ type: "spring", duration: 0.4, bounce: 0.2 }}
-/>
-```
-
 - **Pass the release velocity** as the spring's initial velocity, or there is a visible seam
-  between finger and animation. Motion takes absolute px/s in its `velocity` option.
+  between finger and animation. With Motion for React: the file of Cases.
 - **Bounce 0.1 to 0.3, only after a gesture that carried momentum** (a flick, a throw, a drag
   release). This is the one exception to the no-bounce rule in `references/motion.md` §3: a menu
   that merely faded in never overshoots. In Apple's terms, damping 1.0 by default, about 0.8 after
@@ -168,22 +174,31 @@ cannot do that, and neither can `@keyframes`.
   as soon as the two axes carry different velocities.
 - **Never lock input during the settle.** A sheet the user grabs mid-close follows the finger
   again; it does not finish closing and then reopen.
-- Without a motion library, the velocity still has somewhere to go — WAAPI takes the release speed
-  as a first keyframe offset, which is the cheapest honest handoff:
+- Without a motion library, the velocity still has somewhere to go: WAAPI takes the release speed as
+  its duration, which is the cheapest honest handoff:
 
 ```js
-el.classList.remove("dragging");
-const travel = Math.abs(target - current);
-const ms = Math.min(500, Math.max(150, travel / Math.max(Math.abs(velocity), 0.3)));
-el.animate([{ transform: `translateX(${current}px)` }, { transform: `translateX(${target}px)` }],
-  { duration: ms, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" });
+function settle(target, speed, done) {
+  const from = shift();
+  const ms = Math.min(done ? 250 : 500, Math.max(150, Math.abs(target - from) / Math.max(Math.abs(speed), 0.3)));
+  el.style.transform = `translateX(${target}px)`;   // the resting place lives in the style
+  settling = el.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${target}px)` }],
+    { duration: ms, easing: done ? "cubic-bezier(0.23, 1, 0.32, 1)" : "cubic-bezier(0.32, 0.72, 0, 1)" });
+  settling.onfinish = done ?? null;
+}
+
+function dismiss(side, speed) {             // past the edge of the screen, not one width away
+  const box = el.getBoundingClientRect();
+  settle(shift() + side * (side > 0 ? innerWidth - box.left : box.right), speed, () => el.remove());
+}
 ```
+
+  Never `fill: "forwards"`: the finished animation keeps winning over `style.transform`, and the
+  next drag moves nothing. No CSS transition on `transform` on this element either.
 
   A plain `transition: transform 500ms var(--ease-drawer)` restored on release is the floor: it
   ignores the velocity, so a flick and a slow drag land at the same speed. Acceptable for a sheet,
   not for a gesture the user reverses.
-- Reading the live value from a CSS transform means `new DOMMatrix(getComputedStyle(el).transform)`
-  and its `.m41` (X) or `.m42` (Y). Read it on press, before removing the transition.
 
 ## 5. Resistance past the edge
 
@@ -196,11 +211,13 @@ A toast that slid in from the bottom leaves through the bottom. A row swiped lef
 entrance is what teaches the gesture, so the paths have to match.
 
 Use percentages, not pixels: `translateY(100%)` is the element's own height whatever its content —
-how Sonner places toasts and Vaul hides the drawer.
+how Sonner places toasts and Vaul hides the drawer. That holds for an element that sits on the edge.
+A card or a row in the middle of a wide screen leaves past the edge of the screen (§4), or it vanishes
+in plain sight; its own width is enough when its list clips it.
 
 The exit is a dismissal, so it is quick: 150 to 250 ms, `var(--ease-out)`, not the 500 ms a sheet
-takes to settle. Then the row leaves the layout: remove the node on `transitionend` (or
-`animationfinish`), and let the list close the gap rather than the row — a `LinearTransition` on
+takes to settle. Then the row leaves the layout: remove the node in the animation's
+`onfinish` (§4), and let the list close the gap rather than the row — a `LinearTransition` on
 the list, or `transition: height` on nothing at all and an instant reflow. A row that fades but
 keeps its space reads as a failed delete.
 
@@ -210,25 +227,14 @@ or to the list itself, before the node goes.
 
 ## 7. Hold to confirm
 
-One deliberate action in place of a dialog. Slow where the user decides, fast where the system
-answers.
-
-```css
-.hold .fill { clip-path: inset(0 100% 0 0); transition: clip-path 200ms ease-out; }  /* release */
-.hold:active .fill { clip-path: inset(0 0 0 0); transition: clip-path 2s linear; }   /* press */
-.hold:active { transform: scale(0.97); }
-```
-
-- 1.5 to 2 s, `linear`: the fill is a progress bar, and progress bars are linear.
-- The action fires at the end of the hold, not on release before it.
-- A hold has no keyboard form, so the keyboard path is not a fallback but the other half: Enter on
-  the focused control opens the confirm dialog.
+One deliberate action in place of a dialog: 1.5 to 2 s, `linear`, fired by a timer, cancelled when the
+finger slides off, with a keyboard path beside it. The code is in the file of Cases.
 
 ## 8. Accessibility
 
 - Every gesture has a visible control doing the same thing (§1).
 - A slider or picker previews while held and commits on release at any distance; `pointercancel` or
-  Escape restores the start value, unlike §2. Only the committed value is announced; it has step buttons.
+  Escape restores the start value. Only the committed value is announced; it has step buttons.
 - Touch targets at least 24 × 24 px (SC 2.5.8, AA); 44 × 44 px for a drag handle.
 - A drag handle is a `button` with `aria-label`, not a styled `div`.
 - Reduced motion keeps the gesture — the finger drives it — and drops the decoration: the spring
@@ -244,7 +250,9 @@ answers.
   evidence: serve the dev server on `0.0.0.0`, open it by LAN IP from a phone, drive it with a
   finger. iOS: Safari, Develop, the device. Android: `chrome://inspect`.
 - Drag past every boundary and let go: nothing freezes, nothing jumps.
-- Flick with almost no distance: it dismisses.
+- Flick with almost no distance: it dismisses. Move fast, hold still, then lift: it returns.
+- Drag one way past the threshold, flick back: it returns, and does not leave by the other side.
+- Hold to confirm: release near the end and press again at once; it still takes the whole time.
 - Drag out, back, and release: it returns with no visible restart.
 - Begin a drag, then add a second finger: nothing teleports.
 - Grab the element mid-settle: it follows again.
@@ -262,7 +270,7 @@ of Cases that applied with its file unread: read it, check the work against it, 
 | Distance threshold only | Distance **or** velocity over the measured threshold |
 | `touchstart` / `touchmove` handlers | Pointer events with `setPointerCapture` |
 | Element centre jumps to the finger on grab | Keep the grab offset, move by the delta |
-| A transition on the dragged property while dragging | `transition: none` while dragging, restored on release |
+| A transition on the dragged property while dragging | `transition: none` while dragging |
 | `--swipe-amount` on the parent | `transform` on the element |
 | Release animates from the target value | Animate from the live on-screen value |
 | Release ignores the finger's velocity | Hand the velocity to the spring |
@@ -270,10 +278,10 @@ of Cases that applied with its file unread: read it, check the work against it, 
 | Swipe is the only way to dismiss | A visible button does the same thing |
 | Destructive swipe with no undo | 5 s undo, or a confirm |
 | Bounce 0.6 on a sheet | 0.1 to 0.3, and only after momentum |
-| Hold-to-confirm on an ease curve | `linear`, 1.5 to 2 s |
-| Velocity averaged over the whole drag | The last few samples, where the flick is |
-| `Math.abs(velocity)` deciding the direction | Its magnitude tests the threshold, its sign picks the side |
-| No `pointercancel` handler | Treated like a release below the threshold |
+| Velocity averaged over the drag, or left over from a finger at rest | The last move, zero after 50 ms |
+| A flick home dismisses the card on the other side | It leaves only by the side it is on |
+| `fill: "forwards"` on the settle | The target in `style`, the animation over it |
+| No `pointercancel` handler | Back to rest, whatever the distance |
 | The swipe's `pointerup` also clicks the button under it | The click suppressed after a move |
 | Focus left on `body` after the row goes | Moved to the next control first |
 | Exit as slow as the settle | 150 to 250 ms for a dismissal |

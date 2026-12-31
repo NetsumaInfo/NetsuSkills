@@ -182,7 +182,7 @@ signature in the report, with the property and the `file:line` where it goes.
 | Badge wraps onto two lines | Badge allowed to shrink | `white-space: nowrap; flex-shrink: 0` on the badge; decide what yields instead |
 | Avatar centred against a three-line name looks adrift | `align-items: center` on rows of varying height | `align-items: flex-start` once the text can wrap |
 | Last row cut mid-glyph at a hard edge | Fixed-height container, no scroll or fade | A visible scrollbar or a fade mask; check `overflow` is intended |
-| Long word breaks mid-word in a heading | `word-break: break-all` | `overflow-wrap: anywhere`, which breaks only when it must |
+| Long word breaks mid-word in a heading | `word-break: break-all` | Smaller size, more room, or `&shy;` where the word may break; never `anywhere` (`typography.md` §2) |
 | Wrong initials (`J` for "Jo", `CI` for "… III", `�` for an emoji) | `.split(' ')[0][0]` | Grapheme clusters (`Intl.Segmenter`), first + last word, a fallback icon |
 | Orphaned `—` or empty line where an optional field was | Placeholder rendered for a missing value | Omit the line, or reserve its height on purpose |
 | "1 members", "0 member" | Hardcoded plural | `Intl.PluralRules`, or one string per count |

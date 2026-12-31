@@ -10,6 +10,9 @@ Detail only: the frame, the rules of every pass, the proof and the report stay i
 - The error sits under its field, linked by `aria-describedby`, with `aria-invalid="true"`.
 - Right `type`, `inputMode` and `autoComplete`. Never block paste. Never clear input on error.
 - iOS Safari zooms into a focused input under 16 px: mobile inputs use 16 px text.
+- Enter sends (chat, search, tags): ignore it while a word is being composed, or Japanese, Chinese and
+  Korean users send half a word: `if (e.isComposing || e.keyCode === 229) return` first (React:
+  `e.nativeEvent.isComposing`), then `e.repeat`, then Shift+Enter as a new line. A Send button stays visible.
 - Required or optional in words beside the label; radios and checkboxes in a `fieldset` with a
   `legend`; a show button on password; read-only stays focusable and copyable, unlike disabled.
 

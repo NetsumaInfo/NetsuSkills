@@ -113,8 +113,8 @@ React Native: the same roles as keys of one theme object per scheme, read throug
 ## 4. Shape: radius and elevation
 
 - One radius scale, two or three values, recorded in `## Look`. Pills only for chips and toggles.
-- Nested corners: outer radius = inner radius + padding. A 6 px button in a card with 8 px
-  padding sits in a 14 px card. Past about 24 px of padding, or with an uneven inset, each
+- Nested corners: outer radius = inner radius + padding + border. A 6 px button in a card with 8 px
+  padding and a 1 px border sits in a 15 px card. Past about 24 px of padding, or with an uneven inset, each
   radius is chosen on its own.
 - Elevation, one method per level:
 
@@ -195,7 +195,7 @@ engine table for those.
 | Swaps `#6366f1` for another hex in 14 components | Changes one token; components use `bg-accent` |
 | Picks Inter, or bans it, by reflex | Uses what `## Look` records, and records the reason |
 | A second set of variables next to shadcn's | The shadcn names, mapped to the roles |
-| `rounded-2xl` on everything, card and button alike | Two or three radii; outer = inner + padding |
+| `rounded-2xl` on everything, card and button alike | Two or three radii; outer = inner + padding + border |
 | A 1 px border plus a 40 px soft shadow on in-flow cards | Border or tone for in-flow, one shadow for overlays |
 | `text-[13px] p-[13px] rounded-[20px]` | The scale steps |
 | Blurred panel over a static background, or glass stacked on glass | Translucency only over moving content; a solid layer under a second one |

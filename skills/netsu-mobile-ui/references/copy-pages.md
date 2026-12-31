@@ -176,9 +176,13 @@ node <skill dir>/scripts/scan.mjs copy src/routes/index.tsx
 | Google Play | Short description | Triez et renommez les rushs d'un tournage avant le montage. | 59 / 80 |
 
 3. Read aloud the hero, the first line of each listing and the release notes.
-4. Put the fact sheet in the report. Every sentence traces to a row; every `?` was answered or
+4. **A limit keeps its scope, and no cause is invented.** "No online booking" never becomes "no
+   booking", in a state, an email or a text copied away from the page. Each "so", "because", "as" / « donc »,
+   « car », « parce que » rests on a stated reason: delete the obvious one nobody gave
+   (taste-skill 2.6, field tests, 5 builds of 6 widened a limit, read 2026-12-31).
+5. Put the fact sheet in the report. Every sentence traces to a row; every `?` was answered or
    its sentence removed.
-5. If the page runs, screenshot it at desktop and phone width.
+6. If the page runs, screenshot it at desktop and phone width.
 
 ## Anti-patterns
 
